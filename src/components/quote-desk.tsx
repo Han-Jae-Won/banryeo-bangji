@@ -119,6 +119,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
           </form>
         ) : (
           <>
+            {!touched && <p className="mb-1 text-sm font-bold text-sub">업체가 보낸 견적 문자</p>}
             <RedPen text={text} marks={marks} call={unread ? null : verdict?.call ?? null} animate={touched} />
             <button type="button" onClick={() => setWriting(true)} className="mt-2 min-h-13 w-full rounded-lg bg-seal px-2 text-lg font-bold text-white hover:opacity-90">{touched ? "다른 견적 문자 넣기" : "내가 받은 견적 문자 넣기"}</button>
             {!unread && !fixing && total && <p className="mt-1 flex items-center justify-between gap-2 text-sm leading-6 text-sub"><span>{[place, item.label, item.qty && `${qty}${item.qty.unit}`, won(total)].filter(Boolean).join(", ")}{total ? "으로 읽었습니다." : ""}</span><button type="button" onClick={() => setFixing(true)} className="min-h-11 shrink-0 font-semibold text-pass underline underline-offset-4">고치기</button></p>}
@@ -149,7 +150,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
           </label>
         </div>
         </div>}
-        {!touched && last && <button type="button" onClick={() => reopen(last)} className="mt-2 flex min-h-12 w-full items-center justify-between gap-2 rounded-lg bg-wash px-3 text-left text-sm leading-5 hover:bg-desk"><span>지난번 견적 <strong>{itemOf(last.item)?.label} {won(last.total)}</strong><span className="block text-sub">{week && last.week !== week ? "그 사이 값이 새로 나왔습니다" : "이어서 보기"}</span></span><span className="shrink-0 font-bold text-pass">다시 판정</span></button>}
+        {!touched && last && <button type="button" onClick={() => reopen(last)} className="mt-2 flex min-h-12 w-full items-center justify-between gap-2 rounded-lg bg-wash px-3 text-left text-sm leading-5 hover:bg-desk"><span>지난번 견적 <strong>{itemOf(last.item)?.label} {won(last.total)}</strong><span className="block text-sub">{week && last.week !== week ? "그 사이 값이 새로 나왔습니다. 도장이 바뀌었는지 보세요" : "값은 매주 새로 나옵니다. 다음 주에 다시 판정하세요"}</span></span><span className="shrink-0 font-bold text-pass">다시 판정</span></button>}
 
         {!writing && <div className="mt-4 border-t-2 border-ink pt-4" aria-live="polite">
           {unread && <QuoteNotice state={unread} />}
