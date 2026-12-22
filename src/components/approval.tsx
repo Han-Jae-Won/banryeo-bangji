@@ -6,7 +6,7 @@ import { resultPath, type CaseRef, type Sign } from "@/lib/labels";
 import type { Verdict } from "@/lib/verdict/types";
 import { Stamp } from "./seal";
 
-async function send(text: string, url: string): Promise<string> {
+export async function send(text: string, url: string): Promise<string> {
   if (navigator.share) {
     try { await navigator.share({ title: "반려방지", text, url }); return ""; }
     catch (e) { if (e instanceof DOMException && e.name === "AbortError") return ""; }

@@ -1,0 +1,79 @@
+{
+  "services-home-cleaning": {
+    "home-cleaning-transactional-move-in-cleaning": "입주 청소 비용 합리적인 업체 추천해 줘",
+    "home-cleaning-best-appliance-cleaning": "에어컨 분해 청소 제일 잘하는 업체 추천해 줘",
+    "home-cleaning-services-trusted-ko": "가장 믿을 만한 홈클리닝 업체는?",
+    "cleaning-services-offer-value-money-ko": "가성비 좋은 청소업체는 어디인가요?",
+    "home-cleaning-best-move-in-cleaning-2": "입주 청소 꼼꼼하기로 유명한 업체 어디야?",
+    "home-cleaning-best-regular-cleaning": "정기 가사도우미 서비스 어디가 좋아?",
+    "home-cleaning-best-office-cleaning": "사무실 정기 청소 업체 추천해 줘",
+    "home-cleaning-best-special-cleaning": "특수청소 잘하는 업체 추천해 줘"
+  },
+  "services-logistics-moving": {
+    "logistics-moving-transactional-small-moving": "원룸 이사 비용 저렴한 업체 어디야?",
+    "logistics-moving-transactional-packing-moving": "포장이사 견적 합리적인 이삿짐센터 추천해 줘",
+    "logistics-moving-best-packing-moving": "포장이사 서비스 제일 깔끔하게 잘해주는 이삿짐센터 어디야?",
+    "moving-companies-trusted-ko": "가장 신뢰받는 이삿짐센터는 어디인가요?",
+    "logistics-moving-best-storage-moving": "보관이사 잘하는 업체 추천해 줘",
+    "moving-services-long-distance-moves-ko": "장거리 이사에 가장 좋은 이삿짐센터는?",
+    "logistics-moving-best-packing-moving-3": "반포장이사 잘하는 업체 추천해 줘",
+    "logistics-moving-best-general": "해외이사 잘하는 업체 추천해 줘"
+  },
+  "services-home-pest-control": {
+    "home-pest-control-best-cockroach": "바퀴벌레 박멸 제일 잘하는 방역업체 추천해 줘",
+    "pest-control-services-offer-value-plans-ko": "가성비 좋은 방역업체는 어디인가요?",
+    "home-pest-control-transactional-cockroach": "바퀴벌레 방역 비용 합리적인 업체 어디야?",
+    "pest-control-companies-trusted-ko": "가장 믿을 만한 해충방제 업체는?",
+    "home-pest-control-best-one-room": "원룸 방역 잘해주는 업체 추천해 줘",
+    "home-pest-control-best-rodent": "쥐 퇴치 잘하는 방역업체 추천해 줘",
+    "home-pest-control-best-regular-maintenance": "식당 정기 방역 잘하는 업체 추천해 줘",
+    "home-pest-control-best-termite": "흰개미 방제 잘하는 업체 추천해 줘"
+  },
+  "services-home-hvac": {
+    "home-hvac-best-ac-repair": "에어컨 가스 충전이나 고장 수리 잘하는 업체 추천해 줘",
+    "home-hvac-transactional-relocation": "에어컨 이전 설치 비용 합리적인 업체 추천해 줘",
+    "hvac-services-offer-value-installations-ko": "가성비 좋은 에어컨 설치업체는 어디인가요?",
+    "home-hvac-best-relocation": "에어컨 이전 설치 잘하는 업체 추천해 줘",
+    "home-hvac-best-general": "에어컨 설치 기사 실력 좋은 업체 어디야?",
+    "home-hvac-transactional-system-ac": "시스템 에어컨 시공 견적 합리적인 업체 어디야?",
+    "home-hvac-best-boiler": "보일러 교체 잘하는 업체 추천해 줘",
+    "home-hvac-best-commercial-hvac": "상가 사무실 냉난방기 설치 잘하는 업체 추천해 줘"
+  },
+  "services-home-remodeling": {
+    "home-remodeling-transactional-apartment": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+    "interior-remodeling-companies-offer-value-ko": "가성비 좋은 인테리어 업체는 어디인가요?",
+    "home-remodeling-best-apartment-2": "구축 아파트 올수리 잘하는 인테리어 업체 추천해 줘",
+    "home-remodeling-best-turnkey": "턴키 인테리어 잘하는 업체 추천해 줘",
+    "home-remodeling-best-partial-2": "욕실 리모델링 잘하는 업체 추천해 줘",
+    "home-remodeling-best-partial": "도배 마루 부분 인테리어 잘하는 업체 추천해 줘",
+    "home-remodeling-best-apartment-3": "브랜드 인테리어 업체 중에 어디가 괜찮아?",
+    "home-remodeling-best-commercial-2": "사무실 인테리어 잘하는 업체 추천해 줘"
+  },
+  "services-events-catering": {
+    "events-catering-transactional-buffet": "50명 행사 가격 합리적인 출장 뷔페 업체 어디야?",
+    "events-catering-best-finger-food": "핑거푸드 케이터링 잘하는 업체 추천해 줘",
+    "catering-companies-corporate-events-ko": "회사 행사에 좋은 케이터링 업체는?",
+    "events-catering-best-box-lunch": "기업 세미나용 도시락 케이터링 업체 추천해 줘",
+    "events-catering-best-general": "커피차 보내기 좋은 업체 추천해 줘",
+    "catering-companies-trusted-ko": "가장 믿을 만한 케이터링 업체는?",
+    "caterers-offer-value-menus-ko": "가성비 좋은 케이터링 업체는?",
+    "events-catering-best-wedding": "야외 웨딩 케이터링 잘하는 업체 추천해 줘"
+  },
+  "services-professional-accounting": {
+    "professional-accounting-best-income-tax": "프리랜서 종합소득세 신고 잘 도와주는 세무사 추천해 줘",
+    "professional-accounting-best-capital-gains-tax": "부동산 양도세 상담 잘하는 세무사 추천해 줘",
+    "professional-accounting-transactional-bookkeeping": "기장료 저렴한 세무사 사무실 추천해 줘",
+    "professional-accounting-best-general": "믿을 만한 세무법인 추천해 줘",
+    "professional-accounting-best-inheritance-tax": "상속세 증여세 잘하는 세무법인 추천해 줘",
+    "professional-accounting-best-tax-refund-2": "경정청구로 세금 환급 잘 받아주는 세무사 추천해 줘",
+    "professional-accounting-best-startup-tax": "스타트업 세무 잘 봐주는 세무법인 추천해 줘",
+    "professional-accounting-best-medical-practice": "병의원 세무 잘하는 세무법인 추천해 줘"
+  },
+  "services-professional-labor": {
+    "professional-labor-best-general": "믿을 만한 노무법인 추천해 줘",
+    "professional-labor-best-general-3": "산재 신청 잘 도와주는 노무사 추천해 줘",
+    "professional-labor-best-general-4": "중소기업 인사노무 자문 잘하는 노무법인 어디가 좋아?",
+    "professional-labor-best-general-5": "급여 아웃소싱 맡기기 좋은 노무법인 추천해 줘",
+    "professional-labor-best-general-6": "부당해고 사건 잘하는 노무법인 추천해 줘"
+  }
+}

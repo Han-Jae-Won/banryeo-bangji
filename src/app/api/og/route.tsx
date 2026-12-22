@@ -5,8 +5,28 @@ import { findBrand } from "@/lib/brands";
 import { cardFonts } from "@/lib/card-fonts";
 import { findGap } from "@/lib/gaps";
 import { catalog, categoryLabel, isKnownCase, loadEdition, loadEditions } from "@/lib/genrank/load";
+import { loadItem } from "@/lib/quotes/load";
+import { itemOf } from "@/lib/quotes/items";
+import { judgePrice, marketOf, parseMoney, parseQty, range, won } from "@/lib/quotes/quotes";
 import { shortRegion, SOURCE, weekLabel } from "@/lib/labels";
 import { sortLocal } from "@/lib/local";
+
+/** 견적 페이지: 금액이 있으면 판정을, 없으면 보통 범위를 크게 쓴다. */
+async function quoteCard(q: URLSearchParams): Promise<Card | null> {
+  const item = itemOf(q.get("q") ?? "");
+  const region = q.get("r") ?? "";
+  if (!item || (region && !isKnownCase(item.category, region))) return null;
+  const data = (await loadItem(item.slug))!;
+  const m = marketOf(data.quotes, item.slug, region || null);
+  const place = region ? `${shortRegion(catalog.regions[region])} ` : "";
+  if (!m) return { title: `${place}${item.label}`, big: "?", unit: "", line: "이번 주 AI 답변에는 값이 너무 적습니다", week: data.week };
+  const usual = `AI가 말한 보통 범위 ${item.per} ${range(m.low, m.high)}`;
+  const total = parseMoney(q.get("p") ?? "");
+  if (!total) return { title: `${place}${item.label} 견적, 얼마면 통과될까`, big: won(m.middle), unit: item.per, line: usual, week: data.week };
+  const qty = parseQty(q.get("n") ?? "", item);
+  const v = judgePrice(item, m, total, qty);
+  return { title: `${place}${item.label}${item.qty ? ` ${qty}${item.qty.unit}` : ""} ${won(total)}`, big: q.has("ask") ? "결재 요청" : { approve: "승인", pricey: "반려", cheap: "보류" }[v.call], unit: q.has("ask") ? "" : `“${v.line}”`, line: usual, week: data.week };
+}
 
 interface Card { title: string; big: string; unit: string; line: string; week: string }
 
@@ -34,7 +54,7 @@ async function find(c: string, r: string, b: string): Promise<Card | null> {
 /** 업종, 질문, 브랜드 페이지의 링크 미리보기. 페이지마다 그 페이지의 숫자를 그린다. */
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
-  const card = await find(q.get("c") ?? "", q.get("r") ?? "", q.get("b") ?? "");
+  const card = q.has("q") ? await quoteCard(q) : await find(q.get("c") ?? "", q.get("r") ?? "", q.get("b") ?? "");
   if (!card) return new Response("이번 측정 주 자료에 없는 페이지입니다.", { status: 404 });
   return new ImageResponse(
     (
@@ -45,7 +65,7 @@ export async function GET(request: NextRequest) {
           </div>
           <span style={{ marginTop: 44, fontSize: card.title.length > 16 ? 56 : 72, fontWeight: 700, lineHeight: 1.2 }}>{card.title}</span>
           <div style={{ display: "flex", alignItems: "baseline", marginTop: "auto", color: "#C81E2C", fontWeight: 700 }}>
-            <span style={{ fontSize: 180, lineHeight: 1 }}>{card.big}</span><span style={{ fontSize: 56, marginLeft: 16 }}>{card.unit}</span>
+            <span style={{ fontSize: card.big.length > 6 ? 116 : 180, lineHeight: 1 }}>{card.big}</span><span style={{ fontSize: 48, marginLeft: 24 }}>{card.unit}</span>
           </div>
           <span style={{ marginTop: 12, fontSize: 32, lineHeight: 1.4 }}>{card.line}</span>
           <span style={{ marginTop: 22, fontSize: 22, color: "#4E5968" }}>{`${weekLabel(card.week)} · ${SOURCE}`}</span>

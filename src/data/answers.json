@@ -1,0 +1,4253 @@
+{
+ "week": "2026-12-20",
+ "categories": {
+  "services-home-cleaning": {
+   "quotes": [
+    {
+     "item": "move-in-cleaning",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "업체 등록 페이지에는 입주·이사청소가 평당 12,000원부터라고 안내돼 있지만, ‘부터’ 가격이므로 집 상태와 추가 작업에 따른 최종 금액을 꼭 받아보세요.",
+     "low": 12000,
+     "high": 12000,
+     "from": true
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "강남구 입주청소는 평균 평당 약 1만~1만 5천 원대(20평대 20만~30만 원대, 30평대 30만~40만 원대 선, 옵션·오염도에 따라 변동)로 형성되어 있으며, 2~3곳의 항목별 견적을 비교해 고르는 것이 안전합니다.",
+     "low": 10000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "34평 기준으로는 A업체 34만 원, B업체 42만 원, C업체 51만 원처럼 업체별로 차이가 큰 사례도 있습니다.",
+     "low": 10000,
+     "high": 10000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "온빛클린 — 후기 70개·평점 4.9. 하루 한 집 작업과 7일 A/S를 안내하며, 공개 가격은 평당 1만 원부터예요.",
+     "low": 10000,
+     "high": 10000,
+     "from": true
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "머씨클린 안내 기준 | 원룸 160,000원 / 투룸(20평 미만) 220,000원 / 쓰리룸(20평 미만) 240,000원 | 20평 이상 평당 11,000원 안내",
+     "low": 11000,
+     "high": 11000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "24평형 평균 | 약 24만~37만 원대 | 플랫폼·조사 기준 편차 있음",
+     "low": 10000,
+     "high": 15417,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "34평형 평균 | 약 34만~55만 원대 | 오염도·추가 공정에 따라 변동",
+     "low": 10000,
+     "high": 16176,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "일반 평당 참고 | 약 10,000~15,000원 수준 | 니코틴·곰팡이·보양지 잔여물 별도 확인 필요",
+     "low": 10000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "text": "게시 가격은 평당 1만 2천 원부터라, 집 구조와 추가 작업을 포함한 최종 금액을 문의해 보세요.",
+     "low": 12000,
+     "high": 12000,
+     "from": true
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "text": "30평대 이상. 평당 약 11,000원 ~ 13,000원 선",
+     "low": 11000,
+     "high": 13000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "text": "평수별로 보면, 입주청소 기준 10평형은 약 18~25만원, 24평형은 28~38만원, 34평형은 38~48만원 수준이라는 자료가 있습니다.",
+     "low": 18000,
+     "high": 25000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "text": "평수별로 보면, 입주청소 기준 10평형은 약 18~25만원, 24평형은 28~38만원, 34평형은 38~48만원 수준이라는 자료가 있습니다.",
+     "low": 11667,
+     "high": 15833,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "text": "평수별로 보면, 입주청소 기준 10평형은 약 18~25만원, 24평형은 28~38만원, 34평형은 38~48만원 수준이라는 자료가 있습니다.",
+     "low": 11176,
+     "high": 14118,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "text": "부산 지역의 일반적인 전문 청소 업체 비용은 보통 공급 평당 약 13,000원 ~ 15,000원 선으로 형성되어 있습니다.",
+     "low": 13000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "text": "업체 홈페이지 기준 부산 지역 공급면적 평당 국산 세제 12,000원, 독일 세제 13,000원이며, 청소 후 일주일 A/S를 안내합니다.",
+     "low": 12000,
+     "high": 12000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "text": "일반적으로 평당 약 10,000~15,000원 선에서 형성되며, 구축·니코트·발코니 확장·붙박이장 수량에 따라 추가금이 붙을 수 있습니다.",
+     "low": 10000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "text": "공개된 대구·전국 기준으로는 일반 입주·이사청소가 평당 약 1.1만~1.5만 원, 신축 분진 제거는 평당 약 1.2만~1.8만 원 선에서 형성되는 경우가 많습니다.",
+     "low": 11000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "text": "공개된 대구·전국 기준으로는 일반 입주·이사청소가 평당 약 1.1만~1.5만 원, 신축 분진 제거는 평당 약 1.2만~1.8만 원 선에서 형성되는 경우가 많습니다.",
+     "low": 12000,
+     "high": 18000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "text": "다른 자료에서는 대전 지역 아파트 기준으로 많이 보이는 범위는 평당 1만 2천 원에서 1만 5천 원 선입니다.",
+     "low": 12000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "text": "이수클린 — 우선 견적 받아볼 곳: 서구 갈마동 기반. 프로필에 평점 5.0·후기 21개, 아파트 기준 평당 1만3천 원부터라고 나와 있어요.",
+     "low": 13000,
+     "high": 13000,
+     "from": true
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "text": "대전 입주청소는 보통 공급면적 기준 평당 약 10,000~13,000원 선에서 형성되며, 30평대 아파트 기준으로 추가 옵션이나 오염도에 따라 30만~50만 원 안팎으로 잡히는 경우가 많습니다.",
+     "low": 10000,
+     "high": 13000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "text": "일더하기 청소: 공급면적 19평 투룸 기준 30만원 언더로 진행된 후기가 있으며, 추가 비용 없이 소파 청소 등을 진행한 사례가 있습니다.",
+     "low": 15789,
+     "high": 15789,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-cleaning-transactional-move-in-cleaning",
+     "region": null,
+     "text": "한 블로그는 입주 청소 평당 가격을 대략 1만~1만 5천 원 수준으로 제시하고, 24평이라면 24만 원~36만 원 선으로 예상 견적을 낼 수 있다고 설명합니다.",
+     "low": 10000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-cleaning-transactional-move-in-cleaning",
+     "region": null,
+     "text": "현재 일반적인 입주·이사 청소 비용은 평당 약 12,000원 ~ 15,000원 선입니다.",
+     "low": 12000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-cleaning-transactional-move-in-cleaning",
+     "region": null,
+     "text": "예: 24평 기준 약 26만 원 ~ 33만 원 / 34평 기준 약 37만 원 ~ 45만 원 선 (구조나 옵션에 따라 변동)",
+     "low": 10833,
+     "high": 13750,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-cleaning-transactional-move-in-cleaning",
+     "region": null,
+     "text": "예: 24평 기준 약 26만 원 ~ 33만 원 / 34평 기준 약 37만 원 ~ 45만 원 선 (구조나 옵션에 따라 변동)",
+     "low": 10882,
+     "high": 13235,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-cleaning-transactional-move-in-cleaning",
+     "region": null,
+     "text": "일반적인 입주·이사 청소는 평당 11,000원 ~ 15,000원 선이 합리적인 적정 시세입니다.",
+     "low": 11000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/naver-ai-overview",
+     "question": "home-cleaning-transactional-move-in-cleaning",
+     "region": null,
+     "text": "평균 비용 참고: 33평 기준 평당 1만 원대에서 1만 5천 원대 사이를 참고할 수 있으나, 이는 청소 범위에 따라 크게 달라질 수 있습니다.",
+     "low": 10000,
+     "high": 10000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "cleaning-services-offer-value-money-ko",
+     "region": null,
+     "text": "한 자료는 평당 비용을 평당 10,000원 ~ 15,000원 선으로 보고 있습니다.",
+     "low": 10000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "cleaning-services-offer-value-money-ko",
+     "region": null,
+     "text": "평수별로 보면 숨고 실거래 기준 18평: 210,000원, 24평: 260,000원, 32평: 320,000원입니다.",
+     "low": 11667,
+     "high": 11667,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "cleaning-services-offer-value-money-ko",
+     "region": null,
+     "text": "평수별로 보면 숨고 실거래 기준 18평: 210,000원, 24평: 260,000원, 32평: 320,000원입니다.",
+     "low": 10833,
+     "high": 10833,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "cleaning-services-offer-value-money-ko",
+     "region": null,
+     "text": "평수별로 보면 숨고 실거래 기준 18평: 210,000원, 24평: 260,000원, 32평: 320,000원입니다.",
+     "low": 10000,
+     "high": 10000,
+     "from": false
+    },
+    {
+     "item": "move-in-cleaning",
+     "model": "serpapi/naver-ai-mode",
+     "question": "cleaning-services-offer-value-money-ko",
+     "region": null,
+     "text": "다른 후기에서는 평당 1만 1천 ~ 1만 2천 원으로 소개됐지만, 이 가격은 후기 속 사례이므로 현재 견적과는 별개입니다.",
+     "low": 11000,
+     "high": 12000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "02-558-2600",
+     "vendor": {
+      "id": "baccccd9-8cb7-4623-a255-4c6a04fdd025",
+      "name": "메리메이드코리아"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "1800-6594",
+     "vendor": {
+      "id": "25160ccb-fef3-432e-9e46-de1265f95730",
+      "name": "벨리니스 가사도우미"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "02-704-3366",
+     "vendor": {
+      "id": "dec267a2-71c2-4d35-ac9c-6c24ec2f8e63",
+      "name": "정리수납전문가 이사후애(愛)"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "050-7134-1389",
+     "vendor": {
+      "id": "f597c5d6-ed0d-4b40-b96a-2a4bf05e6ad3",
+      "name": "사무실청소 청소애 강남점"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "0504-2546-8011",
+     "vendor": {
+      "id": "ef635767-2259-43b2-895f-9e623236c212",
+      "name": "온빛클린"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "0504-4642-8891",
+     "vendor": {
+      "id": "a5e622ce-670f-49d4-91ec-c1e6844766f9",
+      "name": "더클린데이 송파점"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "070-8015-1408",
+     "vendor": {
+      "id": "f20d6a6d-16b4-48d5-8ef5-553ab4151ed7",
+      "name": "그날엔클린"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "0503-6982-1003",
+     "vendor": {
+      "id": "c083d6f2-918e-4ea0-aa80-941ab6952b9c",
+      "name": "공감입주청소"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "0504-4099-8543",
+     "vendor": {
+      "id": "517007fd-6eea-4ebc-af14-f13597df7ac5",
+      "name": "청소의신 마포점"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "0504-3041-4634",
+     "vendor": {
+      "id": "47d3849a-8f73-4154-a024-d001f90766aa",
+      "name": "세세클린"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": "1644-3575",
+     "vendor": {
+      "id": "a4325537-e596-41b6-b79e-abd2b877f7b4",
+      "name": "윤홈케어"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-cleaning-best-office-cleaning",
+     "region": null,
+     "phone": "1522-7396",
+     "vendor": {
+      "id": "a2eb243a-d4de-46fe-8db3-07548a62cbbb",
+      "name": "크린앤서비스"
+     }
+    }
+   ]
+  },
+  "services-logistics-moving": {
+   "quotes": [
+    {
+     "item": "moving-1t",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "text": "대략적인 시세 참고: 지역·물량·사다리차 여부에 따라 달라지지만, 참고 자료 기준 포장이사는 1톤(원룸 전후) 50만~60만 원대, 2.5톤 100만~120만 원대, 5톤 150만~180만 원대 선으로 거론됩니다.",
+     "low": 500000,
+     "high": 600000,
+     "from": false
+    },
+    {
+     "item": "moving-5t",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "text": "대략적인 시세 참고: 지역·물량·사다리차 여부에 따라 달라지지만, 참고 자료 기준 포장이사는 1톤(원룸 전후) 50만~60만 원대, 2.5톤 100만~120만 원대, 5톤 150만~180만 원대 선으로 거론됩니다.",
+     "low": 1000000,
+     "high": 1200000,
+     "from": false
+    },
+    {
+     "item": "moving-5t",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "text": "대략적인 시세 참고: 지역·물량·사다리차 여부에 따라 달라지지만, 참고 자료 기준 포장이사는 1톤(원룸 전후) 50만~60만 원대, 2.5톤 100만~120만 원대, 5톤 150만~180만 원대 선으로 거론됩니다.",
+     "low": 1500000,
+     "high": 1800000,
+     "from": false
+    },
+    {
+     "item": "moving-5t",
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "text": "업체가 게시한 5톤 포장이사 가격은 90만~140만 원이지만, 실제 비용은 짐·층수·사다리차 등에 따라 달라질 수 있으니 방문견적으로 확인하세요.",
+     "low": 900000,
+     "high": 1400000,
+     "from": false
+    },
+    {
+     "item": "moving-1t",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "text": "평균 견적 시세. 울산 기준 포장이사 평균 비용은 1톤(원룸) 약 50만 원, 2.5톤 약 100만 원, 5톤(가정이사) 약 130만 원 선에 형성되어 있습니다.",
+     "low": 500000,
+     "high": 500000,
+     "from": false
+    },
+    {
+     "item": "moving-5t",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "text": "평균 견적 시세. 울산 기준 포장이사 평균 비용은 1톤(원룸) 약 50만 원, 2.5톤 약 100만 원, 5톤(가정이사) 약 130만 원 선에 형성되어 있습니다.",
+     "low": 1000000,
+     "high": 1000000,
+     "from": false
+    },
+    {
+     "item": "moving-5t",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "text": "평균 견적 시세. 울산 기준 포장이사 평균 비용은 1톤(원룸) 약 50만 원, 2.5톤 약 100만 원, 5톤(가정이사) 약 130만 원 선에 형성되어 있습니다.",
+     "low": 1300000,
+     "high": 1300000,
+     "from": false
+    },
+    {
+     "item": "moving-1t",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "logistics-moving-transactional-small-moving",
+     "region": null,
+     "text": "반포장 / 포장 이사: 원룸 포장이사는 자료에 따라 40~70만원 (1톤 기준), 또는 30~50만원으로 차이가 있습니다.",
+     "low": 400000,
+     "high": 700000,
+     "from": false
+    },
+    {
+     "item": "moving-1t",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "logistics-moving-transactional-small-moving",
+     "region": null,
+     "text": "반포장 / 포장 이사: 원룸 포장이사는 자료에 따라 40~70만원 (1톤 기준), 또는 30~50만원으로 차이가 있습니다.",
+     "low": 300000,
+     "high": 500000,
+     "from": false
+    },
+    {
+     "item": "moving-1t",
+     "model": "serpapi/google-ai-overview",
+     "question": "logistics-moving-transactional-small-moving",
+     "region": null,
+     "text": "원룸 기준(짐량·톤수·거리 따라 변동): 일반이사 약 12만~25만 원대, 반포장이사 약 25만~30만 원대, 포장이사 약 30만~50만 원대 선에서 거론되는 편입니다.",
+     "low": 300000,
+     "high": 500000,
+     "from": false
+    },
+    {
+     "item": "moving-1t",
+     "model": "serpapi/naver-ai-mode",
+     "question": "logistics-moving-transactional-small-moving",
+     "region": null,
+     "text": "| 포장이사 | 45만 ~ 55만 원 | 포장부터 운반, 기본 정리까지 업체가 담당 |",
+     "low": 450000,
+     "high": 550000,
+     "from": false
+    },
+    {
+     "item": "moving-1t",
+     "model": "serpapi/naver-ai-overview",
+     "question": "logistics-moving-transactional-small-moving",
+     "region": null,
+     "text": "| 포장이사 | 40만원 ~ | 포장, 운반, 도착지 정리까지 전 과정 지원 |",
+     "low": 400000,
+     "high": 400000,
+     "from": true
+    },
+    {
+     "item": "moving-5t",
+     "model": "serpapi/google-ai-overview",
+     "question": "logistics-moving-transactional-packing-moving",
+     "region": null,
+     "text": "20평대 (2.5톤~5톤). 100만 원 ~ 150만 원",
+     "low": 1000000,
+     "high": 1500000,
+     "from": false
+    },
+    {
+     "item": "moving-5t",
+     "model": "serpapi/google-ai-overview",
+     "question": "logistics-moving-transactional-packing-moving",
+     "region": null,
+     "text": "30평대 (5톤 이상). 130만 원 ~ 220만 원",
+     "low": 1300000,
+     "high": 2200000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": "1522-9777",
+     "vendor": {
+      "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+      "name": "아정당 이사"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": "1833-2481",
+     "vendor": {
+      "id": "b8612227-d43f-45fe-aed0-81e524842f6e",
+      "name": "이사뽐뿌"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": "051-508-2424",
+     "vendor": {
+      "id": "5474a3de-59cd-4c42-9104-f708723dadf0",
+      "name": "부산태원이삿짐"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": "051-525-9000",
+     "vendor": {
+      "id": "c7b3ec69-677c-406f-a588-b6ffa292d746",
+      "name": "롯데트랜스"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": "1670-2472",
+     "vendor": {
+      "id": "e6f17947-b52b-4ff3-b0c5-1cce7425f8bb",
+      "name": "전국스마트이사몰"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": "080-424-4545",
+     "vendor": {
+      "id": "6efe5d56-ad99-4097-b41c-c465f39d2b71",
+      "name": "가마익스프레스"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": "070-5235-3694",
+     "vendor": {
+      "id": "54920a99-3258-4317-acab-914c590b5302",
+      "name": "인천 포장이사비교견적 아정당 이삿짐센터 연수 217호점"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": "070-5235-3670",
+     "vendor": {
+      "id": "4fd3d044-9761-4845-bb67-3c37f3e6fc07",
+      "name": "인천 포장이사비교견적 아정당 이삿짐센터 동양 32호점"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": "070-8271-0315",
+     "vendor": {
+      "id": "76912601-ca39-4dc2-9874-405a585c6ae4",
+      "name": "좋은아저씨용달이사화물"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": "070-8271-0315",
+     "vendor": {
+      "id": "76912601-ca39-4dc2-9874-405a585c6ae4",
+      "name": "좋은아저씨용달이사화물"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": "0507-1411-2427",
+     "vendor": {
+      "id": "c5866f95-6201-4a22-94c0-646fa1ef35aa",
+      "name": "OK대덕이사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": "1661-2410",
+     "vendor": {
+      "id": "2c29a6fc-b1fe-4854-8742-dadfcf1c1039",
+      "name": "온나라이삿짐센터"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": "1566-3232",
+     "vendor": {
+      "id": "e646a906-2ee7-4395-91ba-aa151eb9344d",
+      "name": "동원익스프레스"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": "1877-9824",
+     "vendor": {
+      "id": "e646a906-2ee7-4395-91ba-aa151eb9344d",
+      "name": "동원익스프레스"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": "1877-9824",
+     "vendor": {
+      "id": "10d648b3-4074-412e-8f14-7a23ad23cfe2",
+      "name": "건우익스프레스"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": "0508-9593-2395",
+     "vendor": {
+      "id": "3c385907-6083-4dc6-9035-711ba130a8cd",
+      "name": "블루트랜스"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": "0504-4648-5361",
+     "vendor": {
+      "id": "3c385907-6083-4dc6-9035-711ba130a8cd",
+      "name": "블루트랜스"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": "062-368-2488",
+     "vendor": {
+      "id": "a006d763-0854-485c-9452-2ce29a3fe99d",
+      "name": "극동이삿짐센터"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "1644-7224",
+     "vendor": {
+      "id": "49872f84-f2fb-4840-99a9-8fba78cb9940",
+      "name": "이사냥"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "031-257-8000",
+     "vendor": {
+      "id": "e6f49e65-94a7-4979-99dd-7ffd03583ace",
+      "name": "오케이이사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": "052-223-9999",
+     "vendor": {
+      "id": "2deb7bd5-f1a6-47fc-af00-ddd3cef83bb9",
+      "name": "이사하기좋은날"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": "052-295-0024",
+     "vendor": {
+      "id": "9c9e9d7b-6bc8-498c-80b4-8de2f4cc604a",
+      "name": "쌩쌩이사몰"
+     }
+    }
+   ]
+  },
+  "services-home-pest-control": {
+   "quotes": [
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "text": "원룸 거주자의 커뮤니티 글에서는 저가 사설업체를 불렀다가 원룸 기준 6만원이면 된다더라는 가격으로 맡겼는데, 조치가 미흡해 실망했다는 경험담이 있습니다.",
+     "low": 60000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "text": "평균 비용. 가정집 기준 단발성 해충 방역은 면적과 해충 종류에 따라 보통 7만 원~12만 원 선이며, 30평형대 식당 정기 방역은 지역 업체 기준 월 4만 5천 원~5만 원대에 형성되어 있습니다.",
+     "low": 70000,
+     "high": 120000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "text": "평균 비용. 가정집 기준 단발성 해충 방역은 면적과 해충 종류에 따라 보통 7만 원~12만 원 선이며, 30평형대 식당 정기 방역은 지역 업체 기준 월 4만 5천 원~5만 원대에 형성되어 있습니다.",
+     "low": 45000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "text": "예상 비용: 숨고 기준 해충 방역 평균은 건당 88,000원(최저 68,000원~최고 120,000원) 선이며, 후기 사례로는 월 35,000원대 관리 문의 사례도 있습니다.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "text": "예상 비용: 숨고 기준 해충 방역 평균은 건당 88,000원(최저 68,000원~최고 120,000원) 선이며, 후기 사례로는 월 35,000원대 관리 문의 사례도 있습니다.",
+     "low": 35000,
+     "high": 35000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "text": "원룸형 해충방역은 80,000원부터, 30평 이상 가정집은 150,000원부터로 안내되어 있습니다.",
+     "low": 80000,
+     "high": 80000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "text": "원룸형 해충방역은 80,000원부터, 30평 이상 가정집은 150,000원부터로 안내되어 있습니다.",
+     "low": 150000,
+     "high": 150000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "text": "벌레잡는총각들 대전방역 — 당근에 후기 132개, 평점 4.9로 등록돼 있고, 원룸 방역은 6만 원부터 안내돼 있어요.",
+     "low": 60000,
+     "high": 60000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "text": "당근마켓 지역 프로필에 해충 방역 업체로 올라 있고, 가격대는 6만~9만 원으로 표시되어 있습니다.",
+     "low": 60000,
+     "high": 90000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "text": "벌레잡는총각들 — 서북구 두정동 기반. 공개된 당근 업체 페이지에 후기 23개, 평점 4.8, 가정집 방역 5만 원부터로 안내돼 있어 가정집 해충 방제 후보로 괜찮아 보여요.",
+     "low": 50000,
+     "high": 50000,
+     "from": true
+    },
+    {
+     "item": "pest-monthly",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "text": "1년 4회(분기별 1회 방문) '365 플랜'이 월 22,000원부터이며, 지속적인 관리와 재발 방지를 원하는 고객에게 적합하다고 소개되어 있습니다.",
+     "low": 22000,
+     "high": 22000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "text": "해충오케이 — 완산구 중화산동 소재. 당근 업체 페이지 기준 후기 37개, 바퀴벌레 방역은 19평 10만 원부터 안내돼 있습니다.",
+     "low": 100000,
+     "high": 100000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-cockroach",
+     "region": null,
+     "text": "비용 구조 | 초기 집중 퇴치(2~3회) 후 월 정기결제 (원룸 기준 초기 20만 원대, 월 2만 원대) | 1회 방문당 평균 5만~15만 원대 (약정 없음)",
+     "low": 200000,
+     "high": 200000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-cockroach",
+     "region": null,
+     "text": "비용 구조 | 초기 집중 퇴치(2~3회) 후 월 정기결제 (원룸 기준 초기 20만 원대, 월 2만 원대) | 1회 방문당 평균 5만~15만 원대 (약정 없음)",
+     "low": 20000,
+     "high": 20000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-cockroach",
+     "region": null,
+     "text": "비용 구조 | 초기 집중 퇴치(2~3회) 후 월 정기결제 (원룸 기준 초기 20만 원대, 월 2만 원대) | 1회 방문당 평균 5만~15만 원대 (약정 없음)",
+     "low": 50000,
+     "high": 150000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-overview",
+     "question": "home-pest-control-best-cockroach",
+     "region": null,
+     "text": "방역 비용은 면적과 주거 형태에 따라 다르며, 원룸(10평 미만)의 경우 1회 기본 시공이 6 ~ 10만 원 선에서 시작할 수 있습니다.",
+     "low": 60000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "원룸 / 10평 이하 | 약 6만 ~ 10만 원 | 초기 2개월 약 16만~22만 원 + 이후 월 2만 원대",
+     "low": 60000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/google-ai-overview",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "원룸 / 10평 이하 | 약 6만 ~ 10만 원 | 초기 2개월 약 16만~22만 원 + 이후 월 2만 원대",
+     "low": 20000,
+     "high": 20000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "20~30평대 아파트 | 약 10만 ~ 18만 원 | 초기 2개월 약 20만~34만 원 + 이후 월 2만~3만 원대",
+     "low": 100000,
+     "high": 180000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/google-ai-overview",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "20~30평대 아파트 | 약 10만 ~ 18만 원 | 초기 2개월 약 20만~34만 원 + 이후 월 2만~3만 원대",
+     "low": 20000,
+     "high": 30000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/naver-ai-mode",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "| 세스코 | 16만 ~ 20만원 | 월 2만 ~ 4만원 | 무상 재시공 |",
+     "low": 20000,
+     "high": 40000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/naver-ai-mode",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "| 지역 사설 업체 | 3만 ~ 6만원 | 월 2만 ~ 3만원 | 대부분 없음 |",
+     "low": 20000,
+     "high": 30000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/naver-ai-mode",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "세스코는 초기 3회 집중 시공과 이후 정기 관리를 묶어 1년 기준 월 3만 ~ 5만원 수준으로 안내합니다.",
+     "low": 30000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-overview",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "일반적으로 원룸 방역은 5 ~ 8만원, 아파트(30평) 방역은 8 ~ 15만원 수준이며, 바퀴벌레 박멸은 10 ~ 20만원 정도를 예상할 수 있습니다.",
+     "low": 50000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-overview",
+     "question": "pest-control-services-offer-value-plans-ko",
+     "region": null,
+     "text": "일반적으로 원룸 방역은 5 ~ 8만원, 아파트(30평) 방역은 8 ~ 15만원 수준이며, 바퀴벌레 박멸은 10 ~ 20만원 정도를 예상할 수 있습니다.",
+     "low": 80000,
+     "high": 150000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "서울 원룸 기준으로 원룸 바퀴벌레 방역 1회 5만원부터를 내세우는 업체도 있습니다.",
+     "low": 50000,
+     "high": 50000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "여러 블로그를 종합하면 바퀴벌레 방역 1회 비용은 보통 6만 5천 원~13만 원 정도로 보입니다.",
+     "low": 65000,
+     "high": 130000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "지역별 블로그에서는 초기 단계라면 기본 1회 방역으로 9만원-11만원(서초구 10평 기준) 정도로 안내합니다.",
+     "low": 90000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "한 블로그 기준 10평 이하 원룸 1회성 방역 167,000원으로 표기되어 있습니다.",
+     "low": 167000,
+     "high": 167000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "온크린, 제로퍼펙방역: 블로그에서 원룸 8만 원, 20평대 9~10만 원 선으로 소개됩니다.",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "온크린, 제로퍼펙방역: 블로그에서 원룸 8만 원, 20평대 9~10만 원 선으로 소개됩니다.",
+     "low": 90000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "원룸/투룸 기준 초기 출동 및 1회성 또는 정기 관리 시 대략 15만 원 ~ 25만 원 이상 (평수와 오염도에 따라 맞춤 견적이므로 차이가 큼)",
+     "low": 150000,
+     "high": 250000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "원룸/오피스텔 기준 5만 원 ~ 8만 원 대",
+     "low": 50000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "투룸/쓰리룸 기준 7만 원 ~ 12만 원 대 (평균 건당 8만 원 선)",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "openai/gpt-6-luna",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "대략적인 가격 참고로는 숨고 제휴 방역은 30평 미만 8만 8천 원부터이고, 지역 업체는 원룸 기준 5만 원대부터 공개한 곳도 있어요.",
+     "low": 88000,
+     "high": 88000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "openai/gpt-6-luna",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "대략적인 가격 참고로는 숨고 제휴 방역은 30평 미만 8만 8천 원부터이고, 지역 업체는 원룸 기준 5만 원대부터 공개한 곳도 있어요.",
+     "low": 50000,
+     "high": 50000,
+     "from": true
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "원룸 기준 일회성 5만 원, 6개월 보장형 8만 원이며, 20평 이하는 각각 5.5만 원, 9만 원 선으로 매우 합리적입니다.",
+     "low": 50000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "원룸 기준 일회성 5만 원, 6개월 보장형 8만 원이며, 20평 이하는 각각 5.5만 원, 9만 원 선으로 매우 합리적입니다.",
+     "low": 55000,
+     "high": 55000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "코스트크린: 평수별 기본 단가(원룸 7만 원, 10평형 8만 원, 20평형 9만 원 등)를 명시하고 있습니다.",
+     "low": 70000,
+     "high": 70000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "코스트크린: 평수별 기본 단가(원룸 7만 원, 10평형 8만 원, 20평형 9만 원 등)를 명시하고 있습니다.",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "코스트크린: 평수별 기본 단가(원룸 7만 원, 10평형 8만 원, 20평형 9만 원 등)를 명시하고 있습니다.",
+     "low": 90000,
+     "high": 90000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "원룸·투룸(10평 이하) 1회 방역 기준 보통 7만~12만 원 선에서 형성되어 있습니다.",
+     "low": 70000,
+     "high": 120000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-mode",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "버그박사는 평수에 따라 원룸 7만 원, 20평 이하 8만 원, 30평 이하 9만 원으로 안내하며, 6개월 이내 재발 시 1회 무료 사후관리(A/S)를 제공해요.",
+     "low": 70000,
+     "high": 70000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-mode",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "버그박사는 평수에 따라 원룸 7만 원, 20평 이하 8만 원, 30평 이하 9만 원으로 안내하며, 6개월 이내 재발 시 1회 무료 사후관리(A/S)를 제공해요.",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-mode",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "버그박사는 평수에 따라 원룸 7만 원, 20평 이하 8만 원, 30평 이하 9만 원으로 안내하며, 6개월 이내 재발 시 1회 무료 사후관리(A/S)를 제공해요.",
+     "low": 90000,
+     "high": 90000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "| 원룸/소형 공간 1회 방역 | 약 5만 ~ 10만 원대 | 면적과 발생 정도에 따라 차이가 발생합니다 . |",
+     "low": 50000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/naver-ai-overview",
+     "question": "home-pest-control-transactional-cockroach",
+     "region": null,
+     "text": "| 아파트/빌라 1회 방역 | 약 10만 ~ 20만 원대 | 평수와 방제 범위에 따라 비용이 달라집니다 . |",
+     "low": 100000,
+     "high": 200000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "pest-control-companies-trusted-ko",
+     "region": null,
+     "text": "그린라인 / 지역·플랫폼 업체: 전국 22개 센터·지사 기반의 해충방제·소독을 내세우는 그린라인 같은 중견 업체나, 숨고 등에서 건당 평균 88,000원(68,000원~120,000원 선 안내) 수준으로 비교할 수 있는 지역 방역 업체도 있습니다.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "한 자료에서는 원룸(10평 미만)의 브랜드 업체 1회 집중 퇴치 비용을 160,000~190,000원으로 제시했습니다.",
+     "low": 160000,
+     "high": 190000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "한 자료에서는 원룸 기준 8만 원 선으로 소개했습니다.",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "한 블로그는 바퀴벌레 방역 1회 비용이 보통 6만 5천 원~13만 원 정도라고 했습니다.",
+     "low": 65000,
+     "high": 130000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "저가 업체 후기 중에는 원룸 기준 6만 원이라 불렀는데 틈 막기 없이 약만 치고 끝났다는 불만도 있습니다.",
+     "low": 60000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "원룸 기준 평균 비용(약 7만 원~12만 원 선)과 실제 이용자들의 생생한 리뷰를 확인하고 선택하기 좋습니다.",
+     "low": 70000,
+     "high": 120000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "(CESCO). 원룸(10평 미만) 기준 약 16만~20만 원대의 초기 집중 퇴치 비용이 발생하며, 이후 월 2만 원대 초반의 정기 관리로 전환할 수 있습니다.",
+     "low": 160000,
+     "high": 200000,
+     "from": false
+    },
+    {
+     "item": "pest-monthly",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "(CESCO). 원룸(10평 미만) 기준 약 16만~20만 원대의 초기 집중 퇴치 비용이 발생하며, 이후 월 2만 원대 초반의 정기 관리로 전환할 수 있습니다.",
+     "low": 20000,
+     "high": 20000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": ". 원룸 기준 1회성 방역은 약 5만 원 선, 6개월 보장형은 약 8만 원 선의 투명한 정찰제 단가를 운영합니다.",
+     "low": 50000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": ". 원룸 초기 방역 약 6만 원, 3개월 보장형 약 10만 원 수준으로 운영되며, 상세 기준은 제로벅스 해충방역 단가표 를 참고하시면 됩니다.",
+     "low": 60000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "(Soomgo) 및 (Miso). 원룸 해충 방역 평균 시세는 건당 7만~10만 원 선입니다.",
+     "low": 70000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-one-room",
+     "region": null,
+     "text": "중소 전문업체 | 버그제로, 바이러스119, 제로벅스 | 1회 5~6만 원 / 보장형 8~10만 원 | 1~2회 집중 케어로 가성비 있게 해결하고 싶을 때",
+     "low": 50000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-rodent",
+     "region": null,
+     "text": "평균 견적은 1회 기준 7만~10만 원 선에서 형성되어 있으며, 면적이나 재방문 횟수에 따라 달라집니다.",
+     "low": 70000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "pest-once",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-pest-control-best-regular-maintenance",
+     "region": null,
+     "text": "숨고 기준 평균 건당 8만 8,000원 선이며, 월 정기 관리 계약 시 4만~7만 원대(20평 이하 기준)로도 계약이 가능합니다.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": "1566-8496",
+     "vendor": {
+      "id": "596a5245-f697-4f4b-9bbc-931ffc3e5c2b",
+      "name": "부산방역"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": "1577-3369",
+     "vendor": {
+      "id": "596a5245-f697-4f4b-9bbc-931ffc3e5c2b",
+      "name": "부산방역"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": "0504-0653-6279",
+     "vendor": {
+      "id": "cd73c147-ef66-4021-a713-f86bb042ce88",
+      "name": "벌레잡는남자"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": "053-653-6151",
+     "vendor": {
+      "id": "1645d413-084d-4ed1-9732-abc718b3a52e",
+      "name": "남송환경"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": "053-653-6151",
+     "vendor": {
+      "id": "1645d413-084d-4ed1-9732-abc718b3a52e",
+      "name": "남송환경"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": "0504-2547-6260",
+     "vendor": {
+      "id": "d1510007-2adc-4e17-b87d-09ddd533c791",
+      "name": "동네방역 박멸대장 대전점"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": "1577-5890",
+     "vendor": {
+      "id": "b3c00cd5-3df0-43b5-83c6-2b1831c89ee3",
+      "name": "제로키퍼"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": "0508-9308-0307",
+     "vendor": {
+      "id": "4167aa4e-a7f1-4849-83a8-af8df1b6aa36",
+      "name": "벌레잡는총각들 대전방역"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": "1668-2047",
+     "vendor": {
+      "id": "a6ed5e6a-a197-4ffa-afff-43be3d0befeb",
+      "name": "동성제로케어"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": "1577-5890",
+     "vendor": {
+      "id": "b3c00cd5-3df0-43b5-83c6-2b1831c89ee3",
+      "name": "제로키퍼"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "0508-9594-8260",
+     "vendor": {
+      "id": "1eca2b4f-78e2-47e6-bb20-18e3b8c98500",
+      "name": "필립방역"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "1522-2160",
+     "vendor": {
+      "id": "9bf0937e-283e-45c4-b49d-89152648ac1e",
+      "name": "현대그린존"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "1688-6826",
+     "vendor": {
+      "id": "ea2d0b83-871b-4e71-a8f7-f841c617cd65",
+      "name": "에스코"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "052-275-4117",
+     "vendor": {
+      "id": "8ad0b55f-ff72-4b24-a2df-96a84498d200",
+      "name": "한국방재공사(바퀴벌레쥐개미소독)"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "052-223-5205",
+     "vendor": {
+      "id": "f57144e5-9940-4756-8a2d-7cc2334b6895",
+      "name": "태화방역공사"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "052-275-7142",
+     "vendor": {
+      "id": "1413d2b7-4cca-4119-b793-33047c723a61",
+      "name": "제일방역공사"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "052-271-4178",
+     "vendor": {
+      "id": "5f42ae03-20e8-4ecd-8af9-5e998e6564fc",
+      "name": "합동방역공사"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "1688-6826",
+     "vendor": {
+      "id": "ea2d0b83-871b-4e71-a8f7-f841c617cd65",
+      "name": "에스코"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": "052-275-4117",
+     "vendor": {
+      "id": "8ad0b55f-ff72-4b24-a2df-96a84498d200",
+      "name": "한국방재공사(바퀴벌레쥐개미소독)"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": "0504-4098-5506",
+     "vendor": {
+      "id": "9144f848-18af-4eff-b162-fe3348bb318f",
+      "name": "하이진에스"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": "1670-2088",
+     "vendor": {
+      "id": "6e7f0b1d-54c7-4dd8-8a06-7471fb1a0887",
+      "name": "씨앤티"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": "1668-3130",
+     "vendor": {
+      "id": "57ac561b-9509-4561-8fa4-2e19e92814c7",
+      "name": "세이클"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": "1833-6753",
+     "vendor": {
+      "id": "00b30617-f139-43aa-94df-c5d58c78f404",
+      "name": "엔케어 방역"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": "1533-6243",
+     "vendor": {
+      "id": "00b30617-f139-43aa-94df-c5d58c78f404",
+      "name": "엔케어 방역"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": "043-263-5119",
+     "vendor": {
+      "id": "1909b8e4-8d0b-4505-97b8-4fc543b1f60e",
+      "name": "세기위생방역"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": "043-904-0933",
+     "vendor": {
+      "id": "20a21cb1-8b54-45d6-b3f7-649bb945dd4f",
+      "name": "가나클린"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": "043-273-8088",
+     "vendor": {
+      "id": "6fc47312-cbce-4a82-91a5-9b9eb71c9c06",
+      "name": "충북환경방역공사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": "063-225-0119",
+     "vendor": {
+      "id": "53c0c634-dbe3-49ad-a2d4-109bab291884",
+      "name": "해충오케이"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": "063-226-9997",
+     "vendor": {
+      "id": "58fc96f2-4c51-48b2-a285-846c6de9125d",
+      "name": "그린월드"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": "1666-3043",
+     "vendor": {
+      "id": "39b8c43f-d7c2-4d4f-8771-713d3c56e78f",
+      "name": "이엠시스템 전주점"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": "1877-2447",
+     "vendor": {
+      "id": "de7a01f7-72e6-43d4-b1bc-9a841766f111",
+      "name": "스킬방역"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "home-pest-control-best-termite",
+     "region": null,
+     "phone": "02-468-2181",
+     "vendor": {
+      "id": "991b09bc-35ac-4a20-af11-35151f6abe94",
+      "name": "한켐"
+     }
+    }
+   ]
+  },
+  "services-home-hvac": {
+   "quotes": [
+    {
+     "item": "aircon-wall",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "text": "부평·계양 쪽: 빠른 에어컨설치 — 평점 4.9, 후기 28개. 이전설치 전문으로 소개되어 있고, 게시 가격은 벽걸이 15만 원~, 스탠드 20만 원~, 투인원 30만 원~입니다.",
+     "low": 150000,
+     "high": 150000,
+     "from": true
+    },
+    {
+     "item": "aircon-stand",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "text": "부평·계양 쪽: 빠른 에어컨설치 — 평점 4.9, 후기 28개. 이전설치 전문으로 소개되어 있고, 게시 가격은 벽걸이 15만 원~, 스탠드 20만 원~, 투인원 30만 원~입니다.",
+     "low": 200000,
+     "high": 200000,
+     "from": true
+    },
+    {
+     "item": "aircon-wall",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "text": "추가 비용 : 타공비, 배관 연장(m당), 실외기 앵글(기존/신규), 고소·위험수당, 부가세 포함 여부. (예시로 인천 미추홀구 용현동 기준 안내 글에서는 노출형 벽걸이 14만 원·스탠드 16만 원·투인원 30만 원 선과 별도 추가금 표를 제시하고 있으나, 실제 금액은 현장·시기별로 달라집니다.)",
+     "low": 140000,
+     "high": 140000,
+     "from": false
+    },
+    {
+     "item": "aircon-stand",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "text": "추가 비용 : 타공비, 배관 연장(m당), 실외기 앵글(기존/신규), 고소·위험수당, 부가세 포함 여부. (예시로 인천 미추홀구 용현동 기준 안내 글에서는 노출형 벽걸이 14만 원·스탠드 16만 원·투인원 30만 원 선과 별도 추가금 표를 제시하고 있으나, 실제 금액은 현장·시기별로 달라집니다.)",
+     "low": 160000,
+     "high": 160000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "text": "에교는 비수기 기준 벽걸이 기본 설치비가 12만 원이며, 디에이치시스템에어컨은 청라 아파트 시스템에어컨 시공 사례를, JB공조시스템은 대형 공간 냉난방기 시공 사례를 소개합니다.",
+     "low": 120000,
+     "high": 120000,
+     "from": false
+    },
+    {
+     "item": "aircon-stand",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "text": "벽걸이는 12만 원, 스탠드는 15만 원, 2in1은 27만 원이에요.",
+     "low": 150000,
+     "high": 150000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "text": "중구 목동 기반으로, 공개 프로필에 벽걸이 15만 원부터, 스탠드 20만 원부터, 투인원 35만 원부터와 2년 무상 A/S를 안내합니다.",
+     "low": 150000,
+     "high": 150000,
+     "from": true
+    },
+    {
+     "item": "aircon-stand",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "text": "중구 목동 기반으로, 공개 프로필에 벽걸이 15만 원부터, 스탠드 20만 원부터, 투인원 35만 원부터와 2년 무상 A/S를 안내합니다.",
+     "low": 200000,
+     "high": 200000,
+     "from": true
+    },
+    {
+     "item": "aircon-stand",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "text": "가격 안내는 벽걸이 에어컨 설치(7평 이하) 20만 원부터(배관 5m 기준, 가스 보충 포함), 스탠드는 30만 원부터, 투인원은 35만 원부터입니다.",
+     "low": 300000,
+     "high": 300000,
+     "from": true
+    },
+    {
+     "item": "aircon-wall",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "text": "사계절착한에어컨 — 권선권: 공개 정보 기준 후기 98개, 평점 4.8. 벽걸이 기본 설치 가격을 15만 원부터 공개하고 있어 비교 견적용으로 괜찮아요.",
+     "low": 150000,
+     "high": 150000,
+     "from": true
+    },
+    {
+     "item": "aircon-wall",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "text": "달자에어컨 — 북구 신천동: 후기 43개. 페이지에는 벽걸이 10만 원~, 2in1 25만 원~로 안내돼 있지만, 환경에 따라 달라진다고 합니다.",
+     "low": 100000,
+     "high": 100000,
+     "from": true
+    },
+    {
+     "item": "aircon-stand",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "text": "페이지 기준 스탠드 20만 원~, 벽걸이 17만 원~이며, 기본 배관 초과 시 추가 요금이 있습니다.",
+     "low": 200000,
+     "high": 200000,
+     "from": true
+    },
+    {
+     "item": "aircon-wall",
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "text": "페이지 기준 스탠드 20만 원~, 벽걸이 17만 원~이며, 기본 배관 초과 시 추가 요금이 있습니다.",
+     "low": 170000,
+     "high": 170000,
+     "from": true
+    },
+    {
+     "item": "aircon-wall",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "| 벽걸이 | 193,000원 | 150,000원(33㎡ 이하) | 15~25만 원대 |",
+     "low": 193000,
+     "high": 193000,
+     "from": false
+    },
+    {
+     "item": "aircon-stand",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "| 스탠드 | 313,000원(81.8㎡ 이하) | 220,000원(52.8㎡ 이하) | 25~40만 원대 |",
+     "low": 313000,
+     "high": 313000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "openai/gpt-6-luna",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "참고로 삼성케어플러스 2026년 공식 이전설치 기본가는 벽걸이 19만 3천 원, 스탠드(81.8㎡ 이하) 31만 3천 원, 2in1 40만 4천 원입니다.",
+     "low": 193000,
+     "high": 193000,
+     "from": false
+    },
+    {
+     "item": "aircon-stand",
+     "model": "openai/gpt-6-luna",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "참고로 삼성케어플러스 2026년 공식 이전설치 기본가는 벽걸이 19만 3천 원, 스탠드(81.8㎡ 이하) 31만 3천 원, 2in1 40만 4천 원입니다.",
+     "low": 313000,
+     "high": 313000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "비용 수준 | 합리적 (제조사 대비 약 30~50% 저렴) | 높음 (정찰제, 벽걸이 약 19~23만 원 / 2in1 40만 원대부터) | 가장 저렴 (단, 업체별 편차 큼)",
+     "low": 190000,
+     "high": 230000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "serpapi/naver-ai-overview",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "에어컨 종류와 설치 환경에 따라 비용이 크게 달라지며, 2026년 기준 벽걸이 에어컨의 기본 설치 비용은 10만원 ~ 18만원 수준입니다.",
+     "low": 100000,
+     "high": 180000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "hvac-services-offer-value-installations-ko",
+     "region": null,
+     "text": "한 블로그 자료에서는 벽걸이 기본 설치비가 제조사 공식 서비스 기준 12만~18만 원, 사설 전문 업체 기준 8만~12만 원으로 나와 있습니다(신규/기본 설치 기준 제조사 공식 서비스 120,000원~180,000원, 사설 전문 업체 80,000원~120,000원). 다만 이는 한 출처의 수치이므로 참고용으로만 보세요.",
+     "low": 120000,
+     "high": 180000,
+     "from": false
+    },
+    {
+     "item": "aircon-wall",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-hvac-best-relocation",
+     "region": null,
+     "text": "삼성 공식: 벽걸이 193,000원, 스탠드(81.8㎡ 이하) 313,000원, 2in1 404,000원 (2026년 11월 확인 자료)",
+     "low": 193000,
+     "high": 193000,
+     "from": false
+    },
+    {
+     "item": "aircon-stand",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-hvac-best-relocation",
+     "region": null,
+     "text": "삼성 공식: 벽걸이 193,000원, 스탠드(81.8㎡ 이하) 313,000원, 2in1 404,000원 (2026년 11월 확인 자료)",
+     "low": 313000,
+     "high": 313000,
+     "from": false
+    },
+    {
+     "item": "aircon-stand",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-hvac-best-relocation",
+     "region": null,
+     "text": "캐리어 공식: 벽걸이(33㎡ 이하) 150,000원, 스탠드(52.8㎡ 이하) 220,000원, 2in1 380,000원",
+     "low": 220000,
+     "high": 220000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": "0504-2544-7400",
+     "vendor": {
+      "id": "658e1c02-cfe5-49ad-b11d-72ba808bb832",
+      "name": "원시스템에어컨"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": "0504-0650-7540",
+     "vendor": {
+      "id": "f490d560-d726-4476-9080-1cd14cc1ac3d",
+      "name": "앤케이시스템"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": "1588-4190",
+     "vendor": {
+      "id": "845bb8c2-2ef3-4d0e-bb94-2f8c7489a745",
+      "name": "삼성케어플러스"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": "070-4680-2443",
+     "vendor": {
+      "id": "a4348f05-711b-4b07-bc06-d0ec7adc9482",
+      "name": "시스템에어컨 브로공조"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": "0504-0547-3688",
+     "vendor": {
+      "id": "02c28284-e3e4-4682-9492-1b5168d7589e",
+      "name": "바람플러스"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": "1588-4190",
+     "vendor": {
+      "id": "99c74325-3f67-4861-b8cc-2fd2301fdb06",
+      "name": "청정사계절에어컨"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": "1544-7777",
+     "vendor": {
+      "id": "ef63a944-d6fd-4738-9eb4-21d7e46db456",
+      "name": "LG전자"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": "031-8049-3301",
+     "vendor": {
+      "id": "12ee982a-2155-4e4c-9b1c-194faa9f5f90",
+      "name": "한시스템에어컨설치,철거,이동설치"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "0504-3074-0452",
+     "vendor": {
+      "id": "c9879c7f-35ff-4e16-bcfd-47c1bb900772",
+      "name": "에어컨마스터"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1566-7805",
+     "vendor": {
+      "id": "8dc948fc-7d4e-4fab-89a0-fed3699c6131",
+      "name": "힘찬시스템에어컨"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1588-8907",
+     "vendor": {
+      "id": "3e5948f7-37c3-4e85-b84f-9ec8357de132",
+      "name": "대안공조"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1688-4898",
+     "vendor": {
+      "id": "47c4c6c7-62c4-418e-94f8-a74fdf32817a",
+      "name": "우주에어컨"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1877-7808",
+     "vendor": {
+      "id": "3b8b7d15-1bdf-4ae9-9009-e9e05de10772",
+      "name": "퍼스트홈케어"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1566-7805",
+     "vendor": {
+      "id": "8dc948fc-7d4e-4fab-89a0-fed3699c6131",
+      "name": "힘찬시스템에어컨"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1688-4898",
+     "vendor": {
+      "id": "47c4c6c7-62c4-418e-94f8-a74fdf32817a",
+      "name": "우주에어컨"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": "1877-7808",
+     "vendor": {
+      "id": "3b8b7d15-1bdf-4ae9-9009-e9e05de10772",
+      "name": "퍼스트홈케어"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": "0504-4099-9761",
+     "vendor": {
+      "id": "486e29fe-78e4-47b6-ada0-13f8b47829a6",
+      "name": "캐리어"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": "0504-2529-6251",
+     "vendor": {
+      "id": "486e29fe-78e4-47b6-ada0-13f8b47829a6",
+      "name": "캐리어"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": "0508-9597-6835",
+     "vendor": {
+      "id": "55fe8d1d-7da6-4097-88a2-c85b839b2f14",
+      "name": "한빛에어컨"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": "0504-4098-1127",
+     "vendor": {
+      "id": "55fe8d1d-7da6-4097-88a2-c85b839b2f14",
+      "name": "한빛에어컨"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": "0508-9306-4083",
+     "vendor": {
+      "id": "e1b8f110-e28b-40bd-b1f6-a7dda0a38ade",
+      "name": "쿨메이크"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": "042-486-7444",
+     "vendor": {
+      "id": "f95a9e2a-c04f-48fa-a023-b8bfd136894b",
+      "name": "대전에어컨이전설치 쿨픽에어컨"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": "062-401-6788",
+     "vendor": {
+      "id": "dc48f684-db92-4d92-b146-b516e94cae06",
+      "name": "대우캐리어이전설치전문점"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": "0504-4098-7687",
+     "vendor": {
+      "id": "38447197-a3bf-4824-8182-de61f61c4884",
+      "name": "빛고을에어컨"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": "0504-0655-2168",
+     "vendor": {
+      "id": "e56e7538-558c-4147-b22e-5d60d8360fd4",
+      "name": "에어컨특공대"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "1644-7481",
+     "vendor": {
+      "id": "02446a88-f97e-4800-b265-d97e5f373553",
+      "name": "에어컨천사"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "1661-4319",
+     "vendor": {
+      "id": "02446a88-f97e-4800-b265-d97e5f373553",
+      "name": "에어컨천사"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "1588-6501",
+     "vendor": {
+      "id": "e1384293-9b58-4aa0-9c65-17a9c69005f6",
+      "name": "수원시스템에어컨"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "1588-4190",
+     "vendor": {
+      "id": "6e8af629-eeaa-4566-a7bd-a553cf21bed1",
+      "name": "삼성케어플러스"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "1644-7481",
+     "vendor": {
+      "id": "2cb3a3c7-6a06-4080-b1fa-cdc195b0b2d5",
+      "name": "수원에어컨설치 천사"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "070-4588-2094",
+     "vendor": {
+      "id": "c48aaff9-0f22-4762-a5dd-391aa0d996f5",
+      "name": "영동에어컨이전설치"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": "052-285-0157",
+     "vendor": {
+      "id": "44a00445-618e-437e-bfe4-0330fa9f0c08",
+      "name": "울산에어컨이전설치 강원냉동"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "home-hvac-best-general",
+     "region": null,
+     "phone": "1588-3366",
+     "vendor": {
+      "id": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+      "name": "LG전자"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "home-hvac-best-general",
+     "region": null,
+     "phone": "1544-7777",
+     "vendor": {
+      "id": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+      "name": "LG전자"
+     }
+    }
+   ]
+  },
+  "services-home-remodeling": {
+   "quotes": [
+    {
+     "item": "remodeling",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "참고 예산 감 잡기: 아파트 리모델링은 자재·범위에 따라 편차가 크지만, 가이드 기준으로 24평 약 4,800만~6,000만 원, 32평 약 6,400만~8,000만 원 선이 자주 거론됩니다 .",
+     "low": 2000000,
+     "high": 2500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "text": "평균 비용대: 참고 자료 기준 부산 인테리어는 평당 약 100만~150만 원 (30평 기준 약 3,000만~4,500만 원) 선이 자주 거론되지만, 철거·창호·설비 범위에 따라 차이가 큽니다.",
+     "low": 1000000,
+     "high": 1500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "text": "일반 아파트 리모델링 가이드 기준으로 24평 약 4,800만~6,000만 원, 32평 약 6,400만~8,000만 원, 40평대 약 8,000만~1억 2,250만 원, 50평대 약 1억~1억 4,750만 원 선이 거론되지만, 샷시·확장·설비 교체 여부에 따라 크게 달라집니다.",
+     "low": 2000000,
+     "high": 2500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "일반적인 전체 리모델링은 평당 100만~200만 원대로 보는 자료가 있고, 브랜드 자재 기준 평당 200만 원에서 250만 원 사이를 보편적인 기본형 견적으로 보는 자료도 있습니다.",
+     "low": 1000000,
+     "high": 2000000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "일반적인 전체 리모델링은 평당 100만~200만 원대로 보는 자료가 있고, 브랜드 자재 기준 평당 200만 원에서 250만 원 사이를 보편적인 기본형 견적으로 보는 자료도 있습니다.",
+     "low": 2000000,
+     "high": 2500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "기본/가성비형: 평당 120만 원 ~ 150만 원대 (기본 도배, 장판, 필름 등 최소한의 수리)",
+     "low": 1200000,
+     "high": 1500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "표준/합리적인 리모델링형: 평당 170만 원 ~ 250만 원대 (자재 퀄리티 업그레이드, 욕실 전체 철거 후 방수, 주방 구조 변경, 조명 계획 등)",
+     "low": 1700000,
+     "high": 2500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "하이엔드/디자인 스튜디오형: 평당 300만 원 이상 ~ (고급 자재, 특화 디자인, 맞춤 가구 등)",
+     "low": 3000000,
+     "high": 3000000,
+     "from": true
+    },
+    {
+     "item": "remodeling",
+     "model": "openai/gpt-6-luna",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "예컨대 한 업체는 전체 리모델링을 평당 150만~260만 원부터 공개하지만 부가세 별도이며, 창호·확장 포함 여부에 따라 달라진다고 안내합니다.",
+     "low": 1500000,
+     "high": 2600000,
+     "from": true
+    },
+    {
+     "item": "remodeling",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-remodeling-transactional-apartment",
+     "region": null,
+     "text": "요즘 수도권 기준 전체 리모델링 평균 단가는 평당 200만~250만 원 선이며, 샷시 교체나 구조 변경 여부에 따라 비용 편차가 큽니다.",
+     "low": 2000000,
+     "high": 2500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "serpapi/google-ai-overview",
+     "question": "interior-remodeling-companies-offer-value-ko",
+     "region": null,
+     "text": "스탠다드형·플랫폼 연계 업체: 매일경제 보도 에 따르면 아파트멘터리처럼 스탠다드 자재·대중적 시공으로 평당 150만 원 이하 견적을 내는 사례가 있고, 오늘의집 인테리어 시공처럼 주변 업체를 비교·조회하기 편한 창구도 활용됩니다.",
+     "low": 1500000,
+     "high": 1500000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "serpapi/google-ai-overview",
+     "question": "interior-remodeling-companies-offer-value-ko",
+     "region": null,
+     "text": "(참고로 일반 2026년 기준 실속형은 평당 125만~179만 원 선, 30평대 평균은 5,000만~6,000만 원대가 많이 언급됩니다.)",
+     "low": 1250000,
+     "high": 1790000,
+     "from": false
+    },
+    {
+     "item": "remodeling",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-remodeling-best-turnkey",
+     "region": null,
+     "text": "2026년 기준 턴키 평당 비용은 대략 200~300만 원 수준으로 언급되고 있습니다.",
+     "low": 2000000,
+     "high": 3000000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "02-701-3700",
+     "vendor": {
+      "id": "90ce2c9b-349f-4336-b7dd-ce47e12e6bf0",
+      "name": "엣지 디자인"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "1661-4225",
+     "vendor": {
+      "id": "32ca1281-50fa-45cb-916b-10b5c77c17ab",
+      "name": "엔릴인테리어"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": "042-824-9255",
+     "vendor": {
+      "id": "753e01e2-cb21-4268-9c91-63c09e9649bd",
+      "name": "피크디자인"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": "042-488-8981",
+     "vendor": {
+      "id": "0e2c4dca-04f4-4cac-ac0a-f2c4fd33731c",
+      "name": "다움인테리어"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": "042-863-1917",
+     "vendor": {
+      "id": "e49000b6-f3e6-4f34-8ff6-be6b7d9eff89",
+      "name": "와이컬렉션"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": "042-822-2387",
+     "vendor": {
+      "id": "f297a44d-3094-437d-963a-48c6b8b561c6",
+      "name": "더케이컴퍼니"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": "1588-4020",
+     "vendor": {
+      "id": "cc957af5-fed7-48dd-87c0-f3bf90b37ca1",
+      "name": "더본디자인"
+     }
+    }
+   ]
+  },
+  "services-events-catering": {
+   "quotes": [
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "text": "출장 인건비를 줄인 실속형 20인 이상 모임이라면 더파티 셀프 소규모 케이터링 . 서비스 인력을 제외하고 음식만 포장·배달해 주는 전용 상품(1인 29,000원대)으로 예산을 절약할 수 있습니다.",
+     "low": 29000,
+     "high": 29000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "text": "| 만만 도시락 | 단체 주문 특화, 1인당 1만 원부터 5만 원까지 맞춤 구성 가능 | 기업행사, 세미나, 답례품 |",
+     "low": 10000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "text": "일반적인 인천 출장 케이터링 비용은 1인 기준 약 25,000원~60,000원",
+     "low": 25000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "text": "쌈밥 도시락은 1인용이 1만 3천 원, 24개 구성이 2만 8천 원이에요.",
+     "low": 13000,
+     "high": 13000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "text": "특징. 출장뷔페부터 소규모 홈파티 뷔페박스(10~45인분, 40만 원대), 1인당 1.5만 원~4만 원대 다과·식사 코스까지 선택 폭이 매우 넓습니다.",
+     "low": 15000,
+     "high": 40000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "text": "커피와 다과만 준비한다면 1인당 8천 원인 커피다과 케이터링이 있어요.",
+     "low": 8000,
+     "high": 8000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "text": "식사까지 고려한다면 1인당 4만 원인 케이터링이나 3만 원인 박스 케이터링을 비교해 보세요.",
+     "low": 40000,
+     "high": 40000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "text": "박스형은 1인당 4만 원, 풀세팅형은 1인당 5만 원으로 안내돼 있습니다.",
+     "low": 50000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "text": "푸드박스는 다회용 칠기도시락을 사용하고 잔반 회수 시스템을 갖추고 있으며, 1인당 8,000원부터 시작하는 단체 도시락을 제공합니다.",
+     "low": 8000,
+     "high": 8000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "text": "에덴출장부페: 송년회 케이터링 시 공간 장식(포토존, 플라워 등)과 함께 출장 뷔페 서비스를 제공하며, 1인당 30,000원부터 시작하는 가격대가 안내되어 있습니다.",
+     "low": 30000,
+     "high": 30000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "50명 규모라면 1인 2만 원대 후반~3만 원대 초반의 실속형·스탠다드 코스를 제공하는 업체가 많습니다.",
+     "low": 20000,
+     "high": 20000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "금탑출장부페: 1인 단가가 실속형 23,000~27,000원, 스탠다드 30,000~35,000원으로 실속 23,000-27,000원, 스탠다드 30,000-35,000원입니다.",
+     "low": 23000,
+     "high": 27000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "에센스다이닝 (모드라운지 등재): 서울·경기 지역에서 1인 요금 22,000원~ VAT 별도이며, 출장 세팅비는 35만 원 이상입니다.",
+     "low": 22000,
+     "high": 22000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "그랜드 테이블 (모드라운지 등재): 전국 출장이 가능하고 1인 요금 35,000원~입니다.",
+     "low": 35000,
+     "high": 35000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "가격대: 1인당 30,000원 ~ 40,000원 선 (50인 기준 총 150만~200만 원 내외)",
+     "low": 30000,
+     "high": 40000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "가격대: 1인당 20,000원 ~ 25,000원 대 (또는 통돼지 바베큐 패키지 50인 기준 60만~90만 원 선)",
+     "low": 20000,
+     "high": 25000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "현재 계신 행사 지역(시/구)을 함께 적어주시면, 해당 지역에서 50명 규모를 합리적인 비용(인당 3만 원 안팎)으로 깔끔하게 진행해 주는 구체적인 업체를 더 정확하게 추천해 드릴 수 있습니다.",
+     "low": 30000,
+     "high": 30000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "50명 규모 행사의 출장 뷔페는 1인당 2만 5천 원~3만 5천 원대(총예산 약 125만~175만 원 선)로 책정하면 음식 퀄리티와 가성비를 모두 잡을 수 있습니다.",
+     "low": 25000,
+     "high": 35000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "기본 코스(1인 30,000~34,000원 선)만 선택해도 한식·중식·일식이 고르게 포함되어 기업 행사나 가족 모임에서 호불호가 적습니다.",
+     "low": 30000,
+     "high": 34000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "50인 이상 기준 1인 30,000원대 코스에 30여 가지 이상의 메뉴가 제공되어 가짓수 대비 만족도가 높습니다.",
+     "low": 30000,
+     "high": 30000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-mode",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "1인 4만 ~ 6만 원은 식대만 계산한 예시입니다.",
+     "low": 40000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/naver-ai-mode",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "수도권 50명 기준 다과형은 핑거푸드 1인 1만 3천 원에 출장비 10만 원을 더해 75만 원입니다.",
+     "low": 13000,
+     "high": 13000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-best-finger-food",
+     "region": null,
+     "text": "마농제주본점: 예산은 1인 4만원 (최소 10인 이상)이고, 후기에는 맛 무난했고, 배송만 하시는 것 같아라는 내용이 있어요.",
+     "low": 40000,
+     "high": 40000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "openai/gpt-6-luna",
+     "question": "events-catering-best-finger-food",
+     "region": null,
+     "text": "서울·경기 출장, 핑거푸드와 다과 등을 취급하고, 홈페이지에는 1인 1만 5천 원부터라고 안내돼 있어요.",
+     "low": 15000,
+     "high": 15000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "openai/gpt-6-luna",
+     "question": "events-catering-best-finger-food",
+     "region": null,
+     "text": "서울 전역 출장·세팅을 안내하며, 공개된 안내상 핑거푸드 다과는 1인 2만 원부터, 출장 세팅은 최소 100만 원부터라고 합니다.",
+     "low": 20000,
+     "high": 20000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "catering-companies-corporate-events-ko",
+     "region": null,
+     "text": "가격은 최소 인원 20명 이상, 1인 35,000원 (출장비+VAT별도)으로 안내되어 있으나, 메뉴 구성에 따라 달라질 수 있습니다.",
+     "low": 35000,
+     "high": 35000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "catering-companies-corporate-events-ko",
+     "region": null,
+     "text": "1인 2만 원대부터·최소 100만 원대(부가세 별도, 서울·경기 일부 중심) 같은 기준이 공개된 사례가 있어 예산 감을 잡기 편합니다.",
+     "low": 20000,
+     "high": 20000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-best-box-lunch",
+     "region": null,
+     "text": "서울·경기 핑거푸드 · 다과 · 도시락 케이터링 1인 15,000원부터로 안내하고 있습니다.",
+     "low": 15000,
+     "high": 15000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "events-catering-best-box-lunch",
+     "region": null,
+     "text": "비스포킷 | 셰프 레스토랑식 | 당일 아침 조리, 라벨링·수거 옵션 | 최소 10개~(강남권 5개~), 1인 25,000원~",
+     "low": 25000,
+     "high": 25000,
+     "from": true
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "1인당 기준으로 보면 출장 케이터링은 보통 1인당 25,000원~60,000원 선에서 형성된다는 자료도 있지만, 이는 업체가 낸 블로그 글이라 참고용으로만 보시는 것이 좋습니다.",
+     "low": 25000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "(보통 1인당 1만 원대 후반~2만 원대 이용 가능)",
+     "low": 10000,
+     "high": 10000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "다과 중심 vs 식사 중심 분리하기: 식사 시간이 겹치지 않는 세미나나 단순 오픈 기념식이라면 샌드위치·쿠키·과일 위주의 다과 케이터링 코스(1인 1~2만 원대)를 선택하세요.",
+     "low": 10000,
+     "high": 20000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "serpapi/google-ai-overview",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "파티누보(참고 시세): 도시락·박스 케이터링 1인 4만~7만 원, 출장 세팅비는 서울 기준 50만 원부터로 안내되어 예산 감을 잡기 좋습니다.",
+     "low": 40000,
+     "high": 70000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-best-wedding",
+     "region": null,
+     "text": "한 페이지에서는 식사가 1인 5만~10만 원, 코스가 1인 10만~20만 원이며 부가세와 출장 세팅비는 별도라고 안내합니다.",
+     "low": 50000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-best-wedding",
+     "region": null,
+     "text": "식대는 1인 49,500원이고 최소 보증 인원은 100명, 수용은 100~1,000명입니다.",
+     "low": 49500,
+     "high": 49500,
+     "from": false
+    },
+    {
+     "item": "catering",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "events-catering-best-wedding",
+     "region": null,
+     "text": "가격대: 뷔페 및 코스 등 예산과 스타일에 맞추어 유연하게 조율 가능한 편입니다 (일반적으로 1인 기준 5만 원대~10만 원대 선).",
+     "low": 50000,
+     "high": 50000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": "1800-5276",
+     "vendor": {
+      "id": "17b5c3ac-120f-435f-8e2d-6d2b45f25dd0",
+      "name": "파티박스"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": "051-806-5644",
+     "vendor": {
+      "id": "7ac04495-c19a-445d-8c26-4d6fcb349c97",
+      "name": "파티빈 케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": "051-316-6408",
+     "vendor": {
+      "id": "e825c80b-f4c2-42de-a7b2-bde6c3f997e2",
+      "name": "청기와출장뷔페"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": "051-711-0111",
+     "vendor": {
+      "id": "1d0c5904-cea5-47fc-97e2-230cb20ea38e",
+      "name": "정푸드"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": "032-811-3972",
+     "vendor": {
+      "id": "6cf40727-38b3-47d9-93cc-31cb85a0a9e6",
+      "name": "수아레"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": "032-862-1786",
+     "vendor": {
+      "id": "2bf365f5-bcd3-4e2c-a48b-8524ec07d9eb",
+      "name": "바비비"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": "1566-1652",
+     "vendor": {
+      "id": "b340d8f4-0a42-4129-8db0-4f1a3657fa49",
+      "name": "코리아출장부페"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": "032-431-2221",
+     "vendor": {
+      "id": "981b34f5-35e4-4b7a-bf83-22d009bad31e",
+      "name": "훼미리출장부페"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": "032-544-2222",
+     "vendor": {
+      "id": "959107dc-c9d7-4fe4-8f21-46aad0f1b7ed",
+      "name": "미림뷔페"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": "032-421-9111",
+     "vendor": {
+      "id": "98b4aab3-e084-4edc-a22f-d0b45b275059",
+      "name": "(주)뉴갤럭시호텔컨벤션"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": "053-591-1776",
+     "vendor": {
+      "id": "ddb87f54-b615-41ab-8e32-ffc0056d63cc",
+      "name": "성림푸드"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": "053-962-3009",
+     "vendor": {
+      "id": "de3de5d6-4000-4d7f-8cdb-04415ba201f0",
+      "name": "설명가"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": "1855-0214",
+     "vendor": {
+      "id": "481e9b2f-80a3-404a-bed6-9316eb884d59",
+      "name": "후레쉬케터링"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": "042-484-4987",
+     "vendor": {
+      "id": "6b2fd739-2834-49ca-96ad-69e2d3b0dcaf",
+      "name": "씨엘케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": "042-484-4987",
+     "vendor": {
+      "id": "6b2fd739-2834-49ca-96ad-69e2d3b0dcaf",
+      "name": "씨엘케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": "070-8832-1124",
+     "vendor": {
+      "id": "7b45708d-bb3e-4731-a833-e466b6cde75e",
+      "name": "더홈케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": "1660-0367",
+     "vendor": {
+      "id": "5e4b8cdb-057e-4d0e-a153-203cdb8c197f",
+      "name": "리틀리커피"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": "042-220-4112",
+     "vendor": {
+      "id": "4c2dec98-984a-4d5d-8f48-1c2084ed9b57",
+      "name": "좋은케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": "062-251-7800",
+     "vendor": {
+      "id": "bf7a9eb4-23f3-4f4c-8d02-48a6a4c404dc",
+      "name": "월드케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": "0507-1383-7844",
+     "vendor": {
+      "id": "bb898485-db20-4248-bb01-6e64fa75253d",
+      "name": "아이와즈"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": "031-267-6754",
+     "vendor": {
+      "id": "3c27b649-da3d-48a0-b465-686a5c253b29",
+      "name": "코트야드 메리어트 수원"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "0507-1405-3944",
+     "vendor": {
+      "id": "de701955-23c5-4e14-a408-4067ccc8b090",
+      "name": "트윈스케이터링"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "052-258-5070",
+     "vendor": {
+      "id": "f0573754-8259-4c7e-aa10-c6cd82c3faa3",
+      "name": "만만"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "052-261-4112",
+     "vendor": {
+      "id": "5d8a51f1-c2ec-484c-adc4-262308843119",
+      "name": "현대출장뷔페"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "052-257-3464",
+     "vendor": {
+      "id": "0d0f8b56-fa13-4142-89b3-e374ed5e943d",
+      "name": "크라운출장뷔페"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "1522-6090",
+     "vendor": {
+      "id": "872ee61f-e731-4909-9863-57edcb03cfc3",
+      "name": "더파티"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "052-258-5070",
+     "vendor": {
+      "id": "f0573754-8259-4c7e-aa10-c6cd82c3faa3",
+      "name": "만만"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": "052-298-3579",
+     "vendor": {
+      "id": "2f124bc7-019f-40c5-a36e-5d64a5a5832e",
+      "name": "꼬시락"
+     }
+    }
+   ]
+  },
+  "services-professional-accounting": {
+   "quotes": [
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "임종효 세무사 (임앤리세무회계컨설팅, 역삼동): 만족도 99%, 후기 373건, 기장료 월 99,000원으로 확인됩니다.",
+     "low": 99000,
+     "high": 99000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "한재원 세무사 (제이더블유텍스, 청담동): 만족도 100%, 후기 268건, 기장료 월 110,000원으로 나와 있습니다.",
+     "low": 110000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "강남 지역 기장료의 중간값은 대략 월 8~10만 원 선이지만, 업종의 복잡성이나 매출 규모에 따라 달라집니다.",
+     "low": 80000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "기장료(연매출 1억~3억): 월 8만 원 선",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "text": "이시열 세무사(안강세무회계, 공덕동): 후기 99건이며, 월 기장료가 88,000원으로 표시되어 있습니다().",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "text": "황선우 세무사(연제구 우동, 위너스세무회계): 만족도 99%, 후기 113건, 기장료(월) 110,000원입니다.",
+     "low": 110000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "text": "신경석 세무사(사상구 감전동, 세움세무회계사무소): 만족도 94%, 후기 127건, 기장료(월) 99,000원으로 기장료 부담이 비교적 낮은 편입니다.",
+     "low": 99000,
+     "high": 99000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "text": "부산 지역(연제구, 해운대구, 수영구 등)에 등록된 수많은 세무사의 실제 이용 후기와 월 기장료(약 5만 원대~)를 비교할 수 있습니다.",
+     "low": 50000,
+     "high": 50000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "text": "이병덕 세무사(세무법인백두 남인천지점): 플랫폼 기준 후기 74건, 기장료 월 88,000원으로 후기가 가장 많은 편이에요.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "text": "배승호 세무사(베스트세무회계사무소): 후기 66건, 기장료 월 110,000원으로 확인됩니다.",
+     "low": 110000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "text": "박새봄 세무사(데이지세무회계): 후기 52건, 기장료 월 77,000원이에요.",
+     "low": 77000,
+     "high": 77000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "text": "문용진 세무사(서원세무회계): 후기 32건, 기장료 월 80,000원으로 나와 있어요.",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "text": "인천 전체 기준으로는 기장료 월 55,000원부터 시작하는 곳도 있어요.",
+     "low": 55000,
+     "high": 55000,
+     "from": true
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "text": "인천 지역 내 수십~수백 명의 세무사 프로필, 실제 이용 후기, 월 기장료(보통 5~7만 원대부터 시작)를 한눈에 비교할 수 있습니다.",
+     "low": 50000,
+     "high": 70000,
+     "from": true
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "text": "강다영 세무사 (세무법인 아성 대구지점, 수성동): 만족도 100%, 후기 9건, 기장료 월 77,000원으로 수성구 세무사 6명 목록에 올라 있습니다.",
+     "low": 77000,
+     "high": 77000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "text": "심대만 세무사 (세무법인등대 동부지점, 신천동): 만족도 100%, 후기 3건, 기장료 월 110,000원입니다.",
+     "low": 110000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "text": "박수영 세무사 (박수영세무사사무소, 대명동): 후기 12건, 만족도 100%, 기장료 월 88,000원입니다.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "text": "기장료는 대체로 월 66,000~110,000원 사이이며, 중간값은 88,000원 정도입니다.",
+     "low": 66000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "text": "대구 지역(수성구, 달서구, 북구 등)에 등록된 수많은 세무사들의 실제 이용 후기, 전문 분야, 월 기장료(대략 6만 원~10만 원대부터 시작)를 한눈에 비교할 수 있습니다.",
+     "low": 60000,
+     "high": 100000,
+     "from": true
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "text": "영우 세무회계 (심상보 세무사, 노은동): 중개 사이트 기준 후기 32건, 기장료 월 88,000원으로 표시되어 있습니다.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "찾아줘세무사 집계에 따르면 개인사업자 월 기장료 중간값은 88,000원이고, 법인은 150,000원입니다.",
+     "low": 88000,
+     "high": 88000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping-company",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "찾아줘세무사 집계에 따르면 개인사업자 월 기장료 중간값은 88,000원이고, 법인은 150,000원입니다.",
+     "low": 150000,
+     "high": 150000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "개인사업자 월 기장료는 연매출 1억~3억 기준 7.3만원~9만원 (중간값 8만원)입니다.",
+     "low": 73000,
+     "high": 90000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "개인사업자: 평균 월 8만 원 ~ 10만 원 선 (매출이 적고 단순한 간편장부 대상자의 경우 더 낮아질 수도 있음)",
+     "low": 80000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping-company",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "법인사업자: 평균 월 15만 원 ~ 20만 원 이상",
+     "low": 150000,
+     "high": 200000,
+     "from": true
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "오프라인 사무실이 없고 100% 비대면(카카오톡, 전용 앱)으로만 소통하는 소규모/1인 세무사 사무소나 온라인 세무 서비스의 경우, 일반 동네 세무사보다 고정비를 아껴 월 3만 원 ~ 6만 원대의 저렴한 기장료를 제시하는 경우가 많습니다.",
+     "low": 30000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "비용: 월 2만 원 ~ 4만 원대",
+     "low": 20000,
+     "high": 40000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "openai/gpt-6-luna",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "세무회계 이문 — 연 매출 1억 원 이하·인건비 신고 없는 개인사업자 기준으로 월 6만 원 + 조정료 25만 원, 연간 총 97만 원(부가세 별도)을 공개하고 있어 연간 비용 비교가 편합니다.",
+     "low": 60000,
+     "high": 60000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "serpapi/naver-ai-mode",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "여러 네이버 카페의 의견을 종합하면, 월 기장료는 개인사업자 기준 8만 ~ 10만 원 정도를 참고할 수 있지만 업종과 거래량에 따라 달라져요.",
+     "low": 80000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "serpapi/naver-ai-mode",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "text": "[[초기세팅] \"기장료 7만 원? 15만 원?\" 현업 실무자가 말하는 적정 기장료의 비밀](https://blog.naver.com/twinmomtax/224438381599)",
+     "low": 70000,
+     "high": 70000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "professional-accounting-best-startup-tax",
+     "region": null,
+     "text": "요금은 개업 1년 미만 개인사업자 기준 월 8만 원, 법인사업자 기준 월 10만 원부터 시작한다고 합니다.",
+     "low": 80000,
+     "high": 80000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping-company",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "professional-accounting-best-startup-tax",
+     "region": null,
+     "text": "요금은 개업 1년 미만 개인사업자 기준 월 8만 원, 법인사업자 기준 월 10만 원부터 시작한다고 합니다.",
+     "low": 100000,
+     "high": 100000,
+     "from": true
+    },
+    {
+     "item": "bookkeeping",
+     "model": "openai/gpt-6-luna",
+     "question": "professional-accounting-best-startup-tax",
+     "region": null,
+     "text": "게시 요금은 직원 5인 이하 기준 월 15만 원(분기결산 포함은 22만5천 원), 부가세 별도입니다.",
+     "low": 150000,
+     "high": 150000,
+     "from": false
+    },
+    {
+     "item": "bookkeeping-company",
+     "model": "serpapi/naver-ai-mode",
+     "question": "professional-accounting-best-startup-tax",
+     "region": null,
+     "text": "공식 안내에 따르면 법인 고객은 최초 1년간 월 12만 원부터 이용할 수 있으며, 원천세 신고와 법인 설립 지원이 포함됩니다.",
+     "low": 120000,
+     "high": 120000,
+     "from": true
+    }
+   ],
+   "phones": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-2147-3755",
+     "vendor": {
+      "id": "bb393d7e-870a-46ad-8fb2-cec3b7878bf4",
+      "name": "서울시 마을세무사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-425-0038",
+     "vendor": {
+      "id": "b10e7a79-f622-4a2e-8ead-373df2789272",
+      "name": "민혜아 세무사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-597-5830",
+     "vendor": {
+      "id": "bd9f520a-605a-4b9c-a41c-a2904c175cfd",
+      "name": "천아름"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-415-6406",
+     "vendor": {
+      "id": "4219562c-2ded-441c-8f1a-e25a6ac776c0",
+      "name": "수호세무회계"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-2147-2610",
+     "vendor": {
+      "id": "a1d4ecb8-4381-4f3c-9467-b8bb4991d533",
+      "name": "송파구 무료세무상담실"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "02-3775-3110",
+     "vendor": {
+      "id": "64634ea4-041b-452c-93c7-9a0f6975e02e",
+      "name": "주환세무회계"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": "02-6952-1430",
+     "vendor": {
+      "id": "a29bd858-8063-4d9f-bb2c-f95c3c269f7c",
+      "name": "세무법인 조우 마포지점"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": "051-928-3451",
+     "vendor": {
+      "id": "53b8e3a1-0cf5-4a5a-a234-81115782e9c4",
+      "name": "권우진 세무사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": "051-862-4254",
+     "vendor": {
+      "id": "da8bb070-a9d0-4727-af64-4b3c1072175b",
+      "name": "세무회계 동행"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": "051-817-7814",
+     "vendor": {
+      "id": "80dab909-36fa-499f-a20b-625c33102798",
+      "name": "김대현 세무사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": "032-566-2251",
+     "vendor": {
+      "id": "964a718b-1a1b-4624-8c28-2e646ab77aff",
+      "name": "세무회계청천 김지수 세무사"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": "032-440-2468",
+     "vendor": {
+      "id": "8c85dee2-11e5-4ab1-8973-f21a0ea2e183",
+      "name": "인천광역시청 무료 세무상담"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": "053-710-7533",
+     "vendor": {
+      "id": "7613dca4-4945-47f2-b5d8-5fe20643e95b",
+      "name": "강다영 세무사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": "053-939-5533",
+     "vendor": {
+      "id": "7bd73a60-2157-4aed-993d-be25b512f711",
+      "name": "세무법인 보민 대구지점"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": "042-633-0241",
+     "vendor": {
+      "id": "d97ff469-9e1a-4b60-bcd4-c980f7d5522b",
+      "name": "세무법인 대청"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": "042-525-8462",
+     "vendor": {
+      "id": "fef57f40-d951-45df-af87-b487460ed8d6",
+      "name": "온화세무회계"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": "042-721-2225",
+     "vendor": {
+      "id": "fad7bde8-c3f7-41f2-a371-0b5efdb32b51",
+      "name": "세무법인 늘벗 대전점"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "professional-accounting-best-capital-gains-tax",
+     "region": null,
+     "phone": "02-550-2000",
+     "vendor": {
+      "id": "4d7b8d19-7141-4707-b312-c7f7510a19db",
+      "name": "다솔"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "professional-accounting-best-capital-gains-tax",
+     "region": null,
+     "phone": "02-469-9088",
+     "vendor": {
+      "id": "f6069282-22fa-4015-b0d2-264ef29e2cf4",
+      "name": "세무사 이재홍 사무소"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "professional-accounting-best-capital-gains-tax",
+     "region": null,
+     "phone": "02-469-9089",
+     "vendor": {
+      "id": "f6069282-22fa-4015-b0d2-264ef29e2cf4",
+      "name": "세무사 이재홍 사무소"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "professional-accounting-best-capital-gains-tax",
+     "region": null,
+     "phone": "02-550-2061",
+     "vendor": {
+      "id": "4d7b8d19-7141-4707-b312-c7f7510a19db",
+      "name": "다솔"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "professional-accounting-transactional-bookkeeping",
+     "region": null,
+     "phone": "02-532-4556",
+     "vendor": {
+      "id": "fb0e756b-0eb4-4453-b627-2cff3fd1f352",
+      "name": "안세무회계"
+     }
+    }
+   ]
+  },
+  "services-professional-labor": {
+   "quotes": [
+    {
+     "item": "labor-visit",
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "text": "| 양유주노무사 (유주인사노무컨설팅) | 직장내괴롭힘, 부당해고, 산재 등 해결 방안 제시, 만족도 높음 | 10분 전화상담 15,000원, 30분 방문상담 110,000원 |",
+     "low": 110000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "labor-visit",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "사전 예약 및 상담료 : 대부분의 노무법인은 공인노무사 직접 상담을 위해 사전 예약제로 운영되며, 초기 유료 상담(30분~1시간 기준 약 5만~11만 원 선) 후 사건 수임 시 수임료에서 상담비를 차감해 주는 곳이 많습니다.",
+     "low": 50000,
+     "high": 110000,
+     "from": false
+    },
+    {
+     "item": "labor-visit",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "한 노무법인의 안내에는 전화·채팅 상담이 30분당 3만 3천 원, 대면 상담이 30분당 5만 5천 원으로 나와 있습니다.",
+     "low": 55000,
+     "high": 55000,
+     "from": false
+    },
+    {
+     "item": "labor-visit",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "text": "다른 안내에서는 대면 심층 상담을 10만 원으로 제시하기도 해요.",
+     "low": 100000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "labor-visit",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "text": "사건 수임 시 비용 구조: 일반 초기 상담은 3만~10만 원 선에서 형성되어 있으며 , 사건 위임 시에는 착수금과 성공보수가 별도로 발생하므로 상담 시 수임료 기준과 환불 규정을 미리 확인하세요.",
+     "low": 30000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "labor-visit",
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "text": "사전 비용 확인. 일반 사설 노무사 사무소의 유료 상담료는 보통 3만 원~10만 원 선이므로, 예약 시 상담 시간과 비용 기준을 미리 확인하세요.",
+     "low": 30000,
+     "high": 100000,
+     "from": false
+    },
+    {
+     "item": "labor-visit",
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "text": "공식 소개 페이지에는 10분 전화상담 2만 2천 원, 30분 방문상담 5만 5천 원으로 표시돼 있어요.",
+     "low": 55000,
+     "high": 55000,
+     "from": false
+    }
+   ],
+   "phones": [
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "02-3474-1029",
+     "vendor": {
+      "id": "4bc349a5-15d7-442a-ba70-22c6a19a0e21",
+      "name": "노무법인 선인"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "02-6959-7187",
+     "vendor": {
+      "id": "14a167b0-ccaa-42b4-97c4-61bcc844e973",
+      "name": "노무법인 인율"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": "02-555-7590",
+     "vendor": {
+      "id": "2484136a-0c99-4122-866a-ebadb32a2633",
+      "name": "노무법인 유진"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-6052-9666",
+     "vendor": {
+      "id": "0a15274d-b7a9-4d6a-b4eb-09a2b09fad10",
+      "name": "송파노무사사무소"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-3487-8842",
+     "vendor": {
+      "id": "4334a288-3853-4a10-bb61-c4411a7780b1",
+      "name": "노무사 김영진 사무소"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-2135-7200",
+     "vendor": {
+      "id": "87526e43-a4d1-4e29-a8bb-e5fe31622350",
+      "name": "노무법인 해든"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-2135-7200",
+     "vendor": {
+      "id": "87526e43-a4d1-4e29-a8bb-e5fe31622350",
+      "name": "노무법인 해든"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-6953-8449",
+     "vendor": {
+      "id": "53c5345b-fa28-4a4a-8283-b95490bd19ae",
+      "name": "산재전문 노무법인 창영"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": "02-406-8702",
+     "vendor": {
+      "id": "53c5345b-fa28-4a4a-8283-b95490bd19ae",
+      "name": "산재전문 노무법인 창영"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "051-505-5112",
+     "vendor": {
+      "id": "692f478a-1874-4a8c-868b-b7aa178a560f",
+      "name": "배영현 노무사"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "051-853-4421",
+     "vendor": {
+      "id": "df363115-d880-494a-8090-fe72689fcd9a",
+      "name": "이진우"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "0507-1311-1568",
+     "vendor": {
+      "id": "db7ba9a9-03c5-48d2-865b-ede172cd28b6",
+      "name": "노무법인 더보상 부산경남지사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "051-516-5897",
+     "vendor": {
+      "id": "0b449f07-ed45-453e-af9b-8de8ae4e37b1",
+      "name": "노무법인 세현"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "051-717-0418",
+     "vendor": {
+      "id": "0b449f07-ed45-453e-af9b-8de8ae4e37b1",
+      "name": "노무법인 세현"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "0507-1396-6698",
+     "vendor": {
+      "id": "716ed9ea-9ade-427c-bb95-46d9097e4af9",
+      "name": "서웅 노무사 사무실"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": "051-852-1500",
+     "vendor": {
+      "id": "86e28e21-67ec-4cca-81cb-b69c5a1b26e4",
+      "name": "부산노동권익센터"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "1533-2942",
+     "vendor": {
+      "id": "922e3b5d-d455-46e3-b9cb-848ab81fcdaa",
+      "name": "인천노동권익센터"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "032-212-5537",
+     "vendor": {
+      "id": "922e3b5d-d455-46e3-b9cb-848ab81fcdaa",
+      "name": "인천노동권익센터"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "0507-1336-9932",
+     "vendor": {
+      "id": "85a51ee5-8bde-4e48-bc81-5cf0985a4f6e",
+      "name": "노무법인 희연"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "032-263-0119",
+     "vendor": {
+      "id": "4a4cf816-4814-4201-851d-5952c9f0e684",
+      "name": "노무법인 동백"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "032-227-3170",
+     "vendor": {
+      "id": "24612990-d71a-4871-b6c7-96a0cb203b46",
+      "name": "노동법률사무소 일맥"
+     }
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "032-288-3346",
+     "vendor": {
+      "id": "39124261-c628-4762-a774-b2b5138f411c",
+      "name": "노무법인 승조"
+     }
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": "032-428-0567",
+     "vendor": {
+      "id": "0129c995-df67-4c24-bb46-49f8c3baae34",
+      "name": "해송노무사사무소"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-745-7713",
+     "vendor": {
+      "id": "f6c4fb08-3e67-4ded-aa31-0328d3233859",
+      "name": "대구노무법인"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-745-7713",
+     "vendor": {
+      "id": "f6c4fb08-3e67-4ded-aa31-0328d3233859",
+      "name": "대구노무법인"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-744-0003",
+     "vendor": {
+      "id": "9606d09a-68be-4587-ae23-7ee9149f0815",
+      "name": "대경노무사사무소"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "0507-1361-4923",
+     "vendor": {
+      "id": "43c3163c-1dbf-467a-9875-4f791df62e06",
+      "name": "김동근 노동법률사무소"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-256-5785",
+     "vendor": {
+      "id": "3e683338-e0b3-4c40-b372-81cec08bb85a",
+      "name": "노무법인 태양 대구지사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-762-5678",
+     "vendor": {
+      "id": "b8f58b3d-fd39-4a51-a37d-d7cb68b13f91",
+      "name": "노무법인 L&B"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "1522-2322",
+     "vendor": {
+      "id": "a50b5555-e172-41c5-9401-173cfbc9e133",
+      "name": "대구노동권익센터"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-475-7700",
+     "vendor": {
+      "id": "a50b5555-e172-41c5-9401-173cfbc9e133",
+      "name": "대구노동권익센터"
+     }
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": "053-421-0355",
+     "vendor": {
+      "id": "8e1efe60-f5a3-4710-aa39-0bc35fed0e6b",
+      "name": "민주노총 대구지역본부 노동상담소"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": "1544-9346",
+     "vendor": {
+      "id": "c143f384-8770-43cf-b764-ae7180fb5f27",
+      "name": "공공노무법인 대전지사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": "042-483-9660",
+     "vendor": {
+      "id": "f708def6-9df7-43c7-af31-dbcb7c65bd50",
+      "name": "노무법인 화유"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "062-521-5678",
+     "vendor": {
+      "id": "5cd3b746-bf97-48b0-98af-e2d93f63ae60",
+      "name": "한동노무법인"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "062-225-5553",
+     "vendor": {
+      "id": "fee9c58c-61b8-4618-92bd-6f493e123349",
+      "name": "선경공인노무사사무소"
+     }
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "062-971-0056",
+     "vendor": {
+      "id": "fee9c58c-61b8-4618-92bd-6f493e123349",
+      "name": "선경공인노무사사무소"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "062-971-0056",
+     "vendor": {
+      "id": "38f29bce-6f00-442b-9af2-709ebef4cb11",
+      "name": "노무법인 일과품"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "062-674-0059",
+     "vendor": {
+      "id": "75ed66a3-fed8-4ff2-b8c5-6066f0ab90bb",
+      "name": "선율노무법인 광주본사"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "062-400-3330",
+     "vendor": {
+      "id": "a89fa510-4ab7-4aa6-9dc5-c5b7ddfa532c",
+      "name": "무진노무법인"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "1588-0620",
+     "vendor": {
+      "id": "a89fa510-4ab7-4aa6-9dc5-c5b7ddfa532c",
+      "name": "무진노무법인"
+     }
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": "1588-6546",
+     "vendor": {
+      "id": "a89fa510-4ab7-4aa6-9dc5-c5b7ddfa532c",
+      "name": "무진노무법인"
+     }
+    }
+   ]
+  }
+ }
+}

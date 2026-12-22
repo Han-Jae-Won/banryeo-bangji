@@ -2,16 +2,22 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BossGame, type Challenge } from "@/components/boss-game";
+import { Contracts } from "@/components/contracts";
 import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
 import { Folder } from "@/components/paper";
 import { QuickCheck } from "@/components/quick-check";
+import { QuoteDesk } from "@/components/quote-desk";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
 import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
 import { summarize } from "@/lib/gaps";
 import { catalog, loadHome, snapshotHome, type HomeData } from "@/lib/genrank/load";
 import { weekName } from "@/lib/labels";
+import { loadItem, snapshotItem } from "@/lib/quotes/load";
+
+/** 처음 열었을 때 들어 있는 예시 견적 */
+const EXAMPLE = { item: "move-in-cleaning", region: "busan", total: 480_000, qty: 30 };
 
 type Search = PageProps<"/">["searchParams"];
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -43,8 +49,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
       <div>
-        <h1 className="mb-4 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mt-4">이 업체로 올리면 부장님이 도장 찍을까?</h1>
-        <Suspense fallback={<QuickCheck catalog={catalog} gaps={snapshotHome().gaps} />}><LiveCheck /></Suspense>
+        <h1 className="mb-3 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
+        <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example />}><LiveQuote /></Suspense>
+        <Contracts />
         <SavedDrafts />
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
@@ -53,6 +60,10 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <Suspense fallback={<Desk />}><Game search={searchParams} /></Suspense>
       </div>
       <div className="grid content-start gap-7">
+        <section>
+          <h2 className="mb-3 font-serif text-2xl font-extrabold leading-tight">금액이 통과됐다면, 업체는?</h2>
+          <Suspense fallback={<QuickCheck catalog={catalog} gaps={snapshotHome().gaps} />}><LiveCheck /></Suspense>
+        </section>
         <Suspense fallback={<Weekly {...snapshotHome()} />}><LiveWeekly /></Suspense>
         <Suspense fallback={<Finding {...snapshotHome()} />}><LiveFinding /></Suspense>
       </div>
@@ -69,10 +80,16 @@ function Lead({ home }: { home: HomeData }) {
   );
 }
 
+async function LiveQuote() {
+  await connection();
+  const data = (await loadItem(EXAMPLE.item))!;
+  return <><DataNotice status={data.status} /><QuoteDesk catalog={catalog} initial={data} start={EXAMPLE} example /></>;
+}
+
 async function LiveCheck() {
   await connection();
   const home = await loadHome();
-  return <><DataNotice status={home.status} /><QuickCheck catalog={catalog} gaps={home.gaps} /></>;
+  return <QuickCheck catalog={catalog} gaps={home.gaps} />;
 }
 
 async function LiveLead() {

@@ -6,3 +6,4 @@ export const genrankRegion = (key: string, region: string) => `${SITE}/c/${key}/
 export const genrankQuestion = (key: string, region: string) => `${SITE}/q/${key}--${region}`;
 /** 브랜드 주소를 모르면 그 업체가 나온 페이지로 보낸다. */
 export const genrankBrand = (slug: string | null, fallback: string) => (slug ? `${SITE}/e/${encodeURIComponent(slug)}` : fallback);
+export const genrankAsked = (slug: string) => `${SITE}/q/${slug}`;

@@ -6,6 +6,7 @@ import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { BrandChips } from "@/components/local-list";
 import { Loading, Paper } from "@/components/paper";
+import { QuoteLinks } from "@/components/quote-links";
 import { findGap } from "@/lib/gaps";
 import { catalog, categoryFromLeaf, loadEdition } from "@/lib/genrank/load";
 import { categoryPath, questionPath, SOURCE, weekLabel } from "@/lib/labels";
@@ -54,6 +55,7 @@ async function Body({ params }: { params: Props["params"] }) {
       </Paper>
       <p className="mt-3 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(week)} · {SOURCE}</strong></p>
       <GenrankLink href={genrankCategory(c.key)}>{c.label} 전국 순위 원문</GenrankLink>
+      <QuoteLinks category={c.key} region="" place="" />
       <h2 className="mb-3 mt-6 font-serif text-xl font-extrabold">전국 상위 업체별로 보기</h2>
       <BrandChips items={category.vendors.slice(0, 10)} />
       <h2 className="mb-3 mt-8 font-serif text-xl font-extrabold">다른 업종</h2>

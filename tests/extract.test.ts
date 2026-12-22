@@ -14,6 +14,7 @@ describe("금액 읽기", () => {
     ["15.9만 원 선", [[159000, 159000]]],
     ["12만 원에서 18만 원 선", [[120000, 180000]]],
     ["후기 145건, 1위", []],
+    ["도시락 1만 3,500원, 40평대 약 8,000만~1억 2,250만 원", [[13500, 13500], [80000000, 122500000]]],
     ["1억 원 한도", [[1e8, 1e8]]],
   ])("%s", (text, want) => expect(won(text)).toEqual(want));
 });
@@ -23,7 +24,7 @@ describe("전화번호 읽기", () => {
     const { phones } = readAnswers([{
       question: { slug: "q--busan", text: "" },
       responses: [{ model_id: "m", status: "ok", response_text: "- **가나클린** 02-558-2600\n\n다라홈\n후기 9개\n전화 1800-6594, 계좌 110-123-456789", entities: [{ id: "1", name: "가나클린" }, { id: "2", name: "다라홈" }] }],
-    }], () => "busan", () => true);
+    }], () => "busan");
     expect(phones.map((p) => [p.vendor.name, p.phone])).toEqual([["가나클린", "02-558-2600"], ["다라홈", "1800-6594"]]);
   });
 });

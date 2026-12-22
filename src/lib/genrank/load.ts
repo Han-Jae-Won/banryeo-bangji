@@ -1,8 +1,10 @@
 import { cache } from "react";
 import "server-only";
 import { cacheLife } from "next/cache";
+import answersJson from "@/data/answers.json";
 import catalogJson from "@/data/catalog.json";
 import linksJson from "@/data/links.json";
+import questionsJson from "@/data/questions.json";
 import snapshotJson from "@/data/snapshot.json";
 import { genrank, GenRankError, type FailureReason } from "./client";
 import {
@@ -13,6 +15,7 @@ import { buildDrafts, type Draft } from "../boss";
 import { findGap, type Gap } from "../gaps";
 import { readAnswers, type PhoneLine, type PriceLine } from "../answers/extract";
 import { leafOf } from "../labels";
+import { readQuotes, type Quote } from "../quotes/quotes";
 import { findMoves, type Move } from "../moves";
 import type { Catalog, CategoryEdition, RegionEdition, SourceCount } from "./types";
 
@@ -60,7 +63,13 @@ async function currentWeek(): Promise<Result<string>> {
 }
 
 /** 한 업종의 한 측정 주: 전국 순위와 모든 지역 답변. 모든 화면이 이 묶음을 함께 쓴다. */
-export interface Edition { category: CategoryEdition; regions: RegionEdition[] }
+export interface Edition {
+  category: CategoryEdition;
+  regions: RegionEdition[];
+  /** 지역 답변 원문에서 찾은 가격과 전화번호. 저장해 둔 자료는 answers.json에 따로 있다 */
+  said?: Said;
+}
+interface Said { prices: PriceLine[]; phones: PhoneLine[] }
 
 /** 지역 질문은 한 번에 묶어 받아 업종당 3회만 부른다. */
 async function liveEdition(key: string, week: string): Promise<Result<Edition>> {
@@ -78,41 +87,54 @@ async function liveEdition(key: string, week: string): Promise<Result<Edition>> 
       if (!raw) throw new GenRankError("upstream", `지역 결과 없음: ${key}--${region}`);
       return compactRegion(key, region, week, raw, linksJson, category.vendors);
     });
-    return { category, regions };
+    return { category, regions, said: readAnswers(results, (slug) => slug.slice(key.length + 2)) };
   });
   if (result.ok) cacheLife(EDITION);
   else cacheLife(FAILURE);
   return result;
 }
 
-export interface Answers { prices: PriceLine[]; phones: PhoneLine[]; questions: Record<string, string> }
-
-/** 업종의 전국 질문과 지역 질문에 AI가 쓴 답변에서 가격과 전화번호만 남긴다. 원문은 저장하지 않는다. */
-async function liveAnswers(key: string, week: string): Promise<Result<Answers>> {
+/** 전국 질문에 AI가 쓴 답변에서 가격과 전화번호만 남긴다. 원문은 저장하지 않는다. 지역 답변은 liveEdition이 이미 받았다. */
+async function liveNational(key: string, week: string): Promise<Result<Said>> {
   "use cache: remote";
   const result = await attempt(async () => {
-    const regions = catalog.categories.find((c) => c.key === key)!.regions;
-    const { questions } = await genrank<{ questions: { slug: string; status: string }[] }>(`/categories/${key}/questions`, { limit: 40 });
-    const slugs = [...regions.map((r) => `${key}--${r}`), ...questions.filter((q) => q.status === "active").map((q) => q.slug)].slice(0, 30);
+    const slugs = Object.keys(questionsJson[key as keyof typeof questionsJson]);
     const { results } = await genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: slugs.join(",") });
     const now = results.filter((r) => r.week_start === week);
     if (now.length === 0) throw new EditionMismatch(`answers: ${results[0]?.week_start ?? "없음"} != ${week}`);
-    return {
-      ...readAnswers(now, (slug) => slug.startsWith(`${key}--`) ? slug.slice(key.length + 2) : null, () => true),
-      questions: Object.fromEntries(now.map((r) => [r.question.slug, r.question.text])),
-    };
+    return readAnswers(now, () => null);
   });
   if (result.ok) cacheLife(EDITION);
   else cacheLife(FAILURE);
   return result;
 }
 
-export async function loadAnswers(key: string): Promise<{ week: string; answers: Answers } | { reason: FailureReason }> {
+/** 업종의 이번 주 AI 답변에 나온 값과 전화번호. 하나라도 받지 못하면 저장해 둔 주의 자료로 통째로 바꾼다. */
+export interface Answers { week: string; quotes: Quote[]; phones: PhoneLine[]; status: DataStatus }
+
+export async function loadAnswers(key: string): Promise<Answers> {
   const week = await currentWeek();
-  if (!week.ok) return { reason: week.reason };
-  const live = await liveAnswers(key, week.data);
-  return live.ok ? { week: week.data, answers: live.data } : { reason: live.reason };
+  let reason: FailureReason = "upstream";
+  if (week.ok) {
+    const [edition, national] = await Promise.all([liveEdition(key, week.data), liveNational(key, week.data)]);
+    if (edition.ok && national.ok && edition.data.said) {
+      const { prices, phones } = edition.data.said;
+      return {
+        week: week.data, status: { source: "live", week: week.data },
+        quotes: readQuotes(key, [...prices, ...national.data.prices]), phones: [...phones, ...national.data.phones],
+      };
+    }
+    reason = !edition.ok ? edition.reason : !national.ok ? national.reason : "upstream";
+  } else {
+    reason = week.reason;
+  }
+  return snapshotAnswers(key, reason);
 }
+
+const answers = answersJson as unknown as { week: string; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[] }> };
+export const snapshotAnswers = (key: string, reason: FailureReason = "no_key"): Answers => ({
+  week: answers.week, ...answers.categories[key], status: { source: "snapshot", week: answers.week, reason },
+});
 
 /** 전국 업체의 인용 출처. 기안 판정에만 필요해 따로 받는다. */
 async function liveSources(key: string, week: string): Promise<Result<Record<string, SourceCount[]>>> {

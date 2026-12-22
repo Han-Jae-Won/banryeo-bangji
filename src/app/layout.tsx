@@ -7,11 +7,11 @@ import "@fontsource/nanum-myeongjo/800.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-const description = "직원이 AI만 믿고 올린 업체 선정 기안 5건, 승인할까요 반려할까요? 도장을 찍고 실제 AI 답변 데이터로 확인하세요.";
+const description = "받은 견적을 적으면 AI 6곳의 답변에 나온 값과 견줘 승인, 보류, 반려 도장을 찍어 드립니다. 청소, 이사, 방역, 기장료 등 12가지 견적.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "반려방지", template: "%s | 반려방지" },
+  title: { default: "반려방지, 이 견적 통과될까?", template: "%s | 반려방지" },
   description,
   openGraph: { siteName: "반려방지", locale: "ko_KR", type: "website", title: "반려방지", description },
 };

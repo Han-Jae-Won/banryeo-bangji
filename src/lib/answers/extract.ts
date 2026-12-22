@@ -14,8 +14,8 @@ export interface PhoneLine { model: string; question: string; region: string | n
 
 const NUM = String.raw`\d[\d,]*(?:\.\d+)?`;
 const UNIT = String.raw`(?:억|천만|백만|십만|만|천)`;
-/** "4만 5천", "50,000", "12만" */
-const VALUE = String.raw`${NUM}\s?${UNIT}?(?:\s?\d[\d,]*\s?천)?`;
+/** "4만 5천", "1만 3,500", "1억 2,250만", "50,000", "12만" */
+const VALUE = String.raw`${NUM}\s?(?:${UNIT}(?:\s?\d[\d,]*\s?(?:만|천)?)?)?`;
 const AMOUNT = new RegExp(String.raw`(${VALUE})\s?(?:원)?\s?(?:[~∼～\-–—]|에서|부터)\s?(${VALUE})\s?원|(${VALUE})\s?원`, "g");
 const SCALE: Record<string, number> = { 억: 1e8, 천만: 1e7, 백만: 1e6, 십만: 1e5, 만: 1e4, 천: 1e3 };
 
@@ -45,23 +45,27 @@ export function findAmounts(text: string): Amount[] {
 
 export function plainLines(answer: string): string[] {
   return answer
+    .replace(/\\~/g, "~")
     .replace(/\[강조 표시 (?:시작|끝)\]/g, "")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .split("\n")
-    .map((l) => l.replace(/\[\d+\]/g, "").replace(/[*_`#>]+/g, "").replace(/^\s*(?:[-•]|\d+\.)\s+/, "").replace(/\s+/g, " ").trim())
+    .map((l) => l.replace(/\[\d+\]/g, "").replace(/\s?\S*[A-Za-z0-9_-]{20,}\S*/g, "").replace(/[*_`#>]+/g, "").replace(/^\s*(?:[-•]|\d+\.)\s+/, "").replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
 const sentences = (line: string) => line.split(/(?<=[다요음임]\.)\s+/);
 
+/** 업체가 아니라 업체를 소개하는 곳의 이름. 옆에 적힌 번호는 다른 업체의 것이다. */
+const PLATFORM = /^(?:숨고|당근|크몽|네이버|카카오|미소|짐싸|구글|한국공인노무사회)/;
+
 interface Answer { model_id: string; status: string; response_text?: string | null; entities: { id: string; name?: string }[] }
 interface Asked { question: { slug: string; text: string }; responses: Answer[] }
 
-export function readAnswers(asked: Asked[], regionOf: (slug: string) => string | null, usable: (model: string) => boolean) {
+export function readAnswers(asked: Asked[], regionOf: (slug: string) => string | null) {
   const prices: PriceLine[] = [];
   const phones: PhoneLine[] = [];
   for (const { question, responses } of asked) {
     for (const r of responses) {
-      if (r.status !== "ok" || !r.response_text || !usable(r.model_id)) continue;
+      if (r.status !== "ok" || !r.response_text) continue;
       const base = { model: r.model_id, question: question.slug, region: regionOf(question.slug) };
       const lines = plainLines(r.response_text);
       for (const text of lines.flatMap(sentences)) {
@@ -79,13 +83,13 @@ export function readAnswers(asked: Asked[], regionOf: (slug: string) => string |
   return { prices, phones };
 }
 
-/** 번호 바로 앞에 가장 가까이 적힌 업체. 같은 줄을 먼저 보고 없으면 앞의 네 줄까지 거슬러 간다. */
+/** 번호 바로 앞에 가장 가까이 적힌 업체. 같은 줄을 먼저 보고 없으면 앞의 두 줄까지 거슬러 간다. */
 function ownerOf(lines: string[], row: number, col: number, entities: Answer["entities"]) {
-  for (let i = row; i >= Math.max(0, row - 4); i--) {
+  for (let i = row; i >= Math.max(0, row - 2); i--) {
     const text = i === row ? lines[i].slice(0, col) : lines[i];
     let best: { id: string; name: string; at: number } | null = null;
     for (const e of entities) {
-      const at = e.name ? text.lastIndexOf(e.name) : -1;
+      const at = e.name && !PLATFORM.test(e.name) ? text.lastIndexOf(e.name) : -1;
       if (at >= 0 && (!best || at > best.at || (at === best.at && e.name!.length > best.name.length))) best = { id: e.id, name: e.name!, at };
     }
     if (best) return { id: best.id, name: best.name };

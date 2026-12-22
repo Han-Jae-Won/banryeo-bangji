@@ -6,6 +6,8 @@ import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { LocalList } from "@/components/local-list";
 import { Loading, Paper } from "@/components/paper";
+import { RegionPhones } from "@/components/phones";
+import { QuoteLinks } from "@/components/quote-links";
 import { catalog, categoryFromLeaf, isKnownCase, loadEdition } from "@/lib/genrank/load";
 import { categoryPath, DISCLAIMER, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
 import { genrankQuestion } from "@/lib/links";
@@ -61,6 +63,8 @@ async function Body({ params }: { params: Props["params"] }) {
           <LocalList {...list} items={d.weak} tone="fix" />
         </details>
       )}
+      <Suspense><RegionPhones category={d.c.key} region={d.region} /></Suspense>
+      <QuoteLinks category={d.c.key} region={d.region} place={d.place} />
       <p className="mt-4 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(d.week)} · {SOURCE}</strong><br />{DISCLAIMER} 다음 측정은 {nextMeasure(d.week)}입니다.</p>
       <GenrankLink href={genrankQuestion(d.c.key, d.region)}>이 질문의 AI 답변 원문</GenrankLink>
       <h2 className="mb-3 mt-6 font-serif text-xl font-extrabold">다른 지역의 {d.c.label}</h2>
