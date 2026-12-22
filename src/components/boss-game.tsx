@@ -12,6 +12,9 @@ export interface Challenge { correct: number; title: string }
 
 const CLUES = [["trend", "지난주에도 그랬어?"], ["agreement", "다른 AI도 그래?"]] as const;
 
+const shareQuery = (no: number, marks: Mark[], week: string) => new URLSearchParams({ s: String(no), a: encodeStamps(marks), w: week });
+const cardUrl = (no: number, marks: Mark[], week: string) => `/api/boss?${shareQuery(no, marks, week)}`;
+
 export function BossGame({ set, no, week, challenge }: { set: Draft[]; no: number; week: string; challenge: Challenge | null }) {
   const [marks, setMarks] = useState<Mark[]>([]);
   const [showing, setShowing] = useState(false);
@@ -22,7 +25,10 @@ export function BossGame({ set, no, week, challenge }: { set: Draft[]; no: numbe
   const over = at >= set.length;
 
   function stamp(mark: Mark) {
-    setMarks([...marks, mark]);
+    const all = [...marks, mark];
+    setMarks(all);
+    // 카드는 서버가 그리는 데 1~2초 걸려, 마지막 정답을 읽는 동안 미리 받는다.
+    if (all.length === set.length) new Image().src = cardUrl(no, all, week);
     setShowing(true);
   }
   function next() {
@@ -122,8 +128,8 @@ function Result({ set, marks, no, week, challenge, onRetry }: {
 }) {
   const [notice, setNotice] = useState("");
   const r = gradeBoss(set, marks);
-  const q = new URLSearchParams({ s: String(no), a: encodeStamps(marks), w: week });
-  const card = `/api/boss?${q}`;
+  const q = shareQuery(no, marks, week);
+  const card = cardUrl(no, marks, week);
   const text = `나는 ‘${r.title}’. 기안 ${set.length}건 중 ${r.correct}건 맞혔어. 같은 기안에 도장 찍어 봐. (GenRank.com 데이터 기준)`;
 
   async function copy() {
