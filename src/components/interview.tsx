@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { DataStatus } from "@/lib/genrank/load";
 import type { FailureReason } from "@/lib/genrank/client";
-import { DISCLAIMER, OUTCOME_LABEL, OUTCOME_LINE, resultPath, SOURCE, STAMP_LABEL, weekLabel, type CaseRef } from "@/lib/labels";
+import { DISCLAIMER, OUTCOME_LABEL, OUTCOME_LINE, resultPath, SOURCE, STAMP_LABEL, weekLabel, weekName, type CaseRef } from "@/lib/labels";
 import { findDraft, saveDraft, type SavedDraft } from "@/lib/saved";
 import { TODO } from "@/lib/verdict/memo";
 import type { Check, Evidence, Stamp, Verdict } from "@/lib/verdict/types";
+import { genrankBrand, genrankCategory, genrankQuestion, genrankRegion } from "@/lib/links";
+import { GenrankLink } from "./genrank-link";
 import { Share } from "./share";
 
 const STEP_MS = 1400;
@@ -45,12 +47,12 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
     <div className="mx-auto max-w-xl">
       {status.source === "snapshot" && (
         <p role="status" className="mb-3 rounded-lg bg-[#fff1d6] px-4 py-3 leading-6">
-          {REASON[status.reason]} 저장해 둔 {status.week} 주 자료로 보여 드립니다. 숫자는 그 주의 실제 GenRank 응답입니다.
+          {REASON[status.reason]} 저장해 둔 {weekName(status.week)} 자료로 보여 드립니다. 숫자는 그 주의 실제 GenRank 응답입니다.
         </p>
       )}
       {sharedWeek && sharedWeek !== v.week && (
         <p className="mb-3 rounded-lg bg-paper px-4 py-3 leading-6">
-          이 링크는 {sharedWeek} 주에 공유됐습니다. 지금은 {v.week} 주 자료로 다시 판정한 결과입니다.
+          이 링크는 {weekName(sharedWeek)}에 공유됐습니다. 지금은 {weekName(v.week)} 자료로 다시 판정한 결과입니다.
         </p>
       )}
       {mounted && <Changed caseRef={caseRef} verdict={v} />}
@@ -59,8 +61,9 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
         <header className="flex items-stretch border-b-2 border-ink">
           <div className="flex-1 px-4 py-4 sm:px-6">
             <p className="text-sm text-sub">{v.region.label} {v.category.label}</p>
-            <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{v.vendor.name}</h1>
+            <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{v.vendor.name}</h1>
             <p className="mt-1 text-sm text-sub">{v.vendor.scope === "national" && v.vendor.rank ? `전국 ${v.vendor.rank}위` : "지역 답변에 나온 업체"}</p>
+            <GenrankLink href={genrankBrand(v.vendor.slug, v.vendor.scope === "national" ? genrankCategory(v.category.key) : genrankQuestion(v.category.key, v.region.slug))} className="-mb-3">GenRank에서 보기</GenrankLink>
           </div>
           <div className="flex w-28 shrink-0 flex-col border-l-2 border-ink sm:w-36">
             <p className="border-b border-line py-1 text-center text-sm">부장 결재</p>
@@ -79,7 +82,7 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
 
         <ol>
           {v.checks.slice(0, done ? total : step + 1).map((c, i) => (
-            <QuestionRow key={c.id} check={c} answered={i < step} animate={play} />
+            <QuestionRow key={c.id} check={c} source={sourceOf(c, v)} answered={i < step} animate={play} />
           ))}
         </ol>
 
@@ -109,18 +112,20 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
               <p className="mt-1 text-sub">같은 지역 질문에서 더 많은 AI가 언급한 업체입니다. 누르면 이 업체로 다시 올립니다.</p>
               <ul className="mt-3 grid gap-2">
                 {v.alternatives.map((a) => (
-                  <li key={a.id}>
-                    <Link href={resultPath({ ...caseRef, vendor: a.id }, { play: true })} className="flex min-h-14 items-center justify-between gap-3 rounded-lg bg-paper px-4 py-3 hover:bg-wash">
+                  <li key={a.id} className="flex items-stretch rounded-lg bg-paper">
+                    <Link href={resultPath({ ...caseRef, vendor: a.id }, { play: true })} className="flex min-h-14 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg py-3 pl-4 pr-3 hover:bg-wash">
                       <span className="font-semibold">{a.name}</span>
                       <span className="shrink-0 text-sm tabular-nums text-sub">AI {v.surfaces.length}곳 중 {a.aiCount}곳</span>
                     </Link>
+                    <a href={genrankBrand(a.slug, genrankQuestion(v.category.key, v.region.slug))} target="_blank" rel="noopener" aria-label={`${a.name} GenRank.com 페이지 (새 창)`} className="flex min-w-12 items-center justify-center rounded-lg border-l border-line text-lg font-bold text-pass hover:bg-wash">↗</a>
                   </li>
                 ))}
               </ul>
+              <GenrankLink href={genrankRegion(v.category.key, v.region.slug)} className="mt-1">{v.region.label} {v.category.label} 전체 순위 보기</GenrankLink>
             </section>
           )}
           <Share caseRef={caseRef} verdict={v} title={title} />
-          <Link href="/" className="mt-6 flex min-h-14 items-center justify-center rounded-lg border-2 border-ink text-lg font-bold hover:bg-paper">
+          <Link href="/check" className="mt-6 flex min-h-14 items-center justify-center rounded-lg border-2 border-ink text-lg font-bold hover:bg-paper">
             {sharedWeek ? "내 업체도 올려 보기" : "다른 기안 올리기"}
           </Link>
         </>
@@ -140,6 +145,15 @@ function summary(v: Verdict): string {
   return parts.filter(Boolean).join(" ");
 }
 
+/** 질문마다 그 숫자가 나온 GenRank 페이지 */
+function sourceOf(c: Check, v: Verdict): { href: string; label: string } {
+  const question = genrankQuestion(v.category.key, v.region.slug);
+  const national = v.vendor.scope === "national";
+  if (c.id === "region" || !national) return { href: question, label: `${v.region.label} 질문과 AI 답변 보기` };
+  if (c.id === "sources") return { href: genrankBrand(v.vendor.slug, genrankCategory(v.category.key)), label: `${v.vendor.name} 인용 출처 보기` };
+  return { href: genrankCategory(v.category.key), label: `${v.category.label} 전국 순위 보기` };
+}
+
 /** 전에 저장한 기안이면 지난 판정과 비교하고, 비교가 끝난 뒤 이번 판정으로 갱신한다. */
 function Changed({ caseRef, verdict: v }: { caseRef: CaseRef; verdict: Verdict }) {
   const [before] = useState<SavedDraft | undefined>(() => findDraft(caseRef));
@@ -151,7 +165,7 @@ function Changed({ caseRef, verdict: v }: { caseRef: CaseRef; verdict: Verdict }
   return (
     <p role="status" className="mb-3 rounded-lg bg-ink px-4 py-3 font-semibold leading-6 text-white">
       {flipped
-        ? `판정이 바뀌었습니다. ${before.week} 주에는 ${OUTCOME_LABEL[before.outcome]}, 이번 주에는 ${OUTCOME_LABEL[v.outcome]}입니다.`
+        ? `판정이 바뀌었습니다. ${weekName(before.week)}에는 ${OUTCOME_LABEL[before.outcome]}, 이번 주에는 ${OUTCOME_LABEL[v.outcome]}입니다.`
         : `새 측정 주에도 ${OUTCOME_LABEL[v.outcome]} 판정이 그대로입니다.`}
     </p>
   );
@@ -165,7 +179,7 @@ function Seal({ outcome, animate }: { outcome: Verdict["outcome"]; animate: bool
   );
 }
 
-function QuestionRow({ check: c, answered, animate }: { check: Check; answered: boolean; animate: boolean }) {
+function QuestionRow({ check: c, source, answered, animate }: { check: Check; source: { href: string; label: string }; answered: boolean; animate: boolean }) {
   return (
     <li className={`border-b border-line px-4 py-5 sm:px-6 ${animate ? "animate-rise" : ""}`}>
       <div className="flex items-start justify-between gap-3">
@@ -176,10 +190,11 @@ function QuestionRow({ check: c, answered, animate }: { check: Check; answered: 
       </div>
       {answered ? (
         <>
-          <p className="mt-2 text-xl font-bold tabular-nums">{c.value}</p>
+          <p className="mt-1 text-2xl font-extrabold leading-9 tracking-tight tabular-nums">{c.value}</p>
           <EvidenceView evidence={c.evidence} />
           <p className="mt-3 leading-7 text-sub">{c.answer}</p>
           {(c.stamp === "fix" || c.stamp === "reject") && <p className="mt-2 leading-7"><strong>보완하려면</strong> {TODO[c.id]}</p>}
+          <GenrankLink href={source.href} className="mt-1">{source.label}</GenrankLink>
         </>
       ) : (
         <p className="mt-2 text-sub">근거를 찾는 중입니다.</p>

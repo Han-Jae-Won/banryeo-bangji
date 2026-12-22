@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import type { Catalog } from "@/lib/genrank/types";
 import { resultPath } from "@/lib/labels";
+import { genrankCategory, genrankRegion } from "@/lib/links";
+import { GenrankLink } from "./genrank-link";
 
 interface Options {
   national: { id: string; name: string; rank: number | null }[];
@@ -59,7 +61,7 @@ export function DraftForm({ catalog }: { catalog: Catalog }) {
         if (vendor) startTransition(() => router.push(resultPath({ category, region, vendor }, { play: true })));
       }}
     >
-      <h2 className="border-b-2 border-ink px-5 py-4 text-center text-xl font-bold">업체 선정 기안서</h2>
+      <h2 className="border-b-2 border-ink px-5 py-4 text-center text-xl font-bold">우리 회사 업체로 기안 올리기</h2>
 
       <Choices legend="어떤 업체가 필요하세요?" name="category" value={category} onChange={pickCategory}
         items={catalog.categories.map((c) => ({ value: c.key, label: c.label }))} />
@@ -96,6 +98,10 @@ export function DraftForm({ catalog }: { catalog: Catalog }) {
                     </div>
                   )}
                 </div>
+                <p className="mt-1 flex flex-wrap gap-x-5">
+                  <GenrankLink href={genrankCategory(category)}>전국 순위</GenrankLink>
+                  <GenrankLink href={genrankRegion(category, region)}>{catalog.regions[region]} 순위</GenrankLink>
+                </p>
               </>
             )}
           </div>

@@ -24,7 +24,7 @@ describe("AI 합의도", () => {
   const edition = (mentions: number[][]): CategoryEdition => ({
     category: "c", week: "w", weeks: [], trials: [],
     surfaces: mentions[0].map((_, i) => ({ id: `s${i}`, name: `AI${i}` })),
-    vendors: mentions.map((m, i) => ({ id: `v${i}`, name: `업체${i}`, ranks: [], mentions: m, sources: [] })),
+    vendors: mentions.map((m, i) => ({ id: `v${i}`, slug: null, name: `업체${i}`, ranks: [], mentions: m, sources: [] })),
   });
   it("동률이면 배열 순서와 상관없이 같은 판정을 받는다", () => {
     const e = edition(Array.from({ length: 7 }, () => [2, 2, 2, 2]));

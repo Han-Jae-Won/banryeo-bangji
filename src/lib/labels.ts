@@ -28,6 +28,17 @@ export function weekLabel(week: string): string {
   return `측정 주: ${week} 시작`;
 }
 
+/** "서울특별시 강남구"는 강남, "부산광역시"는 부산 */
+export function shortRegion(label: string): string {
+  return label.split(" ").at(-1)!.replace(/(특별자치시|특별시|광역시|시|구)$/, "");
+}
+
+/** 문장 속에서 쓰는 주 이름. "12월 20일 주" */
+export function weekName(week: string): string {
+  const [, m, d] = week.split("-").map(Number);
+  return `${m}월 ${d}일 주`;
+}
+
 export interface CaseRef { category: string; region: string; vendor: string }
 
 /** 공유 링크에는 기안 조건과 측정 주만 담는다. */

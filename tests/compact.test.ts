@@ -10,7 +10,7 @@ const history = {
 const matrix = {
   window: { to_week: W[3] },
   surfaces: [{ model_id: "m1", name: "AI1", role: "scored" }, { model_id: "m2", name: "AI2", role: "observed" }],
-  rows: [{ id: "a", name: "세스코", rank: 1, cells: [{ model_id: "m1", trials: 32, mentions: 9 }, { model_id: "m2", trials: 32, mentions: 1 }] }],
+  rows: [{ id: "a", slug: "세스코", name: "세스코", rank: 1, cells: [{ model_id: "m1", trials: 32, mentions: 9 }, { model_id: "m2", trials: 32, mentions: 1 }] }],
 };
 const graph = {
   window: { to_week: W[3] },
@@ -28,7 +28,7 @@ const question = {
     { model_id: "retired", entity_id: "b", trials: 1, mentions: 1 },
     { model_id: "m1", entity_id: "z", trials: 4, mentions: 0 },
   ] },
-  entities: [{ id: "b", name: "세스코 부산지사" }, { id: "z", name: "언급 없음" }],
+  entities: [{ id: "b", slug: "세스코-부산지사-busan", name: "세스코 부산지사" }, { id: "z", slug: "z", name: "언급 없음" }],
 };
 const national = [{ id: "a", name: "세스코" }];
 
@@ -46,7 +46,7 @@ describe("응답 정리", () => {
     const e = compactRegion("c", "busan", W[3], question, {}, national);
     expect(e.trials).toEqual([4]);
     expect(e.vendors).toEqual([{
-      id: "b", name: "세스코 부산지사", nationalId: "a", mentions: [2],
+      id: "b", slug: "세스코-부산지사-busan", name: "세스코 부산지사", nationalId: "a", mentions: [2],
       sources: [{ domain: "x.kr", type: "media", answers: 1 }, { domain: "y.kr", type: "other", answers: 1 }],
     }]);
   });

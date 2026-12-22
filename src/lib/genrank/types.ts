@@ -8,6 +8,8 @@ export interface SourceCount { domain: string; type: SourceType; answers: number
 
 export interface NationalVendor {
   id: string;
+  /** GenRank.com 브랜드 페이지 주소에 쓰인다. 모르면 null */
+  slug: string | null;
   name: string;
   /** weeks와 같은 순서. 순위에 없던 주는 null */
   ranks: (number | null)[];
@@ -29,6 +31,7 @@ export interface CategoryEdition {
 
 export interface RegionalVendor {
   id: string;
+  slug: string | null;
   name: string;
   nationalId: string | null;
   mentions: number[];

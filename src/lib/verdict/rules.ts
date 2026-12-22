@@ -145,7 +145,7 @@ export function regionalAgreementCheck(edition: RegionEdition, vendor: RegionalV
 }
 
 /** 한 전국 업체에 지역 지점이 여럿이면 AI마다 가장 많이 언급된 지점의 횟수를 쓴다. */
-function regionalMentions(edition: RegionEdition, nationalId: string): number[] | null {
+export function regionalMentions(edition: RegionEdition, nationalId: string): number[] | null {
   const found = edition.vendors.filter((v) => v.nationalId === nationalId);
   if (found.length === 0) return null;
   return edition.surfaces.map((_, i) => Math.max(...found.map((v) => v.mentions[i])));
@@ -167,7 +167,7 @@ export function judge(
   if (national) {
     const local = regionalMentions(region, national.id);
     mine = local ? namedBy(local) : 0;
-    vendor = { id: national.id, name: national.name, scope: "national", rank: national.ranks.at(-1) ?? null };
+    vendor = { id: national.id, slug: national.slug, name: national.name, scope: "national", rank: national.ranks.at(-1) ?? null };
     checks = [
       trendCheck(national.ranks, category.weeks),
       agreementCheck(category, national),
@@ -176,7 +176,7 @@ export function judge(
     ];
   } else if (regional) {
     mine = namedBy(regional.mentions);
-    vendor = { id: regional.id, name: regional.name, scope: "regional", rank: null };
+    vendor = { id: regional.id, slug: regional.slug, name: regional.name, scope: "regional", rank: null };
     checks = [
       repeatCheck(region, regional),
       regionalAgreementCheck(region, regional),
@@ -189,7 +189,7 @@ export function judge(
 
   const alternatives: Alternative[] = region.vendors
     .filter((v) => v.id !== vendor.id && (v.nationalId === null || v.nationalId !== vendor.id))
-    .map((v) => ({ id: v.id, name: v.name, aiCount: namedBy(v.mentions) }))
+    .map((v) => ({ id: v.id, slug: v.slug, name: v.name, aiCount: namedBy(v.mentions) }))
     .filter((v) => v.aiCount > mine)
     .slice(0, 3);
 

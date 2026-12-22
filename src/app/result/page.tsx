@@ -24,6 +24,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/result">): 
   const image = `/api/card?${new URLSearchParams({ c: ref.category, r: ref.region, v: ref.vendor, w: v.week, size: "og" })}`;
   return {
     title, description,
+    alternates: { canonical: resultPath(ref) },
     openGraph: { title, description, url: resultPath(ref), images: [{ url: image, width: 1200, height: 630, alt: title }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
@@ -49,7 +50,7 @@ async function Result({ search }: { search: Search }) {
             ? "지난 측정 주에는 있었지만 이번 주에는 자주 언급되지 않은 업체일 수 있습니다. 다른 업체로 다시 올려 보세요."
             : "링크가 잘렸거나 지금은 다루지 않는 업종, 지역입니다. 처음부터 다시 골라 주세요."}
         </p>
-        <Link href="/" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-ink px-5 font-bold text-white">새 기안 쓰기</Link>
+        <Link href="/check" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-ink px-5 font-bold text-white">새 기안 쓰기</Link>
       </section>
     );
   }

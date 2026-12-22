@@ -8,6 +8,8 @@ import {
   compactCategory, compactRegion, EditionMismatch,
   type RawGraph, type RawHistory, type RawMatrix, type RawQuestionResult,
 } from "./compact";
+import { buildDrafts, type Draft } from "../boss";
+import { findGap, type Gap } from "../gaps";
 import type { Catalog, CategoryEdition, RegionEdition } from "./types";
 
 export const catalog: Catalog = catalogJson;
@@ -115,6 +117,54 @@ export async function loadCase(category: string, region: string): Promise<CaseDa
   return { category: c, region: r, status: { source: "snapshot", week: snapshot.week, reason } };
 }
 
-export function snapshotVendorId(category: string, name: string): string | undefined {
-  return snapshot.categories.find((c) => c.category === category)?.vendors.find((v) => v.name === name)?.id;
+/** 첫 화면에 필요한 자료: 전국 1위와 지역의 차이, 부장 체험에 쓸 기안 후보 */
+interface Desk { gap: Gap; drafts: Draft[] }
+
+function desk(category: CategoryEdition, regions: RegionEdition[]): Desk {
+  const label = catalog.categories.find((c) => c.key === category.category)!.label;
+  return {
+    gap: findGap(category.category, category.vendors, regions),
+    drafts: buildDrafts(category, regions, { category: label, region: (slug) => catalog.regions[slug] }),
+  };
+}
+
+/** 지역 질문은 한 번에 묶어 받아 업종당 3회만 부른다. */
+async function liveDesk(key: string, week: string): Promise<Result<Desk>> {
+  "use cache: remote";
+  const result = await attempt(async () => {
+    const regions = catalog.categories.find((c) => c.key === key)!.regions;
+    const [history, matrix, { results }] = await Promise.all([
+      genrank<RawHistory>(`/categories/${key}/history`, { weeks: 4, top: 20 }),
+      genrank<RawMatrix>(`/categories/${key}/matrix`, { limit: 20 }),
+      genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: regions.map((r) => `${key}--${r}`).join(",") }),
+    ]);
+    // 첫 화면은 출처를 쓰지 않으므로 graph는 부르지 않는다.
+    const category = compactCategory(key, week, history, matrix, { window: { to_week: week }, sources: { domains: [], links: [] } });
+    return desk(category, regions.map((region) => {
+      const raw = results.find((r) => r.question.slug === `${key}--${region}`);
+      if (!raw) throw new GenRankError("upstream", `지역 결과 없음: ${key}--${region}`);
+      return compactRegion(key, region, week, raw, linksJson, category.vendors);
+    }));
+  });
+  if (result.ok) cacheLife(EDITION);
+  else cacheLife(FAILURE);
+  return result;
+}
+
+export interface HomeData { week: string; source: "live" | "snapshot"; gaps: Gap[]; drafts: Draft[] }
+
+const home = (week: string, source: HomeData["source"], desks: Desk[]): HomeData =>
+  ({ week, source, gaps: desks.map((d) => d.gap), drafts: desks.flatMap((d) => d.drafts) });
+
+export function snapshotHome(): HomeData {
+  return home(snapshot.week, "snapshot", snapshot.categories.map((c) => desk(c, snapshot.regions.filter((r) => r.category === c.category))));
+}
+
+/** 여덟 업종이 모두 같은 측정 주일 때만 실시간 값을 쓴다. 하나라도 빠지면 스냅샷 전체로 돌아간다. */
+export async function loadHome(): Promise<HomeData> {
+  const week = await currentWeek();
+  if (!week.ok) return snapshotHome();
+  const all = await Promise.all(catalog.categories.map((c) => liveDesk(c.key, week.data)));
+  const desks = all.flatMap((r) => (r.ok ? [r.data] : []));
+  return desks.length === all.length ? home(week.data, "live", desks) : snapshotHome();
 }

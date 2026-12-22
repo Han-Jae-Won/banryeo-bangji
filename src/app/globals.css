@@ -32,6 +32,9 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* 도장이 찍히는 순간 커진 크기가 화면을 넓히지 않게 한다 */
+main { overflow-x: clip; }
+
 :focus-visible { outline: 3px solid var(--color-pass); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

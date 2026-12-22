@@ -1,13 +1,9 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
+import { cardFonts } from "@/lib/card-fonts";
 import { getVerdict } from "@/lib/cases";
 import { DISCLAIMER, OUTCOME_LABEL, OUTCOME_LINE, SOURCE, STAMP_LABEL, weekLabel } from "@/lib/labels";
 import type { Stamp } from "@/lib/verdict/types";
-
-const font = (name: string) => readFile(join(process.cwd(), "assets/fonts", name));
-const fonts = Promise.all([font("Pretendard-Medium.otf"), font("Pretendard-Bold.otf")]);
 
 const COLOR: Record<Stamp, string> = { pass: "#1553B7", fix: "#8A5200", reject: "#C81E2C", none: "#5B6470" };
 
@@ -18,7 +14,6 @@ export async function GET(request: NextRequest) {
   if (result.kind !== "ok") return new Response("이번 측정 주 자료에 없는 기안입니다.", { status: 404 });
   const { verdict: v } = result;
   const wide = q.get("size") === "og";
-  const [medium, bold] = await fonts;
   const [width, height] = wide ? [1200, 630] : [1080, 1080];
   const nameSize = v.vendor.name.length > 14 ? (wide ? 48 : 60) : wide ? 68 : 88;
 
@@ -63,10 +58,7 @@ export async function GET(request: NextRequest) {
     ),
     {
       width, height,
-      fonts: [
-        { name: "Pretendard", data: medium, weight: 500 },
-        { name: "Pretendard", data: bold, weight: 700 },
-      ],
+      fonts: await cardFonts(),
       headers: { "Cache-Control": "public, max-age=300, s-maxage=3600" },
     },
   );

@@ -18,7 +18,7 @@ export interface RawHistory {
 export interface RawMatrix {
   window: { to_week: string };
   surfaces: { model_id: string; name: string; role: string }[];
-  rows: { id: string; name: string; rank: number | null; cells: { model_id: string; trials: number; mentions: number }[] }[];
+  rows: { id: string; slug: string; name: string; rank: number | null; cells: { model_id: string; trials: number; mentions: number }[] }[];
 }
 export interface RawGraph {
   window: { to_week: string };
@@ -38,7 +38,7 @@ export interface RawQuestionResult {
     citations: { domain: string; type: string | null }[];
   }[];
   cells_4w: { to_week: string; cells: { model_id: string; entity_id: string; trials: number; mentions: number }[] };
-  entities: { id: string; name: string }[];
+  entities: { id: string; slug: string; name: string }[];
 }
 
 /** 응답끼리 측정 주가 다르면 한 화면에 섞지 않는다. */
@@ -76,6 +76,7 @@ export function compactCategory(
     .slice(0, VENDOR_LIMIT)
     .map((row) => ({
       id: row.id,
+      slug: row.slug,
       name: row.name,
       ranks: weeks.map((w) => ranks.get(row.id)?.get(w) ?? null),
       mentions: surfaces.map((s) => cell(row, s.id)?.mentions ?? 0),
@@ -116,7 +117,7 @@ export function compactRegion(
   // models는 지금 측정하는 AI만 담는다. cells_4w에는 측정을 끝낸 AI가 섞여 있어 여기서 걸러진다.
   const surfaces: Surface[] = raw.models.map((m) => ({ id: m.model_id, name: m.name }));
   const index = new Map(surfaces.map((s, i) => [s.id, i]));
-  const names = new Map(raw.entities.map((e) => [e.id, e.name]));
+  const entities = new Map(raw.entities.map((e) => [e.id, e]));
   const byName = new Map(national.map((n) => [normalizeName(n.name), n.id]));
   const trials = surfaces.map(() => 0);
   const mentions = new Map<string, number[]>();
@@ -150,8 +151,8 @@ export function compactRegion(
   const all = [...mentions]
     .filter(([, m]) => sum(m) > 0)
     .map(([id, m]): RegionalVendor => {
-      const name = names.get(id) ?? id;
-      return { id, name, mentions: m, nationalId: nationalIdOf(id, name), sources: [] };
+      const { name, slug } = entities.get(id) ?? { name: id, slug: null };
+      return { id, slug, name, mentions: m, nationalId: nationalIdOf(id, name), sources: [] };
     })
     .sort((a, b) =>
       b.mentions.filter(Boolean).length - a.mentions.filter(Boolean).length

@@ -24,10 +24,10 @@ export interface Check {
   evidence: Evidence;
 }
 
-export interface Alternative { id: string; name: string; aiCount: number }
+export interface Alternative { id: string; slug: string | null; name: string; aiCount: number }
 
 export interface Verdict {
-  vendor: { id: string; name: string; scope: "national" | "regional"; rank: number | null };
+  vendor: { id: string; slug: string | null; name: string; scope: "national" | "regional"; rank: number | null };
   category: { key: string; label: string };
   region: { slug: string; label: string };
   week: string;
