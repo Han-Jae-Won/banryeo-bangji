@@ -6,10 +6,12 @@ import { Contracts } from "@/components/contracts";
 import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
 import { Folder } from "@/components/paper";
+import { PriceBoard, RawFinding } from "@/components/price-board";
 import { QuickCheck } from "@/components/quick-check";
 import { QuoteDesk } from "@/components/quote-desk";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
+import { loadBoard, snapshotBoard } from "@/lib/board";
 import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
 import { summarize } from "@/lib/gaps";
 import { catalog, loadHome, snapshotHome, type HomeData } from "@/lib/genrank/load";
@@ -50,7 +52,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
     <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
       <div>
         <h1 className="mb-3 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
-        <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example />}><LiveQuote /></Suspense>
+        <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example paste />}><LiveQuote /></Suspense>
         <Contracts />
         <SavedDrafts />
       </div>
@@ -60,6 +62,8 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <Suspense fallback={<Desk />}><Game search={searchParams} /></Suspense>
       </div>
       <div className="grid content-start gap-7">
+        <Suspense fallback={<PriceBoard {...snapshotBoard()} />}><LiveBoard /></Suspense>
+        <Suspense fallback={<RawFinding {...snapshotBoard()} />}><LiveRaw /></Suspense>
         <section>
           <h2 className="mb-3 font-serif text-2xl font-extrabold leading-tight">금액이 통과됐다면, 업체는?</h2>
           <Suspense fallback={<QuickCheck catalog={catalog} gaps={snapshotHome().gaps} />}><LiveCheck /></Suspense>
@@ -83,7 +87,7 @@ function Lead({ home }: { home: HomeData }) {
 async function LiveQuote() {
   await connection();
   const data = (await loadItem(EXAMPLE.item))!;
-  return <><DataNotice status={data.status} /><QuoteDesk catalog={catalog} initial={data} start={EXAMPLE} example /></>;
+  return <><DataNotice status={data.status} /><QuoteDesk catalog={catalog} initial={data} start={EXAMPLE} example paste /></>;
 }
 
 async function LiveCheck() {
@@ -95,6 +99,16 @@ async function LiveCheck() {
 async function LiveLead() {
   await connection();
   return <Lead home={await loadHome()} />;
+}
+
+async function LiveBoard() {
+  await connection();
+  return <PriceBoard {...await loadBoard()} />;
+}
+
+async function LiveRaw() {
+  await connection();
+  return <RawFinding {...await loadBoard()} />;
 }
 
 async function LiveWeekly() {

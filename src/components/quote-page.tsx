@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { catalog, isKnownCase } from "@/lib/genrank/load";
@@ -29,9 +28,10 @@ async function find(slug: string, region: string, query: Query) {
   return { item, region, place, data, total, qty, market, cost, subject, ask: one(query.ask) === "1", sign: total ? parseQuoteSign(one(query.sign)) : null };
 }
 
-export async function quoteMetadata(slug: string, region: string, query: Query): Promise<Metadata> {
+/** 견적 페이지의 제목, 설명, 대표 주소, 공유 그림. 견적과 지역, 받은 금액, 결재 결과에 따라 모두 달라진다. */
+export async function quoteHead(slug: string, region: string, query: Query) {
   const d = await find(slug, region, query);
-  if (!d) return { title: "없는 견적 종류입니다" };
+  if (!d) return null;
   const { market: m, item, sign } = d;
   const usual = m ? `AI ${m.ais}곳의 답변에 나온 값 ${m.quotes.length}개의 보통 범위는 ${item.per} ${range(m.low, m.high)}입니다.` : "이번 주 AI 답변에는 값이 적습니다.";
   const title = sign ? `부장님이 ${sign === "approve" ? "승인" : "반려"}했습니다: ${d.subject}`
@@ -39,11 +39,7 @@ export async function quoteMetadata(slug: string, region: string, query: Query):
     : d.total ? `${d.subject}, 이 견적 통과될까?` : `${d.cost}, 얼마면 결재가 통과될까`;
   const description = `${usual} 받은 견적을 적으면 바로 견줘 드립니다. ${SOURCE}`;
   const image = `/api/og?${new URLSearchParams({ q: slug, ...(region && { r: region }), ...(d.total && { p: String(d.total), n: String(d.qty) }), ...(d.ask && !sign && { ask: "1" }) })}`;
-  return {
-    title, description, alternates: { canonical: quotePath(slug, region) },
-    openGraph: { title, description, images: [{ url: image, width: 1200, height: 630, alt: title }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-  };
+  return { title, description, canonical: quotePath(slug, region), image };
 }
 
 export async function QuotePage({ slug, region, query }: { slug: string; region: string; query: Query }) {

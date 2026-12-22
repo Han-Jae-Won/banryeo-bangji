@@ -4,10 +4,11 @@ import { catalog } from "@/lib/genrank/load";
 import { categoryPath, DISCLAIMER } from "@/lib/labels";
 import { SITE_URL } from "@/lib/site";
 import "@fontsource/nanum-myeongjo/800.css";
+import "@fontsource/nanum-pen-script/400.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-const description = "받은 견적을 적으면 AI 6곳의 답변에 나온 값과 견줘 승인, 보류, 반려 도장을 찍어 드립니다. 청소, 이사, 방역, 기장료 등 12가지 견적.";
+const description = "업체가 보낸 견적 문자를 붙여 넣으면 부장님이 빨간펜으로 비싼 금액과 숨은 비용을 짚고 도장을 찍습니다. AI 6곳의 답변에 나온 값과 견줍니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

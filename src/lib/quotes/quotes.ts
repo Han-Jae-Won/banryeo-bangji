@@ -1,5 +1,5 @@
 import type { PriceLine } from "../answers/extract.ts";
-import { ITEMS, type QuoteItem } from "./items.ts";
+import { EXTRAS, ITEMS, type QuoteItem } from "./items.ts";
 
 /** AI가 말한 값 하나. 금액은 단위당 원 */
 export interface Quote { item: string; model: string; question: string; region: string | null; text: string; low: number; high: number;
@@ -7,7 +7,7 @@ export interface Quote { item: string; model: string; question: string; region: 
   from: boolean }
 
 export function readQuotes(category: string, lines: PriceLine[]): Quote[] {
-  const items = ITEMS.filter((i) => i.category === category);
+  const items = [...EXTRAS, ...ITEMS].filter((i) => i.category === category);
   const out: Quote[] = [];
   const seen = new Set<string>();
   for (const { amounts, ...line } of lines) {
@@ -100,12 +100,13 @@ export function pickEvidence(quotes: Quote[], region: string | null): Quote[] {
 const amountOf = (item: QuoteItem, total: number, qty: number) => `${item.label}${item.qty ? ` ${qty.toLocaleString("ko-KR")}${item.qty.unit}` : ""} ${won(total)}`;
 
 /** 업체에 보낼 문자. 판정에 따라 부탁하는 내용이 달라진다. */
-export function vendorMessage(item: QuoteItem, m: Market, v: PriceVerdict, total: number, qty: number): string {
+export function vendorMessage(item: QuoteItem, m: Market, v: PriceVerdict, total: number, qty: number, asks: string[] = []): string {
   const head = `안녕하세요. 보내 주신 ${amountOf(item, total, qty)} 견적 잘 받았습니다.`;
   const market = `회사 결재 때문에 찾아보니 AI 답변에 나온 값은 ${item.per} ${range(m.low, m.high)} 정도였습니다.`;
-  if (v.call === "pricey") return `${head} ${market} ${won(v.target)} 정도로 조정이 가능할까요? 어렵다면 금액이 더 나온 이유를 알려 주세요. 결재 문서에 함께 적겠습니다. 감사합니다.`;
-  if (v.call === "cheap") return `${head} ${market} 견적이 ${item.ask}까지 모두 포함된 금액인지, 따로 붙는 비용이 있는지 알려 주세요. 감사합니다.`;
-  return `${head} 이 금액으로 결재를 올리려고 합니다. ${item.ask} 가운데 포함된 것과 따로 받는 것을 문자로 정리해 주실 수 있을까요? 감사합니다.`;
+  const more = asks.length ? ` 그리고 ${asks.map((a) => `‘${a}’`).join(", ")} 부분은 금액이 얼마인지 숫자로 적어 주시면 좋겠습니다.` : "";
+  if (v.call === "pricey") return `${head} ${market} ${won(v.target)} 정도로 조정이 가능할까요? 어렵다면 금액이 더 나온 이유를 알려 주세요.${more} 결재 문서에 함께 적겠습니다. 감사합니다.`;
+  if (v.call === "cheap") return `${head} ${market} 견적이 ${item.ask}까지 모두 포함된 금액인지, 따로 붙는 비용이 있는지 알려 주세요.${more} 감사합니다.`;
+  return `${head} 이 금액으로 결재를 올리려고 합니다. ${item.ask} 가운데 포함된 것과 따로 받는 것을 문자로 정리해 주실 수 있을까요?${more} 감사합니다.`;
 }
 
 /** 결재 문서에 붙일 글 */

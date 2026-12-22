@@ -96,4 +96,18 @@ export const ITEMS: QuoteItem[] = [
   },
 ];
 
+/** 견적에 따로 붙는 비용. 고르는 견적은 아니고, 견적 문자에 적힌 추가 비용을 견줄 때 쓴다. */
+export const EXTRAS: QuoteItem[] = [
+  {
+    slug: "pipe", category: "services-home-hvac", label: "배관 연장", per: "1m당",
+    qty: null, range: [8_000, 40_000], ask: "기본으로 포함된 배관 길이",
+    match: after(/(?:m당|미터당)[^\d]{0,12}$/),
+  },
+  {
+    slug: "setup", category: "services-events-catering", label: "출장·세팅비", per: "1회",
+    qty: null, range: [30_000, 1_500_000], ask: "세팅과 정리 시간",
+    match: after(/(?:출장 ?비|세팅비|출장 세팅)[^\d]{0,14}(?:2시간[^\d]{0,8})?$/, /커피차|푸드트럭|추가 비용은/),
+  },
+];
+
 export const itemOf = (slug: string) => ITEMS.find((i) => i.slug === slug);

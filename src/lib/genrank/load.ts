@@ -20,7 +20,7 @@ import { findMoves, type Move } from "../moves";
 import type { Catalog, CategoryEdition, RegionEdition, SourceCount } from "./types";
 
 export const catalog: Catalog = catalogJson;
-const snapshot = snapshotJson as unknown as { week: string; categories: CategoryEdition[]; regions: RegionEdition[] };
+const snapshot = snapshotJson as unknown as { week: string; facts: { vendors: number; agreed: number }; categories: CategoryEdition[]; regions: RegionEdition[] };
 
 type Result<T> = { ok: true; data: T } | { ok: false; reason: FailureReason };
 
@@ -94,15 +94,27 @@ async function liveEdition(key: string, week: string): Promise<Result<Edition>> 
   return result;
 }
 
+const questionsOf = (key: string) => Object.keys(questionsJson[key as keyof typeof questionsJson]);
+/** 전국 질문은 한 번에 50개까지 받을 수 있어, 여러 업종을 묶어 호출 수를 줄인다. */
+const NATIONAL_GROUPS = catalog.categories.reduce<string[][]>((groups, { key }) => {
+  const now = groups.at(-1);
+  if (now && [...now, key].flatMap(questionsOf).length <= 50) now.push(key);
+  else groups.push([key]);
+  return groups;
+}, []);
+
 /** 전국 질문에 AI가 쓴 답변에서 가격과 전화번호만 남긴다. 원문은 저장하지 않는다. 지역 답변은 liveEdition이 이미 받았다. */
-async function liveNational(key: string, week: string): Promise<Result<Said>> {
+async function liveNational(group: number, week: string): Promise<Result<Record<string, Said>>> {
   "use cache: remote";
   const result = await attempt(async () => {
-    const slugs = Object.keys(questionsJson[key as keyof typeof questionsJson]);
-    const { results } = await genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: slugs.join(",") });
+    const keys = NATIONAL_GROUPS[group];
+    const { results } = await genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: keys.flatMap(questionsOf).join(",") });
     const now = results.filter((r) => r.week_start === week);
     if (now.length === 0) throw new EditionMismatch(`answers: ${results[0]?.week_start ?? "없음"} != ${week}`);
-    return readAnswers(now, () => null);
+    return Object.fromEntries(keys.map((key) => {
+      const slugs = new Set(questionsOf(key));
+      return [key, readAnswers(now.filter((r) => slugs.has(r.question.slug)), () => null)];
+    }));
   });
   if (result.ok) cacheLife(EDITION);
   else cacheLife(FAILURE);
@@ -116,12 +128,12 @@ export async function loadAnswers(key: string): Promise<Answers> {
   const week = await currentWeek();
   let reason: FailureReason = "upstream";
   if (week.ok) {
-    const [edition, national] = await Promise.all([liveEdition(key, week.data), liveNational(key, week.data)]);
+    const [edition, national] = await Promise.all([liveEdition(key, week.data), liveNational(NATIONAL_GROUPS.findIndex((g) => g.includes(key)), week.data)]);
     if (edition.ok && national.ok && edition.data.said) {
       const { prices, phones } = edition.data.said;
       return {
         week: week.data, status: { source: "live", week: week.data },
-        quotes: readQuotes(key, [...prices, ...national.data.prices]), phones: [...phones, ...national.data.phones],
+        quotes: readQuotes(key, [...prices, ...national.data[key].prices]), phones: [...phones, ...national.data[key].phones],
       };
     }
     reason = !edition.ok ? edition.reason : !national.ok ? national.reason : "upstream";
@@ -131,7 +143,8 @@ export async function loadAnswers(key: string): Promise<Answers> {
   return snapshotAnswers(key, reason);
 }
 
-const answers = answersJson as unknown as { week: string; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[] }> };
+const answers = answersJson as unknown as { week: string; facts: { vendors: number; agreed: number }; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[] }> };
+export const snapshotFacts = answers.facts;
 export const snapshotAnswers = (key: string, reason: FailureReason = "no_key"): Answers => ({
   week: answers.week, ...answers.categories[key], status: { source: "snapshot", week: answers.week, reason },
 });

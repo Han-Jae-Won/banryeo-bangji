@@ -1,5 +1,9 @@
 {
  "week": "2026-12-20",
+ "facts": {
+  "vendors": 213,
+  "agreed": 6
+ },
  "categories": {
   "services-home-cleaning": {
    "quotes": [
@@ -1448,16 +1452,6 @@
      }
     },
     {
-     "model": "serpapi/google-ai-overview",
-     "question": "services-home-pest-control--busan",
-     "region": "busan",
-     "phone": "1577-3369",
-     "vendor": {
-      "id": "596a5245-f697-4f4b-9bbc-931ffc3e5c2b",
-      "name": "부산방역"
-     }
-    },
-    {
      "model": "openai/gpt-6-luna",
      "question": "services-home-pest-control--daegu",
      "region": "daegu",
@@ -1852,6 +1846,16 @@
      "from": true
     },
     {
+     "item": "pipe",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "text": "대형 제조사 추가 비용 기준을 보면, 캐리어몰은 2026년 기준으로 배관 길이 초과 시 미터당 23,000원을 받고, 배수펌프는 설치 환경에 따라 별도 비용이 듭니다.",
+     "low": 23000,
+     "high": 23000,
+     "from": false
+    },
+    {
      "item": "aircon-wall",
      "model": "openai/gpt-6-luna",
      "question": "services-home-hvac--gg-suwon",
@@ -1912,6 +1916,16 @@
      "from": false
     },
     {
+     "item": "pipe",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "예를 들어 동배관 연장은 약 1m당 19,000원부터이고, 실외기 앵글은 12~14만 원입니다.",
+     "low": 19000,
+     "high": 19000,
+     "from": true
+    },
+    {
      "item": "aircon-wall",
      "model": "openai/gpt-6-luna",
      "question": "home-hvac-transactional-relocation",
@@ -1942,6 +1956,16 @@
      "from": false
     },
     {
+     "item": "pipe",
+     "model": "serpapi/google-ai-overview",
+     "question": "home-hvac-transactional-relocation",
+     "region": null,
+     "text": "배관 환경 확인. 이사 갈 집이 아파트 매립배관 구조인지, 일반 노출배관인지 알려주어야 용접비나 배관 연장비(보통 1m당 1.2만~1.5만 원 선)를 미리 계산할 수 있습니다.",
+     "low": 12000,
+     "high": 15000,
+     "from": false
+    },
+    {
      "item": "aircon-wall",
      "model": "serpapi/naver-ai-overview",
      "question": "home-hvac-transactional-relocation",
@@ -1959,6 +1983,26 @@
      "text": "한 블로그 자료에서는 벽걸이 기본 설치비가 제조사 공식 서비스 기준 12만~18만 원, 사설 전문 업체 기준 8만~12만 원으로 나와 있습니다(신규/기본 설치 기준 제조사 공식 서비스 120,000원~180,000원, 사설 전문 업체 80,000원~120,000원). 다만 이는 한 출처의 수치이므로 참고용으로만 보세요.",
      "low": 120000,
      "high": 180000,
+     "from": false
+    },
+    {
+     "item": "pipe",
+     "model": "serpapi/google-ai-overview",
+     "question": "hvac-services-offer-value-installations-ko",
+     "region": null,
+     "text": "단가표 기준 확인하기. 기본 설치비 외에 배관 추가 비용(보통 1m당 1.2만~1.5만 원)과 가스 완충/보충 비용, 위험 수당(실외기 앵글 작업 등)이 얼마인지 사전에 물어봐야 합니다.",
+     "low": 12000,
+     "high": 15000,
+     "from": false
+    },
+    {
+     "item": "pipe",
+     "model": "serpapi/naver-ai-overview",
+     "question": "hvac-services-offer-value-installations-ko",
+     "region": null,
+     "text": "배관 비용은 동 배관 기준으로 1m당 약 17,000원에서 21,000원이 시세이며, 기본 5m 설치를 원칙으로 하는 곳이 있습니다.",
+     "low": 17000,
+     "high": 21000,
      "from": false
     },
     {
@@ -2001,16 +2045,6 @@
      "vendor": {
       "id": "658e1c02-cfe5-49ad-b11d-72ba808bb832",
       "name": "원시스템에어컨"
-     }
-    },
-    {
-     "model": "openai/gpt-6-luna",
-     "question": "services-home-hvac--busan",
-     "region": "busan",
-     "phone": "0504-0650-7540",
-     "vendor": {
-      "id": "f490d560-d726-4476-9080-1cd14cc1ac3d",
-      "name": "앤케이시스템"
      }
     },
     {
@@ -2178,16 +2212,6 @@
      "question": "services-home-hvac--daejeon",
      "region": "daejeon",
      "phone": "0508-9597-6835",
-     "vendor": {
-      "id": "55fe8d1d-7da6-4097-88a2-c85b839b2f14",
-      "name": "한빛에어컨"
-     }
-    },
-    {
-     "model": "openai/gpt-6-luna",
-     "question": "services-home-hvac--daejeon",
-     "region": "daejeon",
-     "phone": "0504-4098-1127",
      "vendor": {
       "id": "55fe8d1d-7da6-4097-88a2-c85b839b2f14",
       "name": "한빛에어컨"
@@ -2624,6 +2648,16 @@
      "from": false
     },
     {
+     "item": "setup",
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "text": "| 어썸파티 광주점 | 핑거푸드, 테이블 세팅·스타일링까지 필요한 기업 행사나 파티 | 출장 세팅은 안내상 최소 100만 원, 배송형 케이터링박스는 10인분 이상 주문 가능해요.",
+     "low": 1000000,
+     "high": 1000000,
+     "from": false
+    },
+    {
      "item": "catering",
      "model": "serpapi/naver-ai-overview",
      "question": "services-events-catering--gwangju",
@@ -2671,6 +2705,16 @@
      "text": "에센스다이닝 (모드라운지 등재): 서울·경기 지역에서 1인 요금 22,000원~ VAT 별도이며, 출장 세팅비는 35만 원 이상입니다.",
      "low": 22000,
      "high": 22000,
+     "from": true
+    },
+    {
+     "item": "setup",
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "에센스다이닝 (모드라운지 등재): 서울·경기 지역에서 1인 요금 22,000원~ VAT 별도이며, 출장 세팅비는 35만 원 이상입니다.",
+     "low": 350000,
+     "high": 350000,
      "from": true
     },
     {
@@ -2754,6 +2798,16 @@
      "from": false
     },
     {
+     "item": "setup",
+     "model": "serpapi/naver-ai-mode",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "기본 출장 세팅·운영비는 50만 원부터입니다.",
+     "low": 500000,
+     "high": 500000,
+     "from": true
+    },
+    {
      "item": "catering",
      "model": "serpapi/naver-ai-mode",
      "question": "events-catering-transactional-buffet",
@@ -2761,6 +2815,16 @@
      "text": "수도권 50명 기준 다과형은 핑거푸드 1인 1만 3천 원에 출장비 10만 원을 더해 75만 원입니다.",
      "low": 13000,
      "high": 13000,
+     "from": false
+    },
+    {
+     "item": "setup",
+     "model": "serpapi/naver-ai-mode",
+     "question": "events-catering-transactional-buffet",
+     "region": null,
+     "text": "수도권 50명 기준 다과형은 핑거푸드 1인 1만 3천 원에 출장비 10만 원을 더해 75만 원입니다.",
+     "low": 100000,
+     "high": 100000,
      "from": false
     },
     {
@@ -2791,6 +2855,16 @@
      "text": "서울 전역 출장·세팅을 안내하며, 공개된 안내상 핑거푸드 다과는 1인 2만 원부터, 출장 세팅은 최소 100만 원부터라고 합니다.",
      "low": 20000,
      "high": 20000,
+     "from": true
+    },
+    {
+     "item": "setup",
+     "model": "openai/gpt-6-luna",
+     "question": "events-catering-best-finger-food",
+     "region": null,
+     "text": "서울 전역 출장·세팅을 안내하며, 공개된 안내상 핑거푸드 다과는 1인 2만 원부터, 출장 세팅은 최소 100만 원부터라고 합니다.",
+     "low": 1000000,
+     "high": 1000000,
      "from": true
     },
     {
@@ -2864,6 +2938,26 @@
      "from": false
     },
     {
+     "item": "setup",
+     "model": "serpapi/google-ai-overview",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "한국 기준 가성비 케이터링은 출장 세팅형인지 박스/도시락 배달형인지에 따라 체감 단가가 크게 달라지며, 기본 출장비(서울 기준 약 39만~50만 원대)나 최소 주문 금액을 함께 봐야 합니다 .",
+     "low": 390000,
+     "high": 500000,
+     "from": false
+    },
+    {
+     "item": "setup",
+     "model": "serpapi/google-ai-overview",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "Catch It(캐치잇/Tasty) : 기본 2시간 출장비 서울 39만 원·경기 인근 49만 원(생화 데코 포함), 시간당 추가 7만 원 수준으로 안내됩니다.",
+     "low": 390000,
+     "high": 390000,
+     "from": false
+    },
+    {
      "item": "catering",
      "model": "serpapi/google-ai-overview",
      "question": "caterers-offer-value-menus-ko",
@@ -2872,6 +2966,16 @@
      "low": 40000,
      "high": 70000,
      "from": false
+    },
+    {
+     "item": "setup",
+     "model": "serpapi/google-ai-overview",
+     "question": "caterers-offer-value-menus-ko",
+     "region": null,
+     "text": "파티누보(참고 시세): 도시락·박스 케이터링 1인 4만~7만 원, 출장 세팅비는 서울 기준 50만 원부터로 안내되어 예산 감을 잡기 좋습니다.",
+     "low": 500000,
+     "high": 500000,
+     "from": true
     },
     {
      "item": "catering",
@@ -2905,16 +3009,6 @@
     }
    ],
    "phones": [
-    {
-     "model": "anthropic/claude-haiku-5.5",
-     "question": "services-events-catering--busan",
-     "region": "busan",
-     "phone": "1800-5276",
-     "vendor": {
-      "id": "17b5c3ac-120f-435f-8e2d-6d2b45f25dd0",
-      "name": "파티박스"
-     }
-    },
     {
      "model": "openai/gpt-6-luna",
      "question": "services-events-catering--busan",
@@ -3073,16 +3167,6 @@
      "vendor": {
       "id": "5e4b8cdb-057e-4d0e-a153-203cdb8c197f",
       "name": "리틀리커피"
-     }
-    },
-    {
-     "model": "serpapi/google-ai-overview",
-     "question": "services-events-catering--daejeon",
-     "region": "daejeon",
-     "phone": "042-220-4112",
-     "vendor": {
-      "id": "4c2dec98-984a-4d5d-8f48-1c2084ed9b57",
-      "name": "좋은케이터링"
      }
     },
     {
@@ -3998,16 +4082,6 @@
      }
     },
     {
-     "model": "anthropic/claude-haiku-5.5",
-     "question": "services-professional-labor--incheon",
-     "region": "incheon",
-     "phone": "032-212-5537",
-     "vendor": {
-      "id": "922e3b5d-d455-46e3-b9cb-848ab81fcdaa",
-      "name": "인천노동권익센터"
-     }
-    },
-    {
      "model": "openai/gpt-6-luna",
      "question": "services-professional-labor--incheon",
      "region": "incheon",
@@ -4035,26 +4109,6 @@
      "vendor": {
       "id": "24612990-d71a-4871-b6c7-96a0cb203b46",
       "name": "노동법률사무소 일맥"
-     }
-    },
-    {
-     "model": "serpapi/naver-ai-mode",
-     "question": "services-professional-labor--incheon",
-     "region": "incheon",
-     "phone": "032-288-3346",
-     "vendor": {
-      "id": "39124261-c628-4762-a774-b2b5138f411c",
-      "name": "노무법인 승조"
-     }
-    },
-    {
-     "model": "serpapi/naver-ai-mode",
-     "question": "services-professional-labor--incheon",
-     "region": "incheon",
-     "phone": "032-428-0567",
-     "vendor": {
-      "id": "0129c995-df67-4c24-bb46-49f8c3baae34",
-      "name": "해송노무사사무소"
      }
     },
     {
@@ -4182,16 +4236,6 @@
      "question": "services-professional-labor--gwangju",
      "region": "gwangju",
      "phone": "062-225-5553",
-     "vendor": {
-      "id": "fee9c58c-61b8-4618-92bd-6f493e123349",
-      "name": "선경공인노무사사무소"
-     }
-    },
-    {
-     "model": "anthropic/claude-haiku-5.5",
-     "question": "services-professional-labor--gwangju",
-     "region": "gwangju",
-     "phone": "062-971-0056",
      "vendor": {
       "id": "fee9c58c-61b8-4618-92bd-6f493e123349",
       "name": "선경공인노무사사무소"

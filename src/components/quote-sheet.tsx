@@ -1,5 +1,5 @@
 import { surfaceLabel, weekLabel } from "@/lib/labels";
-import { genrankAsked } from "@/lib/links";
+import { genrankAsked, genrankCategory, genrankQuestion } from "@/lib/links";
 import type { QuoteItem } from "@/lib/quotes/items";
 import { pickEvidence, range, won, type Market, type PriceCall, type PriceVerdict, type Quote } from "@/lib/quotes/quotes";
 import { GenrankLink } from "./genrank-link";
@@ -9,8 +9,8 @@ import { Stamp } from "./seal";
 export const CALL_STAMP: Record<PriceCall, "approve" | "reject" | "hold"> = { approve: "approve", pricey: "reject", cheap: "hold" };
 
 /** 판정, 자, 근거 문장. 담당자 화면과 부장님 화면이 같은 것을 본다. */
-export function QuoteSheet({ item, market: m, verdict: v, total, qty, region, regionLabel, week, animate = false }: {
-  item: QuoteItem; market: Market; verdict: PriceVerdict; total: number; qty: number; region: string; regionLabel: string; week: string; animate?: boolean;
+export function QuoteSheet({ item, market: m, verdict: v, total, qty, region, regionLabel, week, stamp = true, animate = false }: {
+  item: QuoteItem; market: Market; verdict: PriceVerdict; total: number; qty: number; region: string; regionLabel: string; week: string; stamp?: boolean; animate?: boolean;
 }) {
   const evidence = pickEvidence(m.quotes, region || null);
   return (
@@ -23,7 +23,7 @@ export function QuoteSheet({ item, market: m, verdict: v, total, qty, region, re
             ? <>보통 범위보다 <strong className="text-seal">{won(v.over)} 비쌉니다.</strong> AI가 말한 값 {m.quotes.length}개 중 {v.above}개보다 높습니다.</>
             : v.note}</p>
         </div>
-        <Stamp key={`${v.call}${animate}`} kind={CALL_STAMP[v.call]} animate={animate} className="mt-1 size-20! shrink-0 text-2xl!" />
+        {stamp && <Stamp key={`${v.call}${animate}`} kind={CALL_STAMP[v.call]} animate={animate} className="mt-1 size-20! shrink-0 text-2xl!" />}
       </div>
       <PriceRuler market={m} unit={v.unit} per={item.per} />
       <details className="group mt-3 border-t border-line">
@@ -35,6 +35,10 @@ export function QuoteSheet({ item, market: m, verdict: v, total, qty, region, re
         <ul>{evidence.map((q, i) => <Said key={i} quote={q} item={item} />)}</ul>
       </details>
       <p className="border-t border-line pt-3 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(week)} · 출처: GenRank.com</strong><br />AI 답변에 적힌 값을 반려방지가 모아 계산했습니다. 검증된 시세가 아니며 GenRank의 발표도 아닙니다.</p>
+      <p className="flex flex-wrap gap-x-4">
+        {region && <GenrankLink href={genrankQuestion(item.category, region)}>{regionLabel} 질문의 답변 원문</GenrankLink>}
+        <GenrankLink href={genrankCategory(item.category)}>이 업종의 GenRank 페이지</GenrankLink>
+      </p>
     </>
   );
 }
