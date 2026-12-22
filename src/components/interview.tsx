@@ -91,6 +91,13 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
         <p className="px-4 py-4 text-sm leading-6 text-sub sm:px-6">
           <strong className="font-semibold text-ink">{weekLabel(v.week)} · {SOURCE}</strong>
           <br />{DISCLAIMER}
+          <br />
+          원자료 보기:{" "}
+          <a className="font-semibold text-ink underline underline-offset-4" href={`https://www.genrank.com/ko-kr/c/${caseRef.category}`} target="_blank" rel="noreferrer">{v.category.label} 순위</a>
+          {" · "}
+          <a className="font-semibold text-ink underline underline-offset-4" href={`https://www.genrank.com/ko-kr/r/${caseRef.region}`} target="_blank" rel="noreferrer">{v.region.label} 지역 순위</a>
+          {" · "}
+          <a className="font-semibold text-ink underline underline-offset-4" href={`https://www.genrank.com/ko-kr/e/${encodeURIComponent(v.vendor.name)}`} target="_blank" rel="noreferrer">{v.vendor.name} 페이지</a>
         </p>
       </article>
 
