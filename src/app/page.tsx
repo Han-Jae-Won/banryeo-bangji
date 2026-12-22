@@ -1,9 +1,22 @@
+import { DraftForm } from "@/components/draft-form";
+import { SavedDrafts } from "@/components/saved-drafts";
+import { ExampleDrafts } from "@/components/example-drafts";
+import { catalog } from "@/lib/genrank/load";
+
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-3 px-5">
-      <h1 className="text-3xl font-bold leading-tight">부장님이 반려하기 전에, 먼저 반려당해 보세요</h1>
-      <p>업체 선정 사유를 미리 점검하는 화면을 준비하고 있습니다.</p>
-      <p className="text-sm">출처: GenRank.com</p>
-    </main>
+    <div className="grid gap-8 lg:grid-cols-[1fr_26rem] lg:items-start lg:gap-14">
+      <section className="lg:sticky lg:top-6 lg:pt-8">
+        <h1 className="text-[2rem] font-extrabold leading-[1.25] tracking-tight sm:text-5xl sm:leading-[1.2]">
+          부장님이 반려하기 전에, 먼저 반려당해 보세요
+        </h1>
+        <p className="mt-4 max-w-[34rem] text-lg leading-8 text-sub">
+          청소, 이사, 방역 업체를 고르면 부장님이 물어볼 네 가지를 AI 6곳의 답변 데이터로 미리 따져 드립니다.
+        </p>
+        <ExampleDrafts />
+        <SavedDrafts />
+      </section>
+      <DraftForm catalog={catalog} />
+    </div>
   );
 }

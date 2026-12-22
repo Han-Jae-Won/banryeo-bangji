@@ -1,15 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // 카드 이미지는 요청 때 글꼴 파일을 읽으므로 배포 묶음에 넣어야 한다.
+  outputFileTracingIncludes: { "/api/card": ["./assets/fonts/*.otf"] },
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
 };

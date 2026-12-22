@@ -4,6 +4,14 @@ export type Stamp = "pass" | "fix" | "reject" | "none";
 export type Outcome = "approved" | "conditional" | "rejected";
 export type QuestionId = "trend" | "agreement" | "region" | "sources";
 
+/** 화면에 그림으로 보여 줄 원자료 */
+export type Evidence =
+  | { kind: "ranks"; weeks: string[]; ranks: (number | null)[] }
+  | { kind: "repeat"; said: number; asked: number }
+  | { kind: "ais"; items: { id: string; name: string; on: boolean }[] }
+  | { kind: "sources"; top: { domain: string; share: number }[]; rest: number }
+  | { kind: "empty" };
+
 export interface Check {
   id: QuestionId;
   /** 부장님 질문 */
@@ -13,6 +21,7 @@ export interface Check {
   value: string;
   /** 사유서에 그대로 들어가는 문장 */
   answer: string;
+  evidence: Evidence;
 }
 
 export interface Alternative { id: string; name: string; aiCount: number }

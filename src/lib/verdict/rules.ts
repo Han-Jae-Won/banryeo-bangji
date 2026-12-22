@@ -2,8 +2,10 @@
  * 반려방지 자체 계산 규칙. GenRank가 발표하는 지표가 아니다.
  * 기준값은 2026-12-20 측정 주 실제 응답의 분포를 보고 정했다.
  */
-import type { CategoryEdition, NationalVendor, RegionEdition, RegionalVendor, SourceCount } from "../genrank/types.ts";
-import type { Alternative, Check, Outcome, Stamp, Verdict } from "./types.ts";
+import { domainToUnicode } from "node:url";
+import type { CategoryEdition, NationalVendor, RegionEdition, RegionalVendor, SourceCount, Surface } from "../genrank/types.ts";
+import { surfaceLabel } from "../labels.ts";
+import type { Alternative, Check, Evidence, Outcome, Stamp, Verdict } from "./types.ts";
 
 export const QUESTIONS = {
   trend: "지난주에도 그랬어?",
@@ -17,17 +19,25 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const namedBy = (mentions: number[]) => mentions.filter((m) => m > 0).length;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+/** 한글 도메인은 xn-- 대신 한글로 보여 준다. */
+const siteName = (domain: string) => domainToUnicode(domain) || domain;
+const EMPTY: Evidence = { kind: "empty" };
+const ais = (surfaces: Surface[], on: (i: number) => boolean): Evidence => ({
+  kind: "ais", items: surfaces.map((s, i) => ({ id: s.id, name: surfaceLabel(s), on: on(i) }))
+    .sort((a, b) => a.id.localeCompare(b.id)),
+});
+
 export function decide(stamps: Stamp[]): Outcome {
   if (stamps.filter((s) => s === "reject").length >= 2) return "rejected";
   return stamps.every((s) => s === "pass") ? "approved" : "conditional";
 }
 
 /** 순위 안정성: 최근 4주 순위의 최댓값과 최솟값 차이 */
-export function trendCheck(ranks: (number | null)[]): Check {
+export function trendCheck(ranks: (number | null)[], weeks: string[] = []): Check {
   const base = { id: "trend", question: QUESTIONS.trend } as const;
   const seen = ranks.filter((r): r is number => r !== null);
   if (ranks.length < 4 || seen.length === 0) {
-    return { ...base, stamp: "none", value: "자료 없음", answer: "최근 4주 전국 순위 자료가 없습니다." };
+    return { ...base, stamp: "none", value: "자료 없음", answer: "최근 4주 전국 순위 자료가 없습니다.", evidence: EMPTY };
   }
   const spread = Math.max(...seen) - Math.min(...seen);
   const stamp: Stamp = seen.length === 4 && spread <= 2 ? "pass" : seen.length >= 3 && spread <= 5 ? "fix" : "reject";
@@ -37,7 +47,11 @@ export function trendCheck(ranks: (number | null)[]): Check {
     : spread === 0
       ? `최근 4주 동안 전국 ${seen[0]}위를 유지했습니다.`
       : `최근 4주 전국 순위는 ${path}이며, 변동 폭은 ${spread}계단입니다.`;
-  return { ...base, stamp, value: path, answer };
+  const last = ranks.at(-1);
+  return {
+    ...base, stamp, answer, evidence: { kind: "ranks", weeks, ranks },
+    value: last ? `이번 주 ${last}위, ${spread === 0 ? "변동 없음" : `변동 ${spread}계단`}` : "이번 주 순위 밖",
+  };
 }
 
 /** AI 합의도: 언급 횟수 상위 5곳 안에 후보를 넣은 AI 수 */
@@ -49,7 +63,7 @@ export function agreementCheck(edition: CategoryEdition, vendor: NationalVendor)
     return mine > 0 && edition.vendors.filter((v) => v.mentions[i] > mine).length < TOP;
   });
   const n = agreeing.length;
-  const names = agreeing.map((s) => s.name).join(", ");
+  const names = agreeing.map(surfaceLabel).join(", ");
   return {
     id: "agreement", question: QUESTIONS.agreement,
     stamp: n >= 4 ? "pass" : n >= 2 ? "fix" : "reject",
@@ -57,6 +71,7 @@ export function agreementCheck(edition: CategoryEdition, vendor: NationalVendor)
     answer: n === 0
       ? `전국 질문에서 이 업체를 자주 언급한 상위 5곳에 넣은 AI가 없습니다.`
       : `전국 질문에서 AI ${total}곳 중 ${n}곳(${names})이 이 업체를 가장 자주 언급한 5곳 안에 넣었습니다.`,
+    evidence: ais(edition.surfaces, (i) => agreeing.includes(edition.surfaces[i])),
   };
 }
 
@@ -64,7 +79,7 @@ export function agreementCheck(edition: CategoryEdition, vendor: NationalVendor)
 export function regionCheck(edition: RegionEdition, regionLabel: string, mentions: number[] | null): Check {
   const total = edition.surfaces.length;
   const n = mentions ? namedBy(mentions) : 0;
-  const names = edition.surfaces.filter((_, i) => mentions && mentions[i] > 0).map((s) => s.name).join(", ");
+  const names = edition.surfaces.filter((_, i) => mentions && mentions[i] > 0).map(surfaceLabel).join(", ");
   return {
     id: "region", question: QUESTIONS.region,
     stamp: n >= 3 ? "pass" : n >= 1 ? "fix" : "reject",
@@ -72,6 +87,7 @@ export function regionCheck(edition: RegionEdition, regionLabel: string, mention
     answer: n === 0
       ? `"${edition.question}"라는 질문에 최근 4주 동안 이 업체를 언급한 AI가 없습니다.`
       : `최근 4주 ${regionLabel} 질문에서 AI ${total}곳 중 ${n}곳(${names})이 이 업체를 언급했습니다.`,
+    evidence: ais(edition.surfaces, (i) => !!mentions && mentions[i] > 0),
   };
 }
 
@@ -80,7 +96,7 @@ export function sourcesCheck(sources: SourceCount[], limits: { pass: number; rej
   const base = { id: "sources", question: QUESTIONS.sources } as const;
   const total = sum(sources.map((s) => s.answers));
   if (total === 0) {
-    return { ...base, stamp: "none", value: "자료 없음", answer: "이 업체를 언급한 답변에서 확인할 수 있는 인용 출처가 없습니다." };
+    return { ...base, stamp: "none", value: "자료 없음", answer: "이 업체를 언급한 답변에서 확인할 수 있는 인용 출처가 없습니다.", evidence: EMPTY };
   }
   const top = sources.reduce((a, b) => (b.answers > a.answers ? b : a));
   const share = top.answers / total;
@@ -88,7 +104,12 @@ export function sourcesCheck(sources: SourceCount[], limits: { pass: number; rej
   const stamp: Stamp = n >= limits.pass && share < 0.25 ? "pass" : n < limits.reject || share >= 0.35 ? "reject" : "fix";
   return {
     ...base, stamp, value: `출처 ${n}곳`,
-    answer: `이 업체를 언급한 답변은 서로 다른 사이트 ${n}곳을 인용했고, 가장 많이 인용된 ${top.domain}의 비중은 ${pct(share)}입니다.`,
+    answer: `이 업체를 언급한 답변은 서로 다른 사이트 ${n}곳을 인용했고, 가장 많이 인용된 ${siteName(top.domain)}의 비중은 ${pct(share)}입니다.`,
+    evidence: {
+      kind: "sources",
+      top: sources.slice(0, 3).map((s) => ({ domain: siteName(s.domain), share: s.answers / total })),
+      rest: Math.max(0, n - 3),
+    },
   };
 }
 
@@ -96,7 +117,7 @@ export function sourcesCheck(sources: SourceCount[], limits: { pass: number; rej
 export function repeatCheck(edition: RegionEdition, vendor: RegionalVendor): Check {
   const asked = sum(edition.trials);
   const base = { id: "trend", question: QUESTIONS.trend } as const;
-  if (asked === 0) return { ...base, stamp: "none", value: "자료 없음", answer: "최근 4주 지역 답변 자료가 없습니다." };
+  if (asked === 0) return { ...base, stamp: "none", value: "자료 없음", answer: "최근 4주 지역 답변 자료가 없습니다.", evidence: EMPTY };
   const said = sum(vendor.mentions);
   const rate = said / asked;
   return {
@@ -104,6 +125,7 @@ export function repeatCheck(edition: RegionEdition, vendor: RegionalVendor): Che
     stamp: rate >= 0.4 ? "pass" : rate >= 0.2 ? "fix" : "reject",
     value: `${asked}번 중 ${said}번`,
     answer: `최근 4주 동안 AI에게 받은 지역 답변 ${asked}번 가운데 ${said}번 언급됐습니다.`,
+    evidence: { kind: "repeat", said, asked },
   };
 }
 
@@ -118,6 +140,7 @@ export function regionalAgreementCheck(edition: RegionEdition, vendor: RegionalV
     answer: n === 0
       ? "최근 4주 동안 두 번 이상 이 업체를 언급한 AI가 없습니다."
       : `최근 4주 동안 AI ${total}곳 중 ${n}곳이 두 번 이상 이 업체를 언급했습니다.`,
+    evidence: ais(edition.surfaces, (i) => vendor.mentions[i] >= 2),
   };
 }
 
@@ -146,7 +169,7 @@ export function judge(
     mine = local ? namedBy(local) : 0;
     vendor = { id: national.id, name: national.name, scope: "national", rank: national.ranks.at(-1) ?? null };
     checks = [
-      trendCheck(national.ranks),
+      trendCheck(national.ranks, category.weeks),
       agreementCheck(category, national),
       regionCheck(region, labels.region, local),
       sourcesCheck(national.sources, { pass: 20, reject: 10 }),

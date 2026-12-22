@@ -114,3 +114,7 @@ export async function loadCase(category: string, region: string): Promise<CaseDa
   if (!c || !r) throw new Error(`스냅샷에 없는 조합입니다: ${category}, ${region}`);
   return { category: c, region: r, status: { source: "snapshot", week: snapshot.week, reason } };
 }
+
+export function snapshotVendorId(category: string, name: string): string | undefined {
+  return snapshot.categories.find((c) => c.category === category)?.vendors.find((v) => v.name === name)?.id;
+}
