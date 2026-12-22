@@ -10,6 +10,7 @@ import type { ItemQuotes } from "@/lib/quotes/load";
 import { markLetter, readLetter, type Letter } from "@/lib/quotes/letter";
 import { judgePrice, marketOf, parseMoney, quoteMemo, vendorMessage, won } from "@/lib/quotes/quotes";
 import { clearShared, sharedLetter } from "@/lib/shared-letter";
+import { rulesFor } from "@/lib/quotes/rules";
 import { send } from "./approval";
 import { BoxForm } from "./quote-box";
 import { InstallShare } from "./install-share";
@@ -18,6 +19,7 @@ import { Folder } from "./paper";
 import { QuoteSheet } from "./quote-sheet";
 import { failureOf, QuoteNotice, type QuoteState } from "./quote-states";
 import { RedPen } from "./red-pen";
+import { RuleList } from "./rule-list";
 
 export interface QuoteStart { item: string; region: string; total: number; qty: number }
 
@@ -26,6 +28,7 @@ const SELECT = `${FIELD.replace("text-lg", "text-base sm:text-lg")} appearance-n
 /** 받은 견적이 없는 사람도 해 볼 수 있는 예시 문자. 첫 장은 처음 열었을 때 이미 빨간펜이 그어져 있다. */
 const LETTERS = [
   "안녕하세요. 부산 30평 입주청소 총 48만원이고, 창틀 곰팡이 제거 별도, 부가세 별도입니다. 현장 상황 따라 당일 추가될 수 있어요.",
+  "부산 5톤 포장이사 총 170만원입니다. 선금 30% 입금, 사다리차 별도, 현장 짐 많으면 추가될 수 있어요. 현금가입니다.",
   "안녕하세요. 대전 바퀴벌레 방역 1회 7만원입니다. 재방문 비용 별도예요.",
   "인천 개인사업자 기장료 월 3만원에 해 드립니다. 조정료 별도, 선금 입금 후 시작합니다.",
   "인천 벽걸이 에어컨 1대 설치 총 14만원입니다. 배관 1m당 25,000원 추가, 앵글 별도입니다.",
@@ -82,6 +85,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
 
   const marks = mode === "letter" && letter ? markLetter(text, letter, item, market || null, verdict, ready?.extras ?? []) : [];
   const asks = marks.filter((m) => m.kind === "ask" && /별도|추가/.test(text.slice(m.start, m.end)) && !/부가세|VAT|당일|현장/i.test(text.slice(m.start, m.end))).map((m) => text.slice(m.start, m.end));
+  const rules = mode === "letter" && letter && total ? rulesFor(text, slug, total) : [];
   const unread = mode === "letter" && letter && (!letter.item ? "noItem" : !letter.at && !money ? "noMoney" : null);
   const call = verdict?.call;
   const week = ready?.week;
@@ -188,13 +192,14 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
             <>
               <QuoteSheet item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} regionLabel={place} week={ready.week} stamp={mode === "amount"} animate={touched} />
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => copy(vendorMessage(item, market, verdict, total, qty, asks), "업체에 보낼 문자를 복사했습니다.")} className="col-span-2 min-h-13 rounded-lg bg-ink px-3 text-lg font-bold text-white hover:bg-[#333d4b]">
+                <button type="button" onClick={() => copy(vendorMessage(item, market, verdict, total, qty, asks, rules.map((r) => r.ask)), "업체에 보낼 문자를 복사했습니다.")} className="col-span-2 min-h-13 rounded-lg bg-ink px-3 text-lg font-bold text-white hover:bg-[#333d4b]">
                   {verdict.call === "pricey" ? `${won(verdict.target)}으로 조정 문자 복사` : "포함 항목 묻는 문자 복사"}
                 </button>
                 <button type="button" onClick={() => copy(quoteMemo(item, market, verdict, total, qty, ready.week), "결재 문서에 붙일 글을 복사했습니다.")} className="min-h-12 rounded-lg bg-wash px-2 font-bold hover:bg-desk">결재 문서용 복사</button>
                 <button type="button" onClick={async () => setNotice(await send(`${place && `${place} `}${item.label} 견적 ${won(total)} 올립니다. 근거 보시고 도장 부탁드립니다.`, location.origin + quotePath(slug, here, { total, qty, ask: true })))} className="min-h-12 rounded-lg bg-folder px-2 font-bold text-white hover:opacity-90">부장님께 보내기</button>
               </div>
               <p role="status" className={notice ? "mt-2 rounded-lg bg-wash px-3 py-2 text-center font-semibold" : "sr-only"}>{notice}</p>
+              <RuleList rules={rules} />
               {touched && <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call }} />}
               <p className="mt-3 text-sm leading-6">금액이 괜찮다면 업체도 확인하세요. <Link href={here ? questionPath(item.category, here) : "/check"} className="inline-flex min-h-11 items-center font-semibold text-pass underline underline-offset-4">{place && `${place} `}업체 근거와 전화번호 보기</Link></p>
               <ContractForm key={slug} item={item} region={here} total={total} qty={qty} />

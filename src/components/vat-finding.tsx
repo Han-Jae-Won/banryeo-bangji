@@ -3,13 +3,8 @@ import { SOURCE, surfaceLabel, weekLabel } from "@/lib/labels";
 import { genrankAsked } from "@/lib/links";
 import { itemOf } from "@/lib/quotes/items";
 import { vatOf } from "@/lib/quotes/quotes";
+import { KCA } from "@/lib/quotes/rules";
 import { GenrankLink } from "./genrank-link";
-
-/** 한국소비자원 발표. 비율은 소비자24 글, 건수는 같은 발표를 옮긴 기사에서 확인했다 (2026-12-23). */
-const KCA = {
-  url: "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/740/selectInfoCDMGCSLCDetail.do?infoId=A1081386&cntntsId=00000347",
-  share: "24.3%", total: "1,204건", extra: "292건", span: "2023년~2026년 1분기",
-};
 
 /** AI가 말한 값이 부가세를 밝혔는지 세고, 현장 추가 비용 피해 통계와 잇는다. */
 export function VatFinding({ week, vat }: Pick<Board, "week" | "vat">) {
