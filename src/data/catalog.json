@@ -1,0 +1,123 @@
+{
+ "categories": [
+  {
+   "key": "services-home-cleaning",
+   "label": "청소",
+   "regions": [
+    "seoul-gangnam",
+    "seoul-songpa",
+    "seoul-mapo",
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon"
+   ]
+  },
+  {
+   "key": "services-logistics-moving",
+   "label": "이사",
+   "regions": [
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon",
+    "gwangju",
+    "gg-suwon",
+    "ulsan"
+   ]
+  },
+  {
+   "key": "services-home-pest-control",
+   "label": "방역·해충방제",
+   "regions": [
+    "busan",
+    "daegu",
+    "daejeon",
+    "ulsan",
+    "cheonan",
+    "cheongju",
+    "jeonju"
+   ]
+  },
+  {
+   "key": "services-home-hvac",
+   "label": "에어컨 설치",
+   "regions": [
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon",
+    "gwangju",
+    "gg-suwon",
+    "ulsan"
+   ]
+  },
+  {
+   "key": "services-home-remodeling",
+   "label": "인테리어",
+   "regions": [
+    "seoul-gangnam",
+    "seoul-songpa",
+    "seoul-mapo",
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon"
+   ]
+  },
+  {
+   "key": "services-events-catering",
+   "label": "케이터링",
+   "regions": [
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon",
+    "gwangju",
+    "gg-suwon",
+    "ulsan"
+   ]
+  },
+  {
+   "key": "services-professional-accounting",
+   "label": "세무회계",
+   "regions": [
+    "seoul-gangnam",
+    "seoul-songpa",
+    "seoul-mapo",
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon"
+   ]
+  },
+  {
+   "key": "services-professional-labor",
+   "label": "노무",
+   "regions": [
+    "seoul-gangnam",
+    "seoul-songpa",
+    "busan",
+    "incheon",
+    "daegu",
+    "daejeon",
+    "gwangju"
+   ]
+  }
+ ],
+ "regions": {
+  "seoul-gangnam": "서울특별시 강남구",
+  "seoul-songpa": "서울특별시 송파구",
+  "seoul-mapo": "서울특별시 마포구",
+  "busan": "부산광역시",
+  "incheon": "인천광역시",
+  "daegu": "대구광역시",
+  "daejeon": "대전광역시",
+  "gwangju": "광주광역시",
+  "gg-suwon": "경기도 수원시",
+  "ulsan": "울산광역시",
+  "cheonan": "충청남도 천안시",
+  "cheongju": "충청북도 청주시",
+  "jeonju": "전북특별자치도 전주시"
+ }
+}
