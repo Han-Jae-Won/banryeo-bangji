@@ -46,6 +46,13 @@ export function nextMeasure(week: string): string {
   return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 일요일`;
 }
 
+/** 새 자료가 나온 뒤 첫 월요일. 달력 알림을 이날 오전 9시에 건다. */
+export function nextCheck(week: string): { date: string; label: string } {
+  const d = new Date(`${week}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 8);
+  return { date: d.toISOString().slice(0, 10).replaceAll("-", ""), label: `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 월요일` };
+}
+
 /** 주소에 쓰는 짧은 업종 이름. "services-home-pest-control" → "pest-control" */
 export const leafOf = (key: string) => key.split("-").slice(2).join("-");
 

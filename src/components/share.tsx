@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { OUTCOME_LABEL, resultPath, type CaseRef } from "@/lib/labels";
+import { nextCheck, OUTCOME_LABEL, resultPath, type CaseRef } from "@/lib/labels";
 import { findDraft, noDrafts, readDrafts, removeDraft, saveDraft, subscribeDrafts } from "@/lib/saved";
 import { buildMemo } from "@/lib/verdict/memo";
 import type { Verdict } from "@/lib/verdict/types";
@@ -48,6 +48,7 @@ export function Share({ caseRef, verdict: v, title }: { caseRef: CaseRef; verdic
               else { saveDraft({ ...caseRef, title, week: v.week, outcome: v.outcome }); setNotice("저장했습니다. 다음 주에 첫 화면에서 다시 열면 판정이 바뀌었는지 알려 드립니다."); }
             }}
             className="min-h-12 rounded-lg bg-wash font-bold hover:bg-desk">{saved ? "저장됨, 빼기" : "다음 주에 다시 확인"}</button>
+          <a href={`/api/calendar?${new URLSearchParams({ c: caseRef.category, r: caseRef.region, v: caseRef.vendor })}`} className="flex min-h-12 items-center justify-center rounded-lg bg-wash px-3 text-center font-bold hover:bg-desk sm:col-span-2">달력에 넣기, {nextCheck(v.week).label} 다시 확인</a>
         </div>
       </section>
 

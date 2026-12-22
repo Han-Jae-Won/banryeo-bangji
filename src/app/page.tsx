@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BossGame, type Challenge } from "@/components/boss-game";
+import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
 import { Folder } from "@/components/paper";
 import { QuickCheck } from "@/components/quick-check";
@@ -70,7 +71,8 @@ function Lead({ home }: { home: HomeData }) {
 
 async function LiveCheck() {
   await connection();
-  return <QuickCheck catalog={catalog} gaps={(await loadHome()).gaps} />;
+  const home = await loadHome();
+  return <><DataNotice status={home.status} /><QuickCheck catalog={catalog} gaps={home.gaps} /></>;
 }
 
 async function LiveLead() {

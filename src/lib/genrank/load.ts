@@ -128,8 +128,8 @@ export async function loadCase(category: string, region: string): Promise<CaseDa
     reason = week.reason;
   }
 
-  const saved = snapshotEdition(category);
-  return { category: saved.category, region: saved.regions.find((r) => r.region === region)!, status: { source: "snapshot", week: snapshot.week, reason } };
+  const { category: c, regions } = snapshotEdition(category);
+  return { category: c, region: regions.find((r) => r.region === region)!, status: saved(reason) };
 }
 
 const snapshotEdition = (key: string): Edition => ({
@@ -138,31 +138,38 @@ const snapshotEdition = (key: string): Edition => ({
 });
 
 /** 업종 하나의 전국 순위와 지역 답변. 업종·질문 페이지에서 쓴다. */
-export async function loadEdition(key: string): Promise<Edition & { week: string }> {
+export async function loadEdition(key: string): Promise<Edition & { week: string; status: DataStatus }> {
   const week = await currentWeek();
-  const live = week.ok ? await liveEdition(key, week.data) : null;
-  return week.ok && live?.ok ? { ...live.data, week: week.data } : { ...snapshotEdition(key), week: snapshot.week };
+  const live = week.ok ? await liveEdition(key, week.data) : week;
+  return week.ok && live.ok
+    ? { ...(live.data as Edition), week: week.data, status: { source: "live", week: week.data } }
+    : { ...snapshotEdition(key), week: snapshot.week, status: saved(live.ok ? "upstream" : live.reason) };
 }
 
-export interface Editions { week: string; editions: Edition[] }
+const saved = (reason: FailureReason): DataStatus => ({ source: "snapshot", week: snapshot.week, reason });
 
-export const snapshotEditions = (): Editions => ({ week: snapshot.week, editions: catalog.categories.map((c) => snapshotEdition(c.key)) });
+export interface Editions { week: string; editions: Edition[]; status: DataStatus }
+
+export const snapshotEditions = (reason: FailureReason = "no_key"): Editions => ({
+  week: snapshot.week, editions: catalog.categories.map((c) => snapshotEdition(c.key)), status: saved(reason),
+});
 
 /** 여덟 업종이 모두 같은 측정 주일 때만 실시간 값을 쓴다. 하나라도 빠지면 스냅샷 전체로 돌아간다. */
 export async function loadEditions(): Promise<Editions> {
   const week = await currentWeek();
-  if (!week.ok) return snapshotEditions();
+  if (!week.ok) return snapshotEditions(week.reason);
   const all = await Promise.all(catalog.categories.map((c) => liveEdition(c.key, week.data)));
   const editions = all.flatMap((r) => (r.ok ? [r.data] : []));
-  return editions.length === all.length ? { week: week.data, editions } : snapshotEditions();
+  const failed = all.find((r) => !r.ok);
+  return failed && !failed.ok ? snapshotEditions(failed.reason) : { week: week.data, editions, status: { source: "live", week: week.data } };
 }
 
 /** 첫 화면: 전국 1위와 지역의 차이, 부장 체험 기안 후보, 지난주와 달라진 순위 */
-export interface HomeData { week: string; gaps: Gap[]; drafts: Draft[]; moves: Move[] }
+export interface HomeData { week: string; gaps: Gap[]; drafts: Draft[]; moves: Move[]; status: DataStatus }
 
-function toHome({ week, editions }: Editions): HomeData {
+function toHome({ week, editions, status }: Editions): HomeData {
   return {
-    week,
+    week, status,
     gaps: editions.map((e) => findGap(e.category.category, e.category.vendors, e.regions)),
     drafts: editions.flatMap((e) => buildDrafts(e.category, e.regions, {
       category: categoryLabel(e.category.category), region: (slug) => catalog.regions[slug],

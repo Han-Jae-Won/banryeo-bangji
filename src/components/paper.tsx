@@ -19,6 +19,7 @@ export function Loading({ text }: { text: string }) {
     <div className="mx-auto max-w-xl" role="status">
       <Folder>
         <div className="p-5"><p className="font-serif text-xl font-extrabold">{text}</p>
+          <p className="mt-2 animate-late leading-6 text-sub">GenRank 응답이 늦어지고 있습니다. 8초 안에 오지 않으면 저장해 둔 자료로 보여 드립니다.</p>
           {[0, 1, 2].map((i) => <div key={i} className="mt-4 h-20 animate-pulse bg-wash" />)}</div>
       </Folder>
     </div>

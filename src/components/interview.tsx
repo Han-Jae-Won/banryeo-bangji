@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { DataStatus } from "@/lib/genrank/load";
-import type { FailureReason } from "@/lib/genrank/client";
 import { shortRegion, questionPath, brandPath, DISCLAIMER, OUTCOME_LABEL, OUTCOME_LINE, resultPath, SOURCE, STAMP_LABEL, weekLabel, weekName, vendorKey, type CaseRef, type Sign } from "@/lib/labels";
 import { findDraft, saveDraft, type SavedDraft } from "@/lib/saved";
 import { TODO } from "@/lib/verdict/memo";
@@ -11,18 +10,11 @@ import type { Check, Evidence, Stamp, Verdict } from "@/lib/verdict/types";
 import { genrankBrand, genrankCategory, genrankQuestion, genrankRegion } from "@/lib/links";
 import { AskBoss, BossDesk, SignedNote } from "./approval";
 import { GenrankLink } from "./genrank-link";
+import { DataNotice } from "./data-notice";
 import { Folder } from "./paper";
 import { Share } from "./share";
 
 const STEP_MS = 1400;
-const REASON: Record<FailureReason, string> = {
-  no_key: "실시간 연결이 설정되지 않아",
-  unauthorized: "실시간 연결이 거절되어",
-  rate_limited: "지금 조회가 몰려",
-  timeout: "GenRank 응답이 늦어",
-  upstream: "GenRank에 연결되지 않아",
-  edition_mismatch: "새 측정 주를 집계하는 중이라",
-};
 const INK: Record<Stamp, string> = {
   pass: "border-pass text-pass", fix: "border-fix text-fix", reject: "border-seal text-seal", none: "border-sub text-sub",
 };
@@ -48,11 +40,7 @@ export function Interview({ verdict: v, status, sharedWeek, play, ask, sign }: {
 
   return (
     <div className="mx-auto max-w-xl">
-      {status.source === "snapshot" && (
-        <p role="status" className="mb-3 rounded-lg bg-[#fff1d6] px-4 py-3 leading-6">
-          {REASON[status.reason]} 저장해 둔 {weekName(status.week)} 자료로 보여 드립니다. 숫자는 그 주의 실제 GenRank 응답입니다.
-        </p>
-      )}
+      <DataNotice status={status} />
       {sharedWeek && sharedWeek !== v.week && (
         <p className="mb-3 rounded-lg bg-paper px-4 py-3 leading-6">
           이 링크는 {weekName(sharedWeek)}에 공유됐습니다. 지금은 {weekName(v.week)} 자료로 다시 판정한 결과입니다.

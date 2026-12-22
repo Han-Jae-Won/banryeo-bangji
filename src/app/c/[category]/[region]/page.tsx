@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { LocalList } from "@/components/local-list";
 import { Loading, Paper } from "@/components/paper";
@@ -16,9 +17,9 @@ async function find(params: Props["params"]) {
   const { category, region } = await params;
   const c = categoryFromLeaf(category);
   if (!c || !isKnownCase(c.key, region)) return null;
-  const { week, category: edition, regions } = await loadEdition(c.key);
+  const { week, category: edition, regions, status } = await loadEdition(c.key);
   const r = regions.find((x) => x.region === region)!;
-  return { c, region, week, question: r.question, place: shortRegion(catalog.regions[region]), ...sortLocal(edition, r) };
+  return { c, region, week, status, question: r.question, place: shortRegion(catalog.regions[region]), ...sortLocal(edition, r) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!d) return { title: "없는 지역입니다" };
   const title = `${d.place} ${d.c.label} 업체, 누구로 올려야 결재가 통과될까`;
   const description = `“${d.question}”라고 AI 6곳에 ${d.asked}번 물었습니다. 절반 이상이 말한 업체는 ${d.ready.slice(0, 3).map((v) => v.name).join(", ") || "없습니다"}. ${SOURCE}`;
-  return { title, description, alternates: { canonical: questionPath(d.c.key, d.region) }, openGraph: { title, description, images: ["/api/boss?size=og"] } };
+  return { title, description, alternates: { canonical: questionPath(d.c.key, d.region) }, openGraph: { title, description, images: [`/api/og?c=${d.c.key}&r=${d.region}`] } };
 }
 
 export default function QuestionPage({ params }: Props) {
@@ -39,6 +40,7 @@ async function Body({ params }: { params: Props["params"] }) {
   const list = { category: d.c.key, region: d.region, asked: d.asked };
   return (
     <div className="mx-auto max-w-2xl">
+      <DataNotice status={d.status} />
       <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sub"><Link href={categoryPath(d.c.key)} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{d.c.label}</Link> {catalog.regions[d.region]}</p>
       <h1 className="font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">{d.place} {d.c.label} 업체, 누구로 올려야 결재가 통과될까</h1>
       <p className="mt-3 leading-7">AI 6곳에 <strong>“{d.question}”</strong> 하고 최근 4주 동안 {d.asked}번 물은 결과입니다. 업체를 누르면 부장님이 네 가지를 묻습니다.</p>

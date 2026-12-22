@@ -63,3 +63,18 @@ describe("매주 바뀌는 것", () => {
   });
   it("다음 측정일은 이레 뒤", () => expect(nextMeasure("2026-12-27")).toBe("1월 3일 일요일"));
 });
+
+describe("달력 일정", () => {
+  it("다음 측정 뒤 월요일에 같은 기안으로 돌아오는 일정을 만든다", async () => {
+    vi.stubEnv("GENRANK_API_KEY", "");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { GET } = await import("@/app/api/calendar/route");
+    const { NextRequest } = await import("next/server");
+    const ask = (v: string) => GET(new NextRequest(`http://x/api/calendar?${new URLSearchParams({ c: "services-home-pest-control", r: "busan", v })}`));
+    const ics = await (await ask("세스코")).text();
+    expect(ics).toContain("DTSTART:20261228T000000Z");
+    expect(ics.split("\r\n").every((l) => Buffer.byteLength(l) <= 75)).toBe(true);
+    expect(ics.replaceAll("\r\n ", "")).toContain("SUMMARY:세스코 기안 다시 확인");
+    expect((await ask("없는 업체")).status).toBe(404);
+  });
+});

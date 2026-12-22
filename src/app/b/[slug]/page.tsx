@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { Loading, Paper } from "@/components/paper";
 import { APPROVE_AT } from "@/lib/boss";
@@ -18,7 +19,7 @@ async function find(params: Props["params"]) {
   let key: string;
   try { key = decodeURIComponent((await params).slug); } catch { return null; }
   const brand = findBrand(data, key);
-  return brand && { ...brand, week: data.week, passes: brand.rows.filter((r) => r.aiCount >= APPROVE_AT) };
+  return brand && { ...brand, week: data.week, status: data.status, passes: brand.rows.filter((r) => r.aiCount >= APPROVE_AT) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!b) return { title: "이번 주 답변에 없는 업체입니다" };
   const title = `${b.name}, 우리 지역에서 결재 올려도 될까`;
   const description = `지역 질문 ${b.rows.length}개 중 ${b.passes.length}개에서 AI 절반 이상이 ${b.name} 이름을 말했습니다. 지역별 근거를 확인하세요. ${SOURCE}`;
-  return { title, description, alternates: { canonical: brandPath(b) }, openGraph: { title, description, images: ["/api/boss?size=og"] } };
+  return { title, description, alternates: { canonical: brandPath(b) }, openGraph: { title, description, images: [`/api/og?${new URLSearchParams({ b: vendorKey(b) })}`] } };
 }
 
 export default function BrandPage({ params }: Props) {
@@ -39,6 +40,7 @@ async function Body({ params }: { params: Props["params"] }) {
   const categories = [...new Set(b.rows.map((r) => r.category))];
   return (
     <div className="mx-auto max-w-2xl">
+      <DataNotice status={b.status} />
       <h1 className="mt-3 font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">{b.name}, 우리 지역에서 결재 올려도 될까</h1>
       <p className="mt-3 leading-7">지역 이름을 넣은 질문 {b.rows.length}개 중 <strong className={b.passes.length ? "text-pass" : "text-seal"}>{b.passes.length}개</strong>에서 AI 6곳 중 절반 이상이 이 이름을 말했습니다.</p>
       {categories.map((key) => {

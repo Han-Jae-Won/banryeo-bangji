@@ -1,24 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { OUTCOME_LABEL, resultPath, weekName } from "@/lib/labels";
-import { noDrafts, readDrafts, removeDraft, subscribeDrafts } from "@/lib/saved";
+import { noDrafts, readDrafts, removeDraft, subscribeDrafts, type SavedDraft } from "@/lib/saved";
+import type { Outcome, Verdict } from "@/lib/verdict/types";
+
+type Fresh = { week: string; outcome: Outcome } | "gone";
+const idOf = (d: SavedDraft) => `${d.category}/${d.region}/${d.vendor}`;
+
+function Now({ draft: d, now }: { draft: SavedDraft; now?: Fresh }) {
+  if (now === "gone") return <span className="text-sm font-bold text-seal">이번 주 AI 답변에서 사라졌습니다</span>;
+  if (now && now.week !== d.week && now.outcome !== d.outcome) {
+    return <span className="text-sm font-bold text-seal">판정이 바뀌었습니다: {OUTCOME_LABEL[d.outcome]}에서 {OUTCOME_LABEL[now.outcome]}</span>;
+  }
+  return <span className="text-sm text-sub">{now && now.week !== d.week ? `새 측정 주에도 그대로 ${OUTCOME_LABEL[d.outcome]}` : `${weekName(d.week)} 판정: ${OUTCOME_LABEL[d.outcome]}`}</span>;
+}
 
 /** 결재가 나기 전에 다시 확인할 기안. 이 브라우저에만 저장한다. */
 export function SavedDrafts() {
   const drafts = useSyncExternalStore(subscribeDrafts, readDrafts, noDrafts);
+  const [fresh, setFresh] = useState<Record<string, Fresh>>({});
+  useEffect(() => {
+    let live = true;
+    for (const d of drafts) {
+      fetch(`/api/verdict?${new URLSearchParams({ category: d.category, region: d.region, vendor: d.vendor })}`)
+        .then(async (r) => {
+          if (r.status === 404) return "gone" as const;
+          if (!r.ok) return null;
+          const { verdict } = (await r.json()) as { verdict: Verdict };
+          return { week: verdict.week, outcome: verdict.outcome };
+        })
+        .then((now) => { if (live && now) setFresh((all) => ({ ...all, [idOf(d)]: now })); })
+        .catch(() => { /* 새 판정을 못 받으면 저장한 판정을 그대로 보여 준다 */ });
+    }
+    return () => { live = false; };
+  }, [drafts]);
   if (drafts.length === 0) return null;
   return (
     <div className="mb-6 mt-5">
       <h2 className="font-serif text-xl font-extrabold">결재 기다리는 기안</h2>
-      <p className="mt-1 text-sm leading-6 text-sub">측정은 매주 일요일에 새로 합니다. 다시 열면 지난 판정이 뒤집혔는지 알려 드립니다.</p>
+      <p className="mt-1 text-sm leading-6 text-sub">측정은 매주 일요일에 새로 합니다. 판정이 바뀌면 여기에 표시합니다.</p>
       <ul className="mt-3 grid gap-2">
         {drafts.map((d) => (
           <li key={`${d.category}${d.region}${d.vendor}`} className="flex items-stretch rounded-lg bg-paper">
             <Link href={resultPath(d)} className="flex min-h-16 min-w-0 flex-1 flex-col justify-center rounded-lg px-4 py-3 hover:bg-wash">
               <span className="font-semibold">{d.title}</span>
-              <span className="text-sm text-sub">{weekName(d.week)} 판정: {OUTCOME_LABEL[d.outcome]}</span>
+              <Now draft={d} now={fresh[idOf(d)]} />
             </Link>
             <button type="button" onClick={() => removeDraft(d)} aria-label={`${d.title} 기안 지우기`} className="min-w-14 rounded-lg text-sm text-sub hover:bg-wash">
               지우기

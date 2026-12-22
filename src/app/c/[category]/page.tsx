@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { BrandChips } from "@/components/local-list";
 import { Loading, Paper } from "@/components/paper";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return { title: "없는 업종입니다" };
   const title = `${c.label} 업체 선정, 지역마다 누구로 올려야 할까`;
   const description = `${c.regions.map((r) => catalog.regions[r]).join(", ")}에서 AI가 실제로 말하는 ${c.label} 업체와 결재 때 막힐 업체를 확인하세요. ${SOURCE}`;
-  return { title, description, alternates: { canonical: categoryPath(c.key) }, openGraph: { title, description, images: ["/api/boss?size=og"] } };
+  return { title, description, alternates: { canonical: categoryPath(c.key) }, openGraph: { title, description, images: [`/api/og?c=${c.key}`] } };
 }
 
 export default function CategoryPage({ params }: Props) {
@@ -27,11 +28,12 @@ export default function CategoryPage({ params }: Props) {
 async function Body({ params }: { params: Props["params"] }) {
   const c = categoryFromLeaf((await params).category);
   if (!c) notFound();
-  const { week, category, regions } = await loadEdition(c.key);
+  const { week, category, regions, status } = await loadEdition(c.key);
   const gap = findGap(c.key, category.vendors, regions);
   const absent = gap.regions.filter((r) => r.said === 0).length;
   return (
     <div className="mx-auto max-w-2xl">
+      <DataNotice status={status} />
       <h1 className="mt-3 font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">{c.label} 업체 선정, 지역마다 누구로 올려야 할까</h1>
       <p className="mt-3 leading-7">
         AI 전국 1위는 <strong>{gap.leader.name}</strong>입니다. {absent > 0
