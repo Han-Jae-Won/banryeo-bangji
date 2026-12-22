@@ -17,6 +17,36 @@
 | 나오는 것 | 점수나 표 | 문자 위의 빨간펜, 도장, 업체에 보낼 문자, 비교견적표 |
 | 다음에 이어 하는 일 | 다시 조회 | 금액 조정 부탁, 부장님 결재, 다음 업체 견적과 비교 |
 
+## 1분 안에 써 보기
+
+받아 둔 견적이 없어도 됩니다.
+
+1. 첫 화면에는 빨간펜이 그어진 예시 문자가 있습니다. **[다른 예시 보기]**를 누르면 방역, 기장료, 에어컨 문자로 바뀌고, 문자마다 승인, 보류, 반려가 다르게 나옵니다.
+2. **[내가 받은 견적 문자 넣기]**에 받은 문자를 붙여 넣습니다. 도장 아래에서 업체에 보낼 문자를 복사합니다.
+3. 비교견적함의 **[예시 세 장으로 미리 보기]**를 누르면 업체 세 곳을 견준 표가 나옵니다.
+
+**문자 앱에서 바로 보내기.** 안드로이드 크롬에서 홈 화면에 설치하면 공유 목록에 반려방지가 생깁니다. 받은 문자를 공유하면 붙여 넣은 것처럼 바로 도장이 찍힙니다. 글은 서비스 워커(`public/sw.js`)가 기기 안에서 주소의 `#` 뒤로 넘기고, 화면이 읽자마자 주소에서 지웁니다. 서비스 워커가 아직 준비되지 않았을 때는 서버(`src/app/share/route.ts`)가 글을 읽지 않고 붙여 넣는 칸만 열어 줍니다.
+
+## 휴대폰 첫 화면의 배치와 색
+
+390×844 휴대폰에서 첫 화면을 위에서부터 잰 배치입니다.
+
+| 위에서 | 보이는 것 | 글자 |
+| --- | --- | --- |
+| 60px | 제목 두 줄 | 나눔명조 800, 28px |
+| 186px | 문자 붙여 넣기와 금액만 적기 | Pretendard 700, 15px |
+| 246px | [다른 예시 보기]: 누를 때마다 승인, 보류, 반려가 나오는 문자로 바뀜 | Pretendard 700, 14px |
+| 282px | 견적 문자, 빨간펜, 도장 (높이 308px) | Pretendard 16px, 나눔손글씨 펜 |
+| 598px | [내가 받은 견적 문자 넣기] | Pretendard 700, 18px, 높이 52px |
+| 718px | 부장님 한마디와 얼마나 비싼지 | 나눔명조 800, 26px |
+
+```css
+/* src/app/globals.css: 글줄이 괘선에 맞는 견적 문자 종이와 손으로 두른 동그라미 */
+.letter { background: repeating-linear-gradient(transparent 0 calc(2.25rem - 1px), #e3e7ec calc(2.25rem - 1px) 2.25rem) 0 0.25rem, #fffef9; }
+.pen-ring { border: 2.5px solid var(--color-seal); border-radius: 48% 52% 55% 45% / 58% 46% 54% 42%; }
+.pen-line { text-decoration: underline wavy var(--color-seal) 2px; text-underline-offset: 5px; }
+```
+
 ## 실행
 
 Node.js 22.18 이상이 필요합니다.
@@ -186,23 +216,6 @@ few: ["이번 주에는 견줄 값이 없습니다", "AI 답변에 나온 값이
 | 흰 글자, 결재판 초록 | 10.0:1 |
 
 화면 폭 여섯(320, 360, 390, 430, 768, 1280px)과 페이지 넷을 실제 브라우저로 열어 쟀습니다. 옆으로 넘치는 화면이 없고, 문장 속 링크를 뺀 누르는 곳은 모두 44px 이상입니다. 잰 값은 [docs/phone-check.md](docs/phone-check.md), 재는 코드는 `scripts/phone-check.mjs`에 있습니다. 움직임 줄이기를 켠 기기에서는 도장 애니메이션을 끕니다.
-
-390×844 휴대폰에서 첫 화면을 위에서부터 잰 배치입니다.
-
-| 위에서 | 보이는 것 | 글자 |
-| --- | --- | --- |
-| 60px | 제목 두 줄 | 나눔명조 800, 28px |
-| 186px | 문자 붙여 넣기와 금액만 적기 | Pretendard 700, 15px |
-| 274px | 견적 문자, 빨간펜, 도장 (높이 308px) | Pretendard 16px, 나눔손글씨 펜 |
-| 590px | [내가 받은 견적 문자 넣기] | Pretendard 700, 18px, 높이 52px |
-| 710px | 부장님 한마디와 얼마나 비싼지 | 나눔명조 800, 26px |
-
-```css
-/* src/app/globals.css: 글줄이 괘선에 맞는 견적 문자 종이와 손으로 두른 동그라미 */
-.letter { background: repeating-linear-gradient(transparent 0 calc(2.25rem - 1px), #e3e7ec calc(2.25rem - 1px) 2.25rem) 0 0.25rem, #fffef9; }
-.pen-ring { border: 2.5px solid var(--color-seal); border-radius: 48% 52% 55% 45% / 58% 46% 54% 42%; }
-.pen-line { text-decoration: underline wavy var(--color-seal) 2px; text-underline-offset: 5px; }
-```
 
 ## 견적 금액 결재
 

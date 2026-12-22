@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { questionPath, quotePath, shortRegion } from "@/lib/labels";
 import type { Catalog } from "@/lib/genrank/types";
 import { keepLastQuote, noLastQuote, readLastQuote, saveLastQuote, type LastQuote } from "@/lib/last-quote";
@@ -9,8 +9,10 @@ import { ITEMS, itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { markLetter, readLetter, type Letter } from "@/lib/quotes/letter";
 import { judgePrice, marketOf, parseMoney, quoteMemo, vendorMessage, won } from "@/lib/quotes/quotes";
+import { clearShared, sharedLetter } from "@/lib/shared-letter";
 import { send } from "./approval";
 import { BoxForm } from "./quote-box";
+import { InstallShare } from "./install-share";
 import { ContractForm } from "./contracts";
 import { Folder } from "./paper";
 import { QuoteSheet } from "./quote-sheet";
@@ -21,8 +23,14 @@ export interface QuoteStart { item: string; region: string; total: number; qty: 
 
 const FIELD = "min-h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-lg font-bold";
 const SELECT = `${FIELD.replace("text-lg", "text-base sm:text-lg")} appearance-none pr-8 bg-[right_0.75rem_center] bg-no-repeat bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%228%22%3E%3Cpath%20d=%22M1%201l5%205%205-5%22%20fill=%22none%22%20stroke=%22%23191f28%22%20stroke-width=%222%22/%3E%3C/svg%3E')]`;
-/** 처음 열었을 때 이미 빨간펜이 그어져 있는 견적 문자. 붙여 넣으면 무엇이 나오는지 바로 보인다. */
-const FIRST_LETTER = "안녕하세요. 부산 30평 입주청소 총 48만원이고, 창틀 곰팡이 제거 별도, 부가세 별도입니다. 현장 상황 따라 당일 추가될 수 있어요.";
+/** 받은 견적이 없는 사람도 해 볼 수 있는 예시 문자. 첫 장은 처음 열었을 때 이미 빨간펜이 그어져 있다. */
+const LETTERS = [
+  "안녕하세요. 부산 30평 입주청소 총 48만원이고, 창틀 곰팡이 제거 별도, 부가세 별도입니다. 현장 상황 따라 당일 추가될 수 있어요.",
+  "안녕하세요. 대전 바퀴벌레 방역 1회 7만원입니다. 재방문 비용 별도예요.",
+  "인천 개인사업자 기장료 월 3만원에 해 드립니다. 조정료 별도, 선금 입금 후 시작합니다.",
+  "인천 벽걸이 에어컨 1대 설치 총 14만원입니다. 배관 1m당 25,000원 추가, 앵글 별도입니다.",
+];
+const FIRST_LETTER = LETTERS[0];
 /** 견적 종류를 바꿨을 때 채워 둘 금액. 보통 범위보다 조금 높게 잡아 판정이 어떻게 나오는지 보여 준다. */
 const EXAMPLE: Record<string, number> = {
   "move-in-cleaning": 480_000, "moving-5t": 1_700_000, "moving-1t": 600_000, "pest-once": 150_000, "pest-monthly": 50_000, "aircon-wall": 250_000,
@@ -37,6 +45,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
   const [mode, setMode] = useState<"letter" | "amount">(paste ? "letter" : "amount");
   const [text, setText] = useState(paste ? FIRST_LETTER : "");
   const [letter, setLetter] = useState<Letter | null>(() => (paste ? readLetter(FIRST_LETTER, regionNames(catalog)) : null));
+  const [sample, setSample] = useState(0);
   const [writing, setWriting] = useState(false);
   const [fixing, setFixing] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -86,13 +95,29 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
     if (mode === "letter") { setLetter((l) => l && { ...l, item: next }); return; }
     setMoney(String(EXAMPLE[next] / 10_000)); setTouched(false);
   }
-  function mark(raw: string) {
+  function mark(raw: string, mine = true) {
     const found = readLetter(raw, regionNames(catalog));
-    setText(raw); setLetter(found); setWriting(false); setTouched(true); setFailed(null); setNotice("");
+    clearShared();
+    setText(raw); setLetter(found); setWriting(false); setTouched(mine); setFailed(null); setNotice("");
     setFixing(!found.item || !found.total);
     if (found.item) { setSlug(found.item); setCount(String(found.qty ?? itemOf(found.item)!.qty?.initial ?? 1)); }
     setRegion(found.region ?? "");
     setMoney(found.total ? String(found.total / 10_000) : "");
+  }
+  // 문자 앱에서 공유한 글이 있으면 붙여 넣은 것처럼 바로 읽는다.
+  const receive = useEffectEvent(() => {
+    const shared = paste ? sharedLetter() : null;
+    if (shared === null) return;
+    setMode("letter");
+    if (shared) mark(shared); else setWriting(true);
+  });
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => receive());
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  function nextSample() {
+    const n = (sample + 1) % LETTERS.length;
+    setSample(n); mark(LETTERS[n], false);
   }
   function reopen(q: LastQuote) {
     setMode("amount"); setSlug(q.item); setRegion(q.region); setMoney(String(q.total / 10_000)); setCount(String(q.qty)); setTouched(true); setNotice("");
@@ -120,9 +145,10 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
           </form>
         ) : (
           <>
-            {!touched && <p className="mb-1 text-sm font-bold text-sub">업체가 보낸 견적 문자</p>}
+            {!touched && <p className="mb-1 flex items-center justify-between text-sm font-bold text-sub">예시 견적 문자<button type="button" onClick={nextSample} className="-my-2 min-h-11 text-pass underline underline-offset-4">다른 예시 보기</button></p>}
             <RedPen text={text} marks={marks} call={unread ? null : verdict?.call ?? null} animate={touched} />
             <button type="button" onClick={() => setWriting(true)} className="mt-2 min-h-13 w-full rounded-lg bg-seal px-2 text-lg font-bold text-white hover:opacity-90">{touched ? "다른 견적 문자 넣기" : "내가 받은 견적 문자 넣기"}</button>
+            <InstallShare />
             {!unread && !fixing && total && <p className="mt-1 flex items-center justify-between gap-2 text-sm leading-6 text-sub"><span>{[place, item.label, item.qty && `${qty}${item.qty.unit}`, won(total)].filter(Boolean).join(", ")}{total ? "으로 읽었습니다." : ""}</span><button type="button" onClick={() => setFixing(true)} className="min-h-11 shrink-0 font-semibold text-pass underline underline-offset-4">고치기</button></p>}
           </>
         ))}

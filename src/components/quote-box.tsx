@@ -33,17 +33,25 @@ export function BoxForm({ quote }: { quote: Omit<BoxQuote, "id" | "name"> }) {
   );
 }
 
+/** 견적이 아직 없는 사람에게 보여 줄 예시. 평수가 서로 달라 단가로 견주는 것이 보인다. 도장은 이번 주 값으로 찍는다. */
+const DEMO: BoxQuote[] = ([["예시 가 업체", 480_000, 30], ["예시 나 업체", 390_000, 30], ["예시 다 업체", 200_000, 24]] as const)
+  .map(([name, total, qty]) => ({ id: name, item: "move-in-cleaning", region: "busan", name, total, qty, week: "", call: "approve" }));
+
 /** 비교견적함. 같은 일의 견적을 나란히 놓고, 열 때마다 이번 주 값으로 도장을 다시 찍는다. */
 export function QuoteBox({ regions }: { regions: Record<string, string> }) {
-  const list = useBox();
+  const mine = useBox();
+  const [demo, setDemo] = useState(false);
+  const showing = demo && mine.length === 0;
+  const list = showing ? DEMO : mine;
   const now = useWeekQuotes(list.map((q) => q.item));
   return (
     <section id="box" aria-labelledby="box-title" className="mt-7 scroll-mt-4">
       <h2 id="box-title" className="font-serif text-xl font-extrabold">비교견적함</h2>
-      <p className="mt-1 leading-6 text-sub">{list.length === 0 ? "업체 세 곳의 견적을 모으면 결재에 붙일 비교표가 됩니다." : "열 때마다 그 주의 값으로 도장을 다시 찍습니다. 이 브라우저에만 저장합니다."}</p>
+      <p className="mt-1 leading-6 text-sub">{list.length === 0 ? "업체 세 곳의 견적을 모으면 결재에 붙일 비교표가 됩니다." : showing ? "예시입니다. 저장하지 않으며, 내 견적을 넣으면 사라집니다." : "열 때마다 그 주의 값으로 도장을 다시 찍습니다. 이 브라우저에만 저장합니다."}</p>
       {list.length === 0
-        ? <div className="mt-3 bg-paper px-4"><Blanks from={0} /></div>
-        : bundle(list).map((b) => <Compare key={`${b.item}/${b.region}`} bundle={b} place={b.region ? shortRegion(regions[b.region] ?? "") : ""} data={now[b.item]} />)}
+        ? <div className="mt-3 bg-paper px-4"><Blanks from={0} /><button type="button" onClick={() => setDemo(true)} className="min-h-12 w-full border-t border-line font-bold text-pass">예시 세 장으로 미리 보기</button></div>
+        : bundle(list).map((b) => <Compare key={`${b.item}/${b.region}`} bundle={b} place={b.region ? shortRegion(regions[b.region] ?? "") : ""} data={now[b.item]} demo={showing} />)}
+      {showing && <button type="button" onClick={() => setDemo(false)} className="mt-1 min-h-11 text-sm font-semibold text-sub underline underline-offset-4">예시 닫기</button>}
     </section>
   );
 }
@@ -60,7 +68,7 @@ function Blanks({ from }: { from: number }) {
 
 const TONE: Record<PriceCall, string> = { approve: "text-pass", pricey: "text-seal", cheap: "text-fix" };
 
-function Compare({ bundle: b, place, data }: { bundle: Bundle; place: string; data?: ItemQuotes }) {
+function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: string; data?: ItemQuotes; demo: boolean }) {
   const [notice, setNotice] = useState("");
   const item = itemOf(b.item);
   if (!item) return null;
@@ -79,7 +87,7 @@ function Compare({ bundle: b, place, data }: { bundle: Bundle; place: string; da
       <h3 className="font-bold">{place && `${place} `}{item.label}</h3>
       {market && <p className="text-sm leading-6 text-sub">AI 답변의 보통 범위 {item.per} {range(market.low, market.high)}</p>}
       <ol className="mt-1">{rows.map(({ quote: q, call, over }, i) => {
-        const changed = call && data && data.week !== q.week && call !== q.call;
+        const changed = !demo && call && data && data.week !== q.week && call !== q.call;
         return (
           <li key={q.id} className="flex items-center gap-3 border-t border-line py-2">
             <span className="font-serif text-lg font-extrabold">{i + 1}</span>
@@ -87,8 +95,8 @@ function Compare({ bundle: b, place, data }: { bundle: Bundle; place: string; da
               <span className="block text-sm text-sub">{won(q.total)}{item.qty && `, ${item.per} ${won(q.total / q.qty)}`}{call === "pricey" && `, ${won(over)} 비쌈`}</span>
               {changed && <span className="block text-sm font-bold text-seal">새 값이 나와 {CALL_LABEL[q.call]}에서 {CALL_LABEL[call]}로 바뀌었습니다</span>}
             </span>
-            <strong className={`font-serif text-lg font-extrabold ${TONE[call ?? q.call]}`}>{CALL_LABEL[call ?? q.call]}</strong>
-            <button type="button" onClick={() => quoteBox.remove(q.id)} aria-label={`${q.name} 견적 빼기`} className="-mr-2 min-h-11 min-w-11 text-sm text-sub">빼기</button>
+            <strong className={`font-serif text-lg font-extrabold ${TONE[call ?? q.call]}`}>{demo && !call ? "" : CALL_LABEL[call ?? q.call]}</strong>
+            {!demo && <button type="button" onClick={() => quoteBox.remove(q.id)} aria-label={`${q.name} 견적 빼기`} className="-mr-2 min-h-11 min-w-11 text-sm text-sub">빼기</button>}
           </li>
         );
       })}</ol>
