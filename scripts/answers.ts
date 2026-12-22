@@ -4,7 +4,7 @@
  *   npm run answers -- ./폴더      업종 이름으로 저장해 둔 JSON을 읽는다
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { findAmounts, plainLines, type PhoneLine, type PriceLine } from "../src/lib/answers/extract.ts";
+import { findAmounts, plainLines, type Paper, type PhoneLine, type PriceLine } from "../src/lib/answers/extract.ts";
 import { byVendor } from "../src/lib/phones.ts";
 import { readQuotes } from "../src/lib/quotes/quotes.ts";
 
@@ -19,7 +19,7 @@ for (const { key } of catalog.categories) {
   const leaf = key.split("-").slice(2).join("-");
   const got = (from.startsWith("http")
     ? await (await fetch(`${from}/api/prices?category=${leaf}`)).json()
-    : JSON.parse(readFileSync(`${from}/${leaf}.json`, "utf8"))) as { week: string; prices?: PriceLine[]; quotes?: object[]; phones: PhoneLine[] };
+    : JSON.parse(readFileSync(`${from}/${leaf}.json`, "utf8"))) as { week: string; prices?: PriceLine[]; quotes?: object[]; phones: PhoneLine[]; papers?: Paper[] };
   if (!got.week || (week && got.week !== week)) throw new Error(`${leaf}: 측정 주가 다르거나 응답이 없습니다.`);
   week = got.week;
   const vendors = byVendor(got.phones);
@@ -30,7 +30,7 @@ for (const { key } of catalog.categories) {
     return { ...p, text, amounts: findAmounts(text) };
   }));
   // 개인 휴대전화일 수 있는 010 번호는 공개 저장소에 남기지 않는다.
-  categories[key] = { quotes, phones: got.phones.filter((p) => !p.phone.startsWith("010")) };
+  categories[key] = { quotes, phones: got.phones.filter((p) => !p.phone.startsWith("010")), papers: got.papers };
   console.log(`${leaf}: 값 ${quotes.length}개, 전화번호 ${got.phones.length}개`);
 }
 writeFileSync("src/data/answers.json", `${JSON.stringify({ week, facts, categories }, null, 1)}\n`);

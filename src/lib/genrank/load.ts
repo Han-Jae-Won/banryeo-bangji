@@ -13,7 +13,7 @@ import {
 } from "./compact";
 import { buildDrafts, type Draft } from "../boss";
 import { findGap, type Gap } from "../gaps";
-import { readAnswers, type PhoneLine, type PriceLine } from "../answers/extract";
+import { readAnswers, type PhoneLine, type Paper, type PriceLine } from "../answers/extract";
 import { leafOf } from "../labels";
 import { readQuotes, type Quote } from "../quotes/quotes";
 import { findMoves, type Move } from "../moves";
@@ -69,7 +69,7 @@ export interface Edition {
   /** 지역 답변 원문에서 찾은 가격과 전화번호. 저장해 둔 자료는 answers.json에 따로 있다 */
   said?: Said;
 }
-interface Said { prices: PriceLine[]; phones: PhoneLine[] }
+interface Said { prices: PriceLine[]; phones: PhoneLine[]; papers: Paper[] }
 
 /** 지역 질문은 한 번에 묶어 받아 업종당 3회만 부른다. */
 async function liveEdition(key: string, week: string): Promise<Result<Edition>> {
@@ -122,7 +122,7 @@ async function liveNational(group: number, week: string): Promise<Result<Record<
 }
 
 /** 업종의 이번 주 AI 답변에 나온 값과 전화번호. 하나라도 받지 못하면 저장해 둔 주의 자료로 통째로 바꾼다. */
-export interface Answers { week: string; quotes: Quote[]; phones: PhoneLine[]; status: DataStatus }
+export interface Answers { week: string; quotes: Quote[]; phones: PhoneLine[]; papers: Paper[]; status: DataStatus }
 
 export async function loadAnswers(key: string): Promise<Answers> {
   const week = await currentWeek();
@@ -130,10 +130,10 @@ export async function loadAnswers(key: string): Promise<Answers> {
   if (week.ok) {
     const [edition, national] = await Promise.all([liveEdition(key, week.data), liveNational(NATIONAL_GROUPS.findIndex((g) => g.includes(key)), week.data)]);
     if (edition.ok && national.ok && edition.data.said) {
-      const { prices, phones } = edition.data.said;
+      const { prices, phones, papers } = edition.data.said;
       return {
         week: week.data, status: { source: "live", week: week.data },
-        quotes: readQuotes(key, [...prices, ...national.data[key].prices]), phones: [...phones, ...national.data[key].phones],
+        quotes: readQuotes(key, [...prices, ...national.data[key].prices]), phones: [...phones, ...national.data[key].phones], papers,
       };
     }
     reason = !edition.ok ? edition.reason : !national.ok ? national.reason : "upstream";
@@ -143,10 +143,10 @@ export async function loadAnswers(key: string): Promise<Answers> {
   return snapshotAnswers(key, reason);
 }
 
-const answers = answersJson as unknown as { week: string; facts: { vendors: number; agreed: number }; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[] }> };
+const answers = answersJson as unknown as { week: string; facts: { vendors: number; agreed: number }; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[]; papers?: Paper[] }> };
 export const snapshotFacts = answers.facts;
 export const snapshotAnswers = (key: string, reason: FailureReason = "no_key"): Answers => ({
-  week: answers.week, ...answers.categories[key], status: { source: "snapshot", week: answers.week, reason },
+  week: answers.week, papers: [], ...answers.categories[key], status: { source: "snapshot", week: answers.week, reason },
 });
 
 /** 전국 업체의 인용 출처. 기안 판정에만 필요해 따로 받는다. */
