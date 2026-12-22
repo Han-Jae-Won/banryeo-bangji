@@ -11,6 +11,7 @@ import {
 } from "./compact";
 import { buildDrafts, type Draft } from "../boss";
 import { findGap, type Gap } from "../gaps";
+import { readAnswers, type PhoneLine, type PriceLine } from "../answers/extract";
 import { leafOf } from "../labels";
 import { findMoves, type Move } from "../moves";
 import type { Catalog, CategoryEdition, RegionEdition, SourceCount } from "./types";
@@ -82,6 +83,35 @@ async function liveEdition(key: string, week: string): Promise<Result<Edition>> 
   if (result.ok) cacheLife(EDITION);
   else cacheLife(FAILURE);
   return result;
+}
+
+export interface Answers { prices: PriceLine[]; phones: PhoneLine[]; questions: Record<string, string> }
+
+/** 업종의 전국 질문과 지역 질문에 AI가 쓴 답변에서 가격과 전화번호만 남긴다. 원문은 저장하지 않는다. */
+async function liveAnswers(key: string, week: string): Promise<Result<Answers>> {
+  "use cache: remote";
+  const result = await attempt(async () => {
+    const regions = catalog.categories.find((c) => c.key === key)!.regions;
+    const { questions } = await genrank<{ questions: { slug: string; status: string }[] }>(`/categories/${key}/questions`, { limit: 40 });
+    const slugs = [...regions.map((r) => `${key}--${r}`), ...questions.filter((q) => q.status === "active").map((q) => q.slug)].slice(0, 30);
+    const { results } = await genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: slugs.join(",") });
+    const now = results.filter((r) => r.week_start === week);
+    if (now.length === 0) throw new EditionMismatch(`answers: ${results[0]?.week_start ?? "없음"} != ${week}`);
+    return {
+      ...readAnswers(now, (slug) => slug.startsWith(`${key}--`) ? slug.slice(key.length + 2) : null, () => true),
+      questions: Object.fromEntries(now.map((r) => [r.question.slug, r.question.text])),
+    };
+  });
+  if (result.ok) cacheLife(EDITION);
+  else cacheLife(FAILURE);
+  return result;
+}
+
+export async function loadAnswers(key: string): Promise<{ week: string; answers: Answers } | { reason: FailureReason }> {
+  const week = await currentWeek();
+  if (!week.ok) return { reason: week.reason };
+  const live = await liveAnswers(key, week.data);
+  return live.ok ? { week: week.data, answers: live.data } : { reason: live.reason };
 }
 
 /** 전국 업체의 인용 출처. 기안 판정에만 필요해 따로 받는다. */

@@ -34,7 +34,8 @@ export interface RawQuestionResult {
   responses: {
     model_id: string;
     status: string;
-    entities: { id: string }[];
+    response_text?: string | null;
+    entities: { id: string; name?: string }[];
     citations: { domain: string; type: string | null }[];
   }[];
   cells_4w: { to_week: string; cells: { model_id: string; entity_id: string; trials: number; mentions: number }[] };

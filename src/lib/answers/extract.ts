@@ -1,0 +1,94 @@
+/** AI 답변 원문에서 가격 문장과 전화번호를 찾는다. 문장은 고치지 않고 마크다운 기호만 걷어 낸다. */
+
+export interface PriceLine {
+  model: string;
+  question: string;
+  /** 지역 질문이면 지역 slug, 전국 질문이면 null */
+  region: string | null;
+  text: string;
+  /** 문장 속 금액. 하나만 적혀 있으면 low와 high가 같다. at은 text에서 시작하는 자리 */
+  amounts: Amount[];
+}
+export interface Amount { low: number; high: number; at: number; end: number }
+export interface PhoneLine { model: string; question: string; region: string | null; phone: string; vendor: { id: string; name: string } }
+
+const NUM = String.raw`\d[\d,]*(?:\.\d+)?`;
+const UNIT = String.raw`(?:억|천만|백만|십만|만|천)`;
+/** "4만 5천", "50,000", "12만" */
+const VALUE = String.raw`${NUM}\s?${UNIT}?(?:\s?\d[\d,]*\s?천)?`;
+const AMOUNT = new RegExp(String.raw`(${VALUE})\s?(?:원)?\s?(?:[~∼～\-–—]|에서|부터)\s?(${VALUE})\s?원|(${VALUE})\s?원`, "g");
+const SCALE: Record<string, number> = { 억: 1e8, 천만: 1e7, 백만: 1e6, 십만: 1e5, 만: 1e4, 천: 1e3 };
+
+/** unit은 "3~5만 원"처럼 앞 숫자에 단위가 빠졌을 때 뒤에서 빌려 온다. */
+function won(raw: string, unit?: string): { value: number; unit?: string } {
+  let value = 0;
+  let found: string | undefined;
+  for (const m of raw.matchAll(new RegExp(String.raw`(${NUM})\s?(${UNIT})?`, "g"))) {
+    const n = Number(m[1].replaceAll(",", ""));
+    const u = m[2] ?? (found ? undefined : n < 1000 ? unit : undefined);
+    if (m[2]) found ??= m[2];
+    value += n * (u ? SCALE[u] : 1);
+  }
+  return { value, unit: found };
+}
+
+export function findAmounts(text: string): Amount[] {
+  const out: Amount[] = [];
+  for (const m of text.matchAll(AMOUNT)) {
+    const last = won(m[2] ?? m[3]);
+    const first = m[1] ? won(m[1], last.unit) : last;
+    const [low, high] = [first.value, last.value].sort((a, b) => a - b);
+    if (low >= 500 && high > 0) out.push({ low, high, at: m.index, end: m.index + m[0].length });
+  }
+  return out;
+}
+
+export function plainLines(answer: string): string[] {
+  return answer
+    .replace(/\[강조 표시 (?:시작|끝)\]/g, "")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .split("\n")
+    .map((l) => l.replace(/\[\d+\]/g, "").replace(/[*_`#>]+/g, "").replace(/^\s*(?:[-•]|\d+\.)\s+/, "").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+const sentences = (line: string) => line.split(/(?<=[다요음임]\.)\s+/);
+
+interface Answer { model_id: string; status: string; response_text?: string | null; entities: { id: string; name?: string }[] }
+interface Asked { question: { slug: string; text: string }; responses: Answer[] }
+
+export function readAnswers(asked: Asked[], regionOf: (slug: string) => string | null, usable: (model: string) => boolean) {
+  const prices: PriceLine[] = [];
+  const phones: PhoneLine[] = [];
+  for (const { question, responses } of asked) {
+    for (const r of responses) {
+      if (r.status !== "ok" || !r.response_text || !usable(r.model_id)) continue;
+      const base = { model: r.model_id, question: question.slug, region: regionOf(question.slug) };
+      const lines = plainLines(r.response_text);
+      for (const text of lines.flatMap(sentences)) {
+        const amounts = findAmounts(text);
+        if (amounts.length > 0) prices.push({ ...base, text, amounts });
+      }
+      lines.forEach((line, i) => {
+        for (const m of line.matchAll(/(?<![\d-])(0\d{1,2}[-.) ]\s?\d{3,4}[-. ]\d{4}|1[5-8]\d{2}[-. ]\d{4}|050\d[-. ]\d{3,4}[-. ]\d{4})(?![\d-])/g)) {
+          const vendor = ownerOf(lines, i, m.index, r.entities);
+          if (vendor) phones.push({ ...base, phone: m[1].replace(/\D+/g, "-"), vendor });
+        }
+      });
+    }
+  }
+  return { prices, phones };
+}
+
+/** 번호 바로 앞에 가장 가까이 적힌 업체. 같은 줄을 먼저 보고 없으면 앞의 네 줄까지 거슬러 간다. */
+function ownerOf(lines: string[], row: number, col: number, entities: Answer["entities"]) {
+  for (let i = row; i >= Math.max(0, row - 4); i--) {
+    const text = i === row ? lines[i].slice(0, col) : lines[i];
+    let best: { id: string; name: string; at: number } | null = null;
+    for (const e of entities) {
+      const at = e.name ? text.lastIndexOf(e.name) : -1;
+      if (at >= 0 && (!best || at > best.at || (at === best.at && e.name!.length > best.name.length))) best = { id: e.id, name: e.name!, at };
+    }
+    if (best) return { id: best.id, name: best.name };
+  }
+  return null;
+}
