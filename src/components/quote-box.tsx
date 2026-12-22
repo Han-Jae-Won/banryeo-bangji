@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { nextMeasure, shortRegion } from "@/lib/labels";
+import { nextCheck, nextMeasure, shortRegion } from "@/lib/labels";
 import { bundle, CALL_LABEL, compareMemo, FULL, pickOf, quoteBox, type BoxQuote, type Bundle } from "@/lib/quote-box";
+import type { Change } from "@/lib/changes";
 import { itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { judgePrice, marketOf, range, won, type PriceCall } from "@/lib/quotes/quotes";
+import { ChangeList } from "./since";
 import { useWeekQuotes } from "./use-week-quotes";
 
 const useBox = () => useSyncExternalStore(quoteBox.subscribe, quoteBox.read, quoteBox.none);
@@ -15,27 +17,37 @@ export function BoxForm({ quote }: { quote: Omit<BoxQuote, "id" | "name"> }) {
   const same = useBox().filter((q) => q.item === quote.item && q.region === quote.region).length;
   const [saved, setSaved] = useState<"" | "yes" | "no">("");
   if (saved === "yes") {
-    return <p role="status" className="mt-4 rounded-lg bg-wash px-3 py-2 leading-7"><strong>비교견적 {same}장째 넣었습니다.</strong> {same < FULL ? "다른 업체 견적도 넣으면 비교표가 됩니다. " : ""}<a href="#box" className="font-semibold text-pass underline underline-offset-4">비교견적함 보기</a></p>;
+    return <p role="status" className="mt-4 rounded-lg bg-wash px-3 py-2 leading-7"><strong>비교견적 {same}장째 넣었습니다.</strong> {same < FULL ? "다른 업체 견적도 넣으면 비교표가 됩니다. " : ""}{nextMeasure(quote.week)} 뒤에 다시 열면 달라진 것만 첫 화면 맨 위에 보여 드립니다. <a href="#box" className="font-semibold text-pass underline underline-offset-4">비교견적함 보기</a><Remind quote={quote} /></p>;
   }
   return (
     <form className="mt-4 border-t border-line pt-3" onSubmit={(e) => {
       e.preventDefault();
-      const name = String(new FormData(e.currentTarget).get("name")).trim().slice(0, 30);
-      if (name) setSaved(quoteBox.add({ ...quote, id: crypto.randomUUID(), name }) ? "yes" : "no");
+      const name = String(new FormData(e.currentTarget).get("name")).trim().slice(0, 30) || `${same + 1}번째 업체`;
+      setSaved(quoteBox.add({ ...quote, id: crypto.randomUUID(), name }) ? "yes" : "no");
     }}>
-      <label htmlFor="box-name" className="font-bold">이 견적을 비교견적함에 넣기</label>
+      <label htmlFor="box-name" className="font-bold">저장하고 다음 주에 다시 견주기</label>
+      <p className="text-sm leading-6 text-sub">비교견적함에 넣어 두면, 새 값이 나온 뒤 달라진 것만 알려 드립니다.</p>
       <div className="mt-1.5 flex gap-2">
-        <input id="box-name" name="name" required maxLength={30} placeholder="업체 이름" className="min-h-12 min-w-0 flex-1 rounded-lg border border-[#8b95a1] px-3 placeholder:text-sub" />
+        <input id="box-name" name="name" maxLength={30} placeholder="업체 이름 (없어도 됩니다)" className="min-h-12 min-w-0 flex-1 rounded-lg border border-[#8b95a1] px-3 placeholder:text-sub" />
         <button className="min-h-12 shrink-0 rounded-lg bg-wash px-5 font-bold hover:bg-desk">넣기</button>
       </div>
+      <Remind quote={quote} />
       {saved === "no" && <p role="alert" className="mt-2 leading-6 text-seal">이 브라우저에는 저장할 수 없습니다. 시크릿 창이 아닌 곳에서 다시 넣어 주세요.</p>}
     </form>
   );
 }
 
+/** 새 값이 나온 뒤 월요일 오전 9시 알림. 업체 이름은 서버로 보내지 않는다. */
+function Remind({ quote: q }: { quote: Omit<BoxQuote, "id" | "name"> }) {
+  return <a href={`/api/calendar?${new URLSearchParams({ q: q.item, r: q.region, p: String(q.total), n: String(q.qty) })}`} className="flex min-h-11 items-center text-sm font-semibold text-pass underline underline-offset-4">{nextCheck(q.week).label} 알림을 휴대폰 달력에 넣기</a>;
+}
+
 /** 견적이 아직 없는 사람에게 보여 줄 예시. 평수가 서로 달라 단가로 견주는 것이 보인다. 도장은 이번 주 값으로 찍는다. */
 const DEMO: BoxQuote[] = ([["예시 가 업체", 480_000, 30], ["예시 나 업체", 390_000, 30], ["예시 다 업체", 200_000, 24]] as const)
   .map(([name, total, qty]) => ({ id: name, item: "move-in-cleaning", region: "busan", name, total, qty, week: "", call: "approve" }));
+
+/** 다음 주의 모습을 보여 주는 지어낸 변화. 화면에도 예시라고 적는다. */
+const DEMO_CHANGE = [{ id: "demo", name: "예시 가 업체", label: "입주·이사 청소", from: "pricey", to: "approve", before: "평당 1만 2,500원~1만 3,900원", after: "평당 1만 4,000원~1만 6,000원" }] as const satisfies readonly Change[];
 
 /** 비교견적함. 같은 일의 견적을 나란히 놓고, 열 때마다 이번 주 값으로 도장을 다시 찍는다. */
 export function QuoteBox({ regions }: { regions: Record<string, string> }) {
@@ -51,6 +63,7 @@ export function QuoteBox({ regions }: { regions: Record<string, string> }) {
       {list.length === 0
         ? <div className="mt-3 bg-paper px-4"><Blanks from={0} /><button type="button" onClick={() => setDemo(true)} className="min-h-12 w-full border-t border-line font-bold text-pass">예시 세 장으로 미리 보기</button></div>
         : bundle(list).map((b) => <Compare key={`${b.item}/${b.region}`} bundle={b} place={b.region ? shortRegion(regions[b.region] ?? "") : ""} data={now[b.item]} demo={showing} />)}
+      {showing && <div className="mt-3 bg-paper px-4 pb-1 pt-3"><p className="pb-2 leading-6"><strong>다음 주에 값이 바뀌면</strong> 첫 화면 맨 위에 이렇게 뜹니다. 아래 변화는 지어낸 예시입니다.</p><ChangeList changes={DEMO_CHANGE} /></div>}
       {showing && <button type="button" onClick={() => setDemo(false)} className="mt-1 min-h-11 text-sm font-semibold text-sub underline underline-offset-4">예시 닫기</button>}
     </section>
   );

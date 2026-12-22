@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getVerdict } from "@/lib/cases";
-import { dayName, renewDay, todayKst } from "@/lib/contracts";
+import { dayName, nextMonday, renewDay, todayKst } from "@/lib/contracts";
 import { isKnownCase } from "@/lib/genrank/load";
 import { nextCheck, quotePath, resultPath, vendorKey } from "@/lib/labels";
 import { itemOf } from "@/lib/quotes/items";
@@ -57,10 +57,27 @@ function renewal(q: URLSearchParams): Response {
   });
 }
 
+/** 새 값이 나온 뒤 첫 월요일에 같은 견적을 다시 견주라는 일정 */
+function recheck(q: URLSearchParams): Response {
+  const item = itemOf(q.get("q") ?? "");
+  const total = parseMoney(q.get("p") ?? "");
+  const region = q.get("r") ?? "";
+  if (!item || !total || (region && !isKnownCase(item.category, region))) return new Response("달력에 넣을 수 없는 견적입니다.", { status: 400 });
+  const qty = parseQty(q.get("n") ?? "", item);
+  const today = todayKst();
+  const date = nextMonday(today);
+  return ics({
+    uid: `${item.slug}-${region}-${compact(date)}-${total}-again`, stamp: compact(today), date: compact(date),
+    title: `${item.label} 견적, 달라진 값 확인`,
+    note: `이번 주 AI 답변의 값으로 ${won(total)} 견적의 도장을 다시 찍어 보세요.`,
+    url: SITE_URL + quotePath(item.slug, region, { total, qty }),
+  });
+}
+
 /** 다음 측정 결과가 나온 월요일 오전 9시에 같은 기안을 다시 열라는 일정. q를 주면 견적을 다시 받을 날의 일정 */
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
-  if (q.has("q")) return renewal(q);
+  if (q.has("q")) return q.has("d") ? renewal(q) : recheck(q);
   const ref = { category: q.get("c") ?? "", region: q.get("r") ?? "", vendor: q.get("v") ?? "" };
   const result = await getVerdict(ref);
   if (result.kind !== "ok") return new Response("이번 측정 주 자료에 없는 기안입니다.", { status: 404 });

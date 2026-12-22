@@ -13,6 +13,7 @@ import { PaperFinding } from "@/components/paper-finding";
 import { VatFinding } from "@/components/vat-finding";
 import { QuoteBox } from "@/components/quote-box";
 import { QuoteDesk } from "@/components/quote-desk";
+import { Since } from "@/components/since";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
 import { loadBoard, snapshotBoard } from "@/lib/board";
@@ -63,6 +64,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
       <div>
         <h1 className="mb-2 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
+        <Since />
         <Suspense fallback={<Headline {...snapshotBoard()} />}><LiveHeadline /></Suspense>
         <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example paste />}><LiveQuote /></Suspense>
         <QuoteBox regions={catalog.regions} />

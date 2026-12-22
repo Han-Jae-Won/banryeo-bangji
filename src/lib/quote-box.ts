@@ -4,7 +4,9 @@ import type { QuoteItem } from "./quotes/items.ts";
 import type { PriceCall } from "./quotes/quotes.ts";
 
 /** 비교견적함에 넣은 견적 한 장. week와 call은 넣을 때의 측정 주와 판정이다. */
-export interface BoxQuote { id: string; item: string; region: string; name: string; total: number; qty: number; week: string; call: PriceCall }
+export interface BoxQuote { id: string; item: string; region: string; name: string; total: number; qty: number; week: string; call: PriceCall;
+  /** 넣을 때의 보통 범위. 다음 주에 얼마나 움직였는지 견준다. */
+  low?: number; high?: number }
 
 /** 회사에서 흔히 요구하는 비교견적 수 */
 export const FULL = 3;

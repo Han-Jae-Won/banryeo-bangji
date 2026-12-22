@@ -200,7 +200,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
               </div>
               <p role="status" className={notice ? "mt-2 rounded-lg bg-wash px-3 py-2 text-center font-semibold" : "sr-only"}>{notice}</p>
               <RuleList rules={rules} />
-              {touched && <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call }} />}
+              <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call, low: market.low, high: market.high }} />
               <p className="mt-3 text-sm leading-6">금액이 괜찮다면 업체도 확인하세요. <Link href={here ? questionPath(item.category, here) : "/check"} className="inline-flex min-h-11 items-center font-semibold text-pass underline underline-offset-4">{place && `${place} `}업체 근거와 전화번호 보기</Link></p>
               <ContractForm key={slug} item={item} region={here} total={total} qty={qty} />
             </>

@@ -37,6 +37,24 @@ const rows = await Promise.all(SIZES.map(async ([width, height, name]) => {
   return out;
 }));
 
+/** 첫 화면에서 스크롤 없이 보이는 것, 본문 크기, 글자와 바탕의 명암비 */
+const first = () => {
+  const rgb = (c) => { const x = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; };
+  const light = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const back = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c[3] === 255) return c; } return [255, 255, 255]; };
+  const texts = [...document.querySelectorAll("main *")].filter((e) => e.getBoundingClientRect().height > 0 && !e.closest(".sr-only, svg, [aria-hidden=true]") && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+  const ratios = texts.map((e) => { const [a, b] = [light(rgb(getComputedStyle(e).color)), light(back(e))].sort((x, y) => y - x); return (a + 0.05) / (b + 0.05); });
+  const button = document.querySelector("main button.bg-seal").getBoundingClientRect();
+  const letter = document.querySelector(".letter").getBoundingClientRect();
+  return { over: document.documentElement.scrollWidth - innerWidth, letter: Math.round(letter.bottom), button: Math.round(button.bottom), tall: Math.round(button.height), body: getComputedStyle(document.querySelector(".letter p")).fontSize, contrast: Math.min(...ratios).toFixed(1) };
+};
+const phones = await Promise.all([[360, 740], [390, 844], [430, 932]].map(async ([width, height]) => {
+  const view = await browser.newPage({ viewport: { width, height }, locale: "ko-KR" });
+  await view.goto(host, { waitUntil: "networkidle" });
+  await view.addStyleTag({ content: "main p[role=status].mb-3 { display: none }" });
+  return { width, height, ...await view.evaluate(first) };
+}));
+
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "ko-KR" });
 await page.goto(host, { waitUntil: "networkidle" });
 // 저장본 안내가 떠 있으면 평소 배치가 아니므로 빼고 잰다.
@@ -56,6 +74,12 @@ const all = rows.flat();
 writeFileSync("docs/phone-check.md", `# 휴대폰 화면을 잰 값
 
 \`scripts/phone-check.mjs\`가 Chromium으로 열어 잰 값입니다. 손으로 고치지 않습니다.
+
+## 휴대폰 세 크기의 첫 화면
+
+| 화면 | 옆으로 넘침 | 견적 문자와 도장이 끝나는 곳 | [내가 받은 견적 문자 넣기]가 끝나는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.letter}px | ${p.button}px | ${p.button <= p.height ? "모두 보임" : p.letter <= p.height ? "도장까지" : "일부"} | ${p.tall}px | ${p.body} | ${p.contrast}:1 |`).join("\n")}
 
 ## 첫 화면을 위에서부터 (390×844)
 
