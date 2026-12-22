@@ -3,10 +3,13 @@ import { DraftForm } from "@/components/draft-form";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { catalog } from "@/lib/genrank/load";
 
+const title = "우리 회사 기안 점검";
+const description = "청소, 이사, 방역 업체를 고르면 결재 때 막힐 네 가지 질문과 선정 사유서를 바로 받습니다.";
+const images = [{ url: "/api/og?check=1", width: 1200, height: 630, alt: title }];
 export const metadata: Metadata = {
-  title: "우리 회사 기안 점검",
-  description: "청소, 이사, 방역 업체를 고르면 결재 때 막힐 네 가지 질문과 선정 사유서를 바로 받습니다.",
-  alternates: { canonical: "/check" },
+  title, description, alternates: { canonical: "/check" },
+  openGraph: { title, description, url: "/check", images },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function CheckPage() {

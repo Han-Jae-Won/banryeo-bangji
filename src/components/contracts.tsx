@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { addContract, addDays, daysLeft, dayName, noContracts, readContracts, removeContract, renewDay, subscribeContracts, todayKst, type Contract } from "@/lib/contracts";
+import { useState, useSyncExternalStore } from "react";
+import { addDays, contracts, daysLeft, dayName, renewDay, todayKst, type Contract } from "@/lib/contracts";
 import { quotePath } from "@/lib/labels";
 import { itemOf, type QuoteItem } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { judgePrice, marketOf, won } from "@/lib/quotes/quotes";
+import { useWeekQuotes } from "./use-week-quotes";
 
 /** 견적이 통과된 뒤: 끝나는 날을 적어 두면 견적을 다시 받을 때를 알려 준다. */
 export function ContractForm({ item, region, total, qty }: { item: QuoteItem; region: string; total: number; qty: number }) {
@@ -20,7 +21,7 @@ export function ContractForm({ item, region, total, qty }: { item: QuoteItem; re
         e.preventDefault();
         const f = new FormData(e.currentTarget);
         const c: Contract = { id: crypto.randomUUID(), item: item.slug, region, name: String(f.get("name")).trim().slice(0, 40), total, qty, end: String(f.get("end")) };
-        setSaved(addContract(c) ? "yes" : "no");
+        setSaved(contracts.add(c) ? "yes" : "no");
       }}>
         <label className="text-sm font-semibold">업체 이름<input name="name" required maxLength={40} className="mt-1 min-h-12 w-full rounded-lg border border-[#8b95a1] px-3 text-base font-normal" /></label>
         <label className="text-sm font-semibold">{item.yearly ? "계약 끝나는 날" : "다음에 맡길 날"}<input name="end" type="date" required min={addDays(today, 1)} defaultValue={addDays(today, 365)} className="mt-1 min-h-12 w-full rounded-lg border border-[#8b95a1] bg-paper px-2 text-base font-normal" /></label>
@@ -31,22 +32,10 @@ export function ContractForm({ item, region, total, qty }: { item: QuoteItem; re
   );
 }
 
-type Now = Record<string, ItemQuotes>;
-
 /** 우리 회사 계약 달력. 끝나는 날이 가까운 순서로, 이번 주 AI 답변의 값과 다시 견준다. */
 export function Contracts() {
-  const list = useSyncExternalStore(subscribeContracts, readContracts, noContracts);
-  const [now, setNow] = useState<Now>({});
-  const items = [...new Set(list.map((c) => c.item))].join();
-  useEffect(() => {
-    let live = true;
-    for (const slug of items.split(",").filter(Boolean)) {
-      fetch(`/api/quotes?item=${slug}`).then((r) => (r.ok ? (r.json() as Promise<ItemQuotes>) : null))
-        .then((d) => { if (live && d) setNow((all) => ({ ...all, [slug]: d })); })
-        .catch(() => { /* 새 값을 못 받아도 날짜는 보여 준다 */ });
-    }
-    return () => { live = false; };
-  }, [items]);
+  const list = useSyncExternalStore(contracts.subscribe, contracts.read, contracts.none);
+  const now = useWeekQuotes(list.map((c) => c.item));
   if (list.length === 0) return null;
   const today = todayKst();
   return (
@@ -80,7 +69,7 @@ function Row({ contract: c, data, today }: { contract: Contract; data?: ItemQuot
       <p className="flex flex-wrap items-center gap-x-4 text-sm font-semibold">
         <Link href={quotePath(c.item, c.region, { total: c.total, qty: c.qty })} className="inline-flex min-h-11 items-center text-pass underline underline-offset-4">새 견적과 비교</Link>
         {left > 0 && <a href={`/api/calendar?${new URLSearchParams({ q: c.item, r: c.region, d: c.end, p: String(c.total), n: String(c.qty) })}`} className="inline-flex min-h-11 items-center text-pass underline underline-offset-4">휴대폰 달력에 넣기</a>}
-        <button type="button" onClick={() => removeContract(c.id)} aria-label={`${c.name} 계약 지우기`} className="ml-auto min-h-11 px-1 text-sub">지우기</button>
+        <button type="button" onClick={() => contracts.remove(c.id)} aria-label={`${c.name} 계약 지우기`} className="ml-auto min-h-11 px-1 text-sub">지우기</button>
       </p>
     </li>
   );

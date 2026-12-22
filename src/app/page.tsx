@@ -8,13 +8,14 @@ import { Finding } from "@/components/finding";
 import { Folder } from "@/components/paper";
 import { PriceBoard, RawFinding } from "@/components/price-board";
 import { QuickCheck } from "@/components/quick-check";
+import { PaperFinding } from "@/components/paper-finding";
+import { QuoteBox } from "@/components/quote-box";
 import { QuoteDesk } from "@/components/quote-desk";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
 import { loadBoard, snapshotBoard } from "@/lib/board";
 import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
-import { summarize } from "@/lib/gaps";
-import { catalog, loadHome, snapshotHome, type HomeData } from "@/lib/genrank/load";
+import { catalog, loadHome, snapshotHome } from "@/lib/genrank/load";
 import { weekName } from "@/lib/labels";
 import { loadItem, snapshotItem } from "@/lib/quotes/load";
 
@@ -29,19 +30,27 @@ async function parse(search: Search) {
   return { no: parseSetNo(one(q.s)), stamps: decodeStamps(one(q.a)), week: one(q.w) };
 }
 
+const title = "반려방지, 이 견적 통과될까?";
+const description = "업체가 보낸 견적 문자를 붙여 넣으면 부장님이 빨간펜으로 비싼 금액과 숨은 비용을 짚고 도장을 찍습니다. AI 6곳의 답변에 나온 값과 견줍니다.";
+/** 첫 화면의 공유 그림에는 첫 화면에 놓인 예시 견적의 판정이 그려진다. */
+const images = [{ url: `/api/og?${new URLSearchParams({ q: EXAMPLE.item, r: EXAMPLE.region, p: String(EXAMPLE.total), n: String(EXAMPLE.qty) })}`, width: 1200, height: 630, alt: title }];
+const HEAD: Metadata = {
+  title: { absolute: title }, description, alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", images }, twitter: { card: "summary_large_image", title, description, images },
+};
+
 export async function generateMetadata({ searchParams }: PageProps<"/">): Promise<Metadata> {
   const { no, stamps, week } = await parse(searchParams);
-  const alternates = { canonical: "/" };
-  if (!stamps) return { alternates, openGraph: { images: [{ url: "/api/boss?size=og", width: 1200, height: 630 }] } };
+  if (!stamps) return HEAD;
   const home = await loadHome();
   // 측정 주가 바뀌면 기안도 바뀌어 옛 점수를 다시 매길 수 없다.
-  if (home.week !== week) return { alternates, openGraph: { images: [{ url: "/api/boss?size=og", width: 1200, height: 630 }] } };
+  if (home.week !== week) return HEAD;
   const r = gradeBoss(pickSet(home.drafts, home.week, no), stamps);
   const title = `나는 ‘${r.title}’, 기안 ${SET_SIZE}건 중 ${r.correct}건`;
   const description = "같은 기안에 직접 승인과 반려 도장을 찍어 보세요. 출처: GenRank.com";
   const image = `/api/boss?${new URLSearchParams({ s: String(no), a: one((await searchParams).a), w: week, size: "og" })}`;
   return {
-    alternates, title: { absolute: title }, description,
+    alternates: { canonical: "/" }, title: { absolute: title }, description,
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630, alt: title }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
@@ -49,16 +58,18 @@ export async function generateMetadata({ searchParams }: PageProps<"/">): Promis
 
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
       <div>
         <h1 className="mb-3 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
         <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example paste />}><LiveQuote /></Suspense>
+        <QuoteBox regions={catalog.regions} />
         <Contracts />
         <SavedDrafts />
+        <Suspense fallback={<PaperFinding {...snapshotBoard()} />}><LivePapers /></Suspense>
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <h2 className="font-serif text-2xl font-extrabold leading-tight">이번엔 당신이 부장입니다</h2>
-        <Suspense fallback={<Lead home={snapshotHome()} />}><LiveLead /></Suspense>
+        <p className="mb-3 mt-2 leading-7">직원이 AI 추천만 보고 기안을 올렸습니다. 근거 숫자를 읽고 도장을 찍어 보세요.</p>
         <Suspense fallback={<Desk />}><Game search={searchParams} /></Suspense>
       </div>
       <div className="grid content-start gap-7">
@@ -75,15 +86,6 @@ export default function Home({ searchParams }: PageProps<"/">) {
   );
 }
 
-function Lead({ home }: { home: HomeData }) {
-  const { total, absent } = summarize(home.gaps);
-  return (
-    <p className="mb-3 mt-2 leading-7">
-      AI 전국 1위도 <a href="#finding" className="font-bold text-seal underline decoration-seal/40 underline-offset-4">지역 {total}곳 중 {absent}곳에서는 한 번도 안 나옵니다.</a> 직원이 AI만 믿고 올린 기안, 가려낼 수 있을까요?
-    </p>
-  );
-}
-
 async function LiveQuote() {
   await connection();
   const data = (await loadItem(EXAMPLE.item))!;
@@ -96,9 +98,9 @@ async function LiveCheck() {
   return <QuickCheck catalog={catalog} gaps={home.gaps} />;
 }
 
-async function LiveLead() {
+async function LivePapers() {
   await connection();
-  return <Lead home={await loadHome()} />;
+  return <PaperFinding {...await loadBoard()} />;
 }
 
 async function LiveBoard() {

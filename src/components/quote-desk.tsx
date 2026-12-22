@@ -10,6 +10,7 @@ import type { ItemQuotes } from "@/lib/quotes/load";
 import { markLetter, readLetter, type Letter } from "@/lib/quotes/letter";
 import { judgePrice, marketOf, parseMoney, quoteMemo, vendorMessage, won } from "@/lib/quotes/quotes";
 import { send } from "./approval";
+import { BoxForm } from "./quote-box";
 import { ContractForm } from "./contracts";
 import { Folder } from "./paper";
 import { QuoteSheet } from "./quote-sheet";
@@ -168,6 +169,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
                 <button type="button" onClick={async () => setNotice(await send(`${place && `${place} `}${item.label} 견적 ${won(total)} 올립니다. 근거 보시고 도장 부탁드립니다.`, location.origin + quotePath(slug, here, { total, qty, ask: true })))} className="min-h-12 rounded-lg bg-folder px-2 font-bold text-white hover:opacity-90">부장님께 보내기</button>
               </div>
               <p role="status" className={notice ? "mt-2 rounded-lg bg-wash px-3 py-2 text-center font-semibold" : "sr-only"}>{notice}</p>
+              {touched && <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call }} />}
               <p className="mt-3 text-sm leading-6">금액이 괜찮다면 업체도 확인하세요. <Link href={here ? questionPath(item.category, here) : "/check"} className="inline-flex min-h-11 items-center font-semibold text-pass underline underline-offset-4">{place && `${place} `}업체 근거와 전화번호 보기</Link></p>
               <ContractForm key={slug} item={item} region={here} total={total} qty={qty} />
             </>

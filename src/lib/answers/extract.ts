@@ -11,7 +11,7 @@ export interface PriceLine {
 }
 export interface Amount { low: number; high: number; at: number; end: number }
 export interface PhoneLine { model: string; question: string; region: string | null; phone: string; vendor: { id: string; name: string } }
-/** 답변 한 건에 결재 서류에 적을 것이 들어 있는지. 어느 업체의 번호인지, 무엇의 값인지는 따지지 않는다. */
+/** 답변 한 건에 결재 서류에 적을 것이 들어 있는지. 번호는 업체 이름과 이어진 것만, 금액은 무엇의 값이든 센다. */
 export interface Paper { model: string; question: string; region: string; phone: boolean; price: boolean }
 
 const NUM = String.raw`\d[\d,]*(?:\.\d+)?`;
@@ -59,9 +59,6 @@ const sentences = (line: string) => line.split(/(?<=[다요음임]\.)\s+/);
 /** 업체가 아니라 업체를 소개하는 곳의 이름. 옆에 적힌 번호는 다른 업체의 것이다. */
 const PLATFORM = /^(?:숨고|당근|크몽|네이버|카카오|미소|짐싸|구글|한국공인노무사회)/;
 
-/** 답변에 번호가 하나라도 있는지 볼 때 쓴다. 업체를 가리지 않고, 붙여 쓴 번호도 센다. */
-const ANY_PHONE = /(?<![\d-])(?:0\d{1,3}[-.) ]{0,2}\d{3,4}[-. ]?\d{4}|1[5-8]\d{2}[-. ]\d{4})(?![\d-])/;
-
 interface Answer { model_id: string; status: string; response_text?: string | null; entities: { id: string; name?: string }[] }
 interface Asked { question: { slug: string; text: string }; responses: Answer[] }
 
@@ -74,7 +71,7 @@ export function readAnswers(asked: Asked[], regionOf: (slug: string) => string |
       if (r.status !== "ok" || !r.response_text) continue;
       const base = { model: r.model_id, question: question.slug, region: regionOf(question.slug) };
       const lines = plainLines(r.response_text);
-      const priced = prices.length;
+      const [priced, called] = [prices.length, phones.length];
       for (const text of lines.flatMap(sentences)) {
         const amounts = findAmounts(text);
         if (amounts.length > 0) prices.push({ ...base, text, amounts });
@@ -85,7 +82,7 @@ export function readAnswers(asked: Asked[], regionOf: (slug: string) => string |
           if (vendor) phones.push({ ...base, phone: m[1].replace(/\D+/g, "-"), vendor });
         }
       });
-      if (base.region) papers.push({ ...base, region: base.region, phone: lines.some((l) => ANY_PHONE.test(l)), price: prices.length > priced });
+      if (base.region) papers.push({ ...base, region: base.region, phone: phones.length > called, price: prices.length > priced });
     }
   }
   return { prices, phones, papers };

@@ -2,6 +2,7 @@ import { cache } from "react";
 import "server-only";
 import { catalog, loadAnswers, loadHome, snapshotAnswers, snapshotFacts, type Answers, type DataStatus } from "./genrank/load";
 import { byVendor } from "./phones";
+import type { Paper } from "./answers/extract";
 import { ITEMS, type QuoteItem } from "./quotes/items";
 import { marketOf, mid } from "./quotes/quotes";
 
@@ -13,7 +14,7 @@ export interface PriceRow {
   /** 저장해 둔 주보다 가운데 값이 얼마나 달라졌는지. 같은 주면 null */
   moved: number | null;
 }
-export interface Board { week: string; baseWeek: string; status: DataStatus; rows: PriceRow[]; phones: { vendors: number; agreed: number } }
+export interface Board { week: string; baseWeek: string; status: DataStatus; rows: PriceRow[]; phones: { vendors: number; agreed: number }; papers: Paper[] }
 
 function toBoard(all: Answers[]): Board {
   const base = catalog.categories.map((c) => snapshotAnswers(c.key));
@@ -27,10 +28,12 @@ function toBoard(all: Answers[]): Board {
     return [{ item, low: now.low, high: now.high, middle: now.middle, count: now.quotes.length, min: Math.min(...mids), max: Math.max(...mids), moved: then && now.middle - then.middle }];
   });
   // 저장본에는 010 번호가 빠져 있어, 하나라도 저장본이면 미리 세어 둔 수를 쓴다.
-  const vendors = all.every((a) => a.status.source === "live") ? all.flatMap((a) => byVendor(a.phones)) : null;
+  const live = all.every((a) => a.status.source === "live");
+  const vendors = live ? all.flatMap((a) => byVendor(a.phones)) : null;
   return {
     week, status, rows, baseWeek: base[0].week,
     phones: vendors ? { vendors: vendors.length, agreed: vendors.filter((v) => v.phones[0].models.length > 1).length } : snapshotFacts,
+    papers: (live ? all : base).flatMap((a) => a.papers),
   };
 }
 export const snapshotBoard = () => toBoard(catalog.categories.map((c) => snapshotAnswers(c.key)));

@@ -5,7 +5,7 @@ import { weekName } from "@/lib/labels";
 const REASON: Record<FailureReason, string> = {
   no_key: "실시간 연결이 설정되지 않아",
   unauthorized: "실시간 연결이 거절되어",
-  rate_limited: "지금 조회가 몰려",
+  rate_limited: "자료 조회 한도에 걸려",
   timeout: "GenRank 응답이 늦어",
   upstream: "GenRank에 연결되지 않아",
   edition_mismatch: "새 측정 주를 집계하는 중이라",

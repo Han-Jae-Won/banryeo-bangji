@@ -28,7 +28,9 @@ async function quoteCard(q: URLSearchParams): Promise<Card | null> {
   return { title: `${place}${item.label}${item.qty ? ` ${qty}${item.qty.unit}` : ""} ${won(total)}`, big: q.has("ask") ? "결재 요청" : { approve: "승인", pricey: "반려", cheap: "보류" }[v.call], unit: q.has("ask") ? "" : `“${v.line}”`, line: usual, week: data.week };
 }
 
-interface Card { title: string; big: string; unit: string; line: string; week: string }
+interface Card { title: string; big: string; unit: string; line: string; week?: string }
+
+const CHECK: Card = { title: "이 업체로 올려도 될까", big: "4", unit: "가지 질문", line: "지난주에도 그랬어? 다른 AI도 그래? 우리 지역에서도 알아줘?" };
 
 async function find(c: string, r: string, b: string): Promise<Card | null> {
   if (b) {
@@ -54,7 +56,7 @@ async function find(c: string, r: string, b: string): Promise<Card | null> {
 /** 업종, 질문, 브랜드 페이지의 링크 미리보기. 페이지마다 그 페이지의 숫자를 그린다. */
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
-  const card = q.has("q") ? await quoteCard(q) : await find(q.get("c") ?? "", q.get("r") ?? "", q.get("b") ?? "");
+  const card = q.has("check") ? CHECK : q.has("q") ? await quoteCard(q) : await find(q.get("c") ?? "", q.get("r") ?? "", q.get("b") ?? "");
   if (!card) return new Response("이번 측정 주 자료에 없는 페이지입니다.", { status: 404 });
   return new ImageResponse(
     (
@@ -68,7 +70,7 @@ export async function GET(request: NextRequest) {
             <span style={{ fontSize: card.big.length > 6 ? 116 : 180, lineHeight: 1 }}>{card.big}</span><span style={{ fontSize: 48, marginLeft: 24 }}>{card.unit}</span>
           </div>
           <span style={{ marginTop: 12, fontSize: 32, lineHeight: 1.4 }}>{card.line}</span>
-          <span style={{ marginTop: 22, fontSize: 22, color: "#4E5968" }}>{`${weekLabel(card.week)} · ${SOURCE}`}</span>
+          <span style={{ marginTop: 22, fontSize: 22, color: "#4E5968" }}>{[card.week && weekLabel(card.week), SOURCE].filter(Boolean).join(" · ")}</span>
         </div>
       </div>
     ),

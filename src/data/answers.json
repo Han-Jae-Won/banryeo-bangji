@@ -459,6 +459,302 @@
       "name": "크린앤서비스"
      }
     }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-cleaning--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    }
    ]
   },
   "services-logistics-moving": {
@@ -824,6 +1120,302 @@
       "id": "9c9e9d7b-6bc8-498c-80b4-8de2f4cc604a",
       "name": "쌩쌩이사몰"
      }
+    }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-logistics-moving--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
     }
    ]
   },
@@ -1751,6 +2343,302 @@
       "name": "한켐"
      }
     }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--cheonan",
+     "region": "cheonan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--cheongju",
+     "region": "cheongju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-pest-control--jeonju",
+     "region": "jeonju",
+     "phone": false,
+     "price": false
+    }
    ]
   },
   "services-home-hvac": {
@@ -2357,6 +3245,302 @@
       "name": "LG전자"
      }
     }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-hvac--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    }
    ]
   },
   "services-home-remodeling": {
@@ -2562,6 +3746,302 @@
       "id": "cc957af5-fed7-48dd-87c0-f3bf90b37ca1",
       "name": "더본디자인"
      }
+    }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-home-remodeling--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
     }
    ]
   },
@@ -3269,6 +4749,302 @@
       "name": "꼬시락"
      }
     }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--gg-suwon",
+     "region": "gg-suwon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-events-catering--ulsan",
+     "region": "ulsan",
+     "phone": false,
+     "price": true
+    }
    ]
   },
   "services-professional-accounting": {
@@ -3835,6 +5611,302 @@
       "name": "안세무회계"
      }
     }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--seoul-mapo",
+     "region": "seoul-mapo",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-accounting--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    }
    ]
   },
   "services-professional-labor": {
@@ -4290,6 +6362,302 @@
       "id": "a89fa510-4ab7-4aa6-9dc5-c5b7ddfa532c",
       "name": "무진노무법인"
      }
+    }
+   ],
+   "papers": [
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--seoul-gangnam",
+     "region": "seoul-gangnam",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--seoul-songpa",
+     "region": "seoul-songpa",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--busan",
+     "region": "busan",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--incheon",
+     "region": "incheon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--daegu",
+     "region": "daegu",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": true
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--daejeon",
+     "region": "daejeon",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "anthropic/claude-haiku-5.5",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": true,
+     "price": false
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": true,
+     "price": true
+    },
+    {
+     "model": "serpapi/google-ai-overview",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-mode",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
+    },
+    {
+     "model": "serpapi/naver-ai-overview",
+     "question": "services-professional-labor--gwangju",
+     "region": "gwangju",
+     "phone": false,
+     "price": false
     }
    ]
   }

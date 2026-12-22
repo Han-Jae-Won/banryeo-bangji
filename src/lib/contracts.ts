@@ -1,43 +1,13 @@
+import { localList } from "./local-list";
+
 /** 맡긴 일과 끝나는 날. 이 브라우저에만 저장한다. */
 export interface Contract { id: string; item: string; region: string; name: string; total: number; qty: number; end: string }
 
-const KEY = "banryeo:contracts";
-const EVENT = "banryeo:contracts-changed";
-const NONE: Contract[] = [];
-let cache: { raw: string | null; list: Contract[] } = { raw: null, list: NONE };
-
-const valid = (c: Contract) => c && typeof c.item === "string" && typeof c.total === "number" && /^\d{4}-\d{2}-\d{2}$/.test(c.end);
-
-export function readContracts(): Contract[] {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw !== cache.raw) {
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      cache = { raw, list: Array.isArray(parsed) ? parsed.filter(valid) : NONE };
-    }
-    return cache.list;
-  } catch {
-    return NONE;
-  }
-}
-export const noContracts = () => NONE;
-
-function write(list: Contract[]): boolean {
-  try {
-    localStorage.setItem(KEY, JSON.stringify([...list].sort((a, b) => a.end.localeCompare(b.end))));
-    window.dispatchEvent(new Event(EVENT));
-    return true;
-  } catch {
-    return false;
-  }
-}
-export const addContract = (c: Contract) => write([...readContracts().filter((x) => x.id !== c.id), c]);
-export const removeContract = (id: string) => write(readContracts().filter((c) => c.id !== id));
-export function subscribeContracts(onChange: () => void) {
-  window.addEventListener(EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => { window.removeEventListener(EVENT, onChange); window.removeEventListener("storage", onChange); };
-}
+export const contracts = localList<Contract>(
+  "banryeo:contracts",
+  (c) => typeof c.item === "string" && typeof c.total === "number" && /^\d{4}-\d{2}-\d{2}$/.test(c.end),
+  (a, b) => a.end.localeCompare(b.end),
+);
 
 const DAY = 86_400_000;
 const time = (date: string) => Date.parse(`${date}T00:00:00Z`);

@@ -31,14 +31,12 @@ describe("전화번호 읽기", () => {
 
 describe("답변 한 건에 번호와 금액이 있는지", () => {
   const read = (response_text: string, region: string | null = "busan") => readAnswers(
-    [{ question: { slug: "q--busan", text: "" }, responses: [{ model_id: "m", status: "ok", response_text, entities: [] }] }], () => region,
+    [{ question: { slug: "q--busan", text: "" }, responses: [{ model_id: "m", status: "ok", response_text, entities: [{ id: "1", name: "가나클린" }] }] }], () => region,
   ).papers;
-  it("업체를 가리지 않고, 붙여 쓴 번호도 센다", () => {
-    expect(read("문의는 01012345678, 평당 12,000원입니다.")).toEqual([{ model: "m", question: "q--busan", region: "busan", phone: true, price: true }]);
-    expect(read("대표번호 1588-1234로 문의하세요.")[0]).toMatchObject({ phone: true, price: false });
+  it("업체 이름과 이어진 번호, 아무 금액이나 하나", () => {
+    expect(read("가나클린 02-558-2600, 평당 12,000원입니다.")).toEqual([{ model: "m", question: "q--busan", region: "busan", phone: true, price: true }]);
+    expect(read("문의는 02-558-2600입니다.")[0]).toMatchObject({ phone: false, price: false });
   });
-  it("금액이나 연도를 번호로 세지 않는다", () => {
-    expect(read("2026-12-20 기준 1,200,000원입니다.")[0]).toMatchObject({ phone: false, price: true });
-  });
-  it("지역 질문이 아니면 세지 않는다", () => expect(read("02-123-4567", null)).toEqual([]));
+  it("금액이나 날짜를 번호로 세지 않는다", () => expect(read("가나클린, 2026-12-20 기준 1,200,000원")[0]).toMatchObject({ phone: false, price: true }));
+  it("전국 질문은 세지 않는다", () => expect(read("가나클린 02-558-2600", null)).toEqual([]));
 });
