@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { DataStatus } from "@/lib/genrank/load";
 import type { FailureReason } from "@/lib/genrank/client";
-import { DISCLAIMER, OUTCOME_LABEL, OUTCOME_LINE, resultPath, SOURCE, STAMP_LABEL, weekLabel, weekName, type CaseRef } from "@/lib/labels";
+import { shortRegion, questionPath, brandPath, DISCLAIMER, OUTCOME_LABEL, OUTCOME_LINE, resultPath, SOURCE, STAMP_LABEL, weekLabel, weekName, vendorKey, type CaseRef, type Sign } from "@/lib/labels";
 import { findDraft, saveDraft, type SavedDraft } from "@/lib/saved";
 import { TODO } from "@/lib/verdict/memo";
 import type { Check, Evidence, Stamp, Verdict } from "@/lib/verdict/types";
 import { genrankBrand, genrankCategory, genrankQuestion, genrankRegion } from "@/lib/links";
+import { AskBoss, BossDesk, SignedNote } from "./approval";
 import { GenrankLink } from "./genrank-link";
+import { Folder } from "./paper";
 import { Share } from "./share";
 
 const STEP_MS = 1400;
@@ -26,9 +28,10 @@ const INK: Record<Stamp, string> = {
 };
 const noop = () => () => {};
 
-export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
-  caseRef: CaseRef; verdict: Verdict; status: DataStatus; sharedWeek: string; play: boolean;
+export function Interview({ verdict: v, status, sharedWeek, play, ask, sign }: {
+  verdict: Verdict; status: DataStatus; sharedWeek: string; play: boolean; ask: boolean; sign: Sign | null;
 }) {
+  const caseRef: CaseRef = { category: v.category.key, region: v.region.slug, vendor: vendorKey(v.vendor) };
   const total = v.checks.length;
   const [step, setStep] = useState(play ? 0 : total);
   const done = step >= total;
@@ -55,18 +58,25 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
           이 링크는 {weekName(sharedWeek)}에 공유됐습니다. 지금은 {weekName(v.week)} 자료로 다시 판정한 결과입니다.
         </p>
       )}
-      {mounted && <Changed caseRef={caseRef} verdict={v} />}
+      {ask && (
+        <div className="mb-4 bg-paper px-4 py-4">
+          <p className="font-serif text-2xl font-extrabold leading-tight">부장님, 결재 부탁드립니다</p>
+          <p className="mt-1 leading-6 text-sub">{v.region.label}에서 쓸 {v.category.label} 업체 기안입니다. 근거를 보고 아래에서 도장을 찍어 주세요.</p>
+        </div>
+      )}
+      {sign && <SignedNote sign={sign} verdict={v} />}
+      {mounted && !ask && <Changed caseRef={caseRef} verdict={v} />}
 
-      <article className="border-2 border-ink bg-paper">
+      <Folder><article>
         <header className="flex items-stretch border-b-2 border-ink">
           <div className="flex-1 px-4 py-4 sm:px-6">
             <p className="text-sm text-sub">{v.region.label} {v.category.label}</p>
-            <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{v.vendor.name}</h1>
+            <h1 className="font-serif text-[1.625rem] font-extrabold leading-tight sm:text-4xl">{v.vendor.name}</h1>
             <p className="mt-1 text-sm text-sub">{v.vendor.scope === "national" && v.vendor.rank ? `전국 ${v.vendor.rank}위` : "지역 답변에 나온 업체"}</p>
             <GenrankLink href={genrankBrand(v.vendor.slug, v.vendor.scope === "national" ? genrankCategory(v.category.key) : genrankQuestion(v.category.key, v.region.slug))} className="-mb-3">GenRank에서 보기</GenrankLink>
           </div>
           <div className="flex w-28 shrink-0 flex-col border-l-2 border-ink sm:w-36">
-            <p className="border-b border-line py-1 text-center text-sm">부장 결재</p>
+            <p className="border-b border-line py-1 text-center text-sm">사전 점검</p>
             <div className="flex min-h-24 flex-1 items-center justify-center p-2" aria-live="polite">
               {done ? <Seal outcome={v.outcome} animate={play} /> : <span className="text-sm text-sub">검토 중</span>}
             </div>
@@ -75,7 +85,7 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
 
         {done && (
           <div className="border-b border-line px-4 py-5 sm:px-6">
-            <p className="text-xl font-bold leading-8">“{OUTCOME_LINE[v.outcome]}”</p>
+            <p className="font-serif text-2xl font-extrabold leading-8">“{OUTCOME_LINE[v.outcome]}”</p>
             <p className="mt-1 leading-7 text-sub">{summary(v)}</p>
           </div>
         )}
@@ -102,18 +112,21 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
           {" · "}
           <a className="font-semibold text-ink underline underline-offset-4" href={genrankBrand(v.vendor.slug, genrankQuestion(v.category.key, v.region.slug))} target="_blank" rel="noreferrer">{v.vendor.name} 페이지</a>
         </p>
-      </article>
+      </article></Folder>
 
-      {done && (
+      {ask && <BossDesk caseRef={caseRef} verdict={v} />}
+
+      {done && !ask && (
         <>
+          {!sign && <AskBoss caseRef={caseRef} verdict={v} />}
           {v.alternatives.length > 0 && (
-            <section className="mt-6">
-              <h2 className="text-lg font-bold">“{v.region.label}에서는 이런 데도 나오던데?”</h2>
+            <section id="alternatives" className="mt-6 scroll-mt-4">
+              <h2 className="font-serif text-xl font-bold">“{v.region.label}에서는 이런 데도 나오던데?”</h2>
               <p className="mt-1 text-sub">같은 지역 질문에서 더 많은 AI가 언급한 업체입니다. 누르면 이 업체로 다시 올립니다.</p>
               <ul className="mt-3 grid gap-2">
                 {v.alternatives.map((a) => (
                   <li key={a.id} className="flex items-stretch rounded-lg bg-paper">
-                    <Link href={resultPath({ ...caseRef, vendor: a.id }, { play: true })} className="flex min-h-14 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg py-3 pl-4 pr-3 hover:bg-wash">
+                    <Link href={resultPath({ ...caseRef, vendor: vendorKey(a) }, { play: true })} className="flex min-h-14 min-w-0 flex-1 items-center justify-between gap-3 rounded-lg py-3 pl-4 pr-3 hover:bg-wash">
                       <span className="font-semibold">{a.name}</span>
                       <span className="shrink-0 text-sm tabular-nums text-sub">AI {v.surfaces.length}곳 중 {a.aiCount}곳</span>
                     </Link>
@@ -125,6 +138,10 @@ export function Interview({ caseRef, verdict: v, status, sharedWeek, play }: {
             </section>
           )}
           <Share caseRef={caseRef} verdict={v} title={title} />
+          <nav aria-label="이어서 보기" className="mt-6 grid gap-2">
+            <Link href={questionPath(v.category.key, v.region.slug)} className="flex min-h-13 items-center rounded-lg bg-paper px-4 font-semibold hover:bg-wash">{shortRegion(v.region.label)} {v.category.label} 업체 모두 보기</Link>
+            <Link href={brandPath(v.vendor)} className="flex min-h-13 items-center rounded-lg bg-paper px-4 font-semibold hover:bg-wash">{v.vendor.name}, 다른 지역에서는?</Link>
+          </nav>
           <Link href="/check" className="mt-6 flex min-h-14 items-center justify-center rounded-lg border-2 border-ink text-lg font-bold hover:bg-paper">
             {sharedWeek ? "내 업체도 올려 보기" : "다른 기안 올리기"}
           </Link>
@@ -173,7 +190,7 @@ function Changed({ caseRef, verdict: v }: { caseRef: CaseRef; verdict: Verdict }
 
 function Seal({ outcome, animate }: { outcome: Verdict["outcome"]; animate: boolean }) {
   return (
-    <span className={`flex size-20 -rotate-8 items-center justify-center rounded-full border-4 border-seal text-center font-extrabold leading-tight text-seal sm:size-24 ${outcome === "conditional" ? "text-lg sm:text-xl" : "text-2xl sm:text-3xl"} ${animate ? "animate-stamp" : ""}`}>
+    <span className={`flex size-20 -rotate-8 items-center justify-center rounded-full border-4 border-seal seal-ink text-center font-serif font-extrabold leading-tight text-seal sm:size-24 ${outcome === "conditional" ? "text-lg sm:text-xl" : "text-2xl sm:text-3xl"} ${animate ? "animate-stamp" : ""}`}>
       {outcome === "conditional" ? <>조건부<br />승인</> : OUTCOME_LABEL[outcome]}
     </span>
   );
@@ -183,7 +200,7 @@ function QuestionRow({ check: c, source, answered, animate }: { check: Check; so
   return (
     <li className={`border-b border-line px-4 py-5 sm:px-6 ${animate ? "animate-rise" : ""}`}>
       <div className="flex items-start justify-between gap-3">
-        <h2 className="text-lg font-bold leading-7">“{c.question}”</h2>
+        <h2 className="font-serif text-xl font-extrabold leading-7">“{c.question}”</h2>
         {answered && (
           <span className={`shrink-0 rounded border-2 px-2 py-0.5 text-sm font-bold ${INK[c.stamp]} ${animate ? "animate-stamp" : ""}`}>{STAMP_LABEL[c.stamp]}</span>
         )}

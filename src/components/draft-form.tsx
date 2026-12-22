@@ -55,13 +55,13 @@ export function DraftForm({ catalog }: { catalog: Catalog }) {
 
   return (
     <form
-      className="border-2 border-ink bg-paper"
+      className="bg-paper"
       onSubmit={(e) => {
         e.preventDefault();
         if (vendor) startTransition(() => router.push(resultPath({ category, region, vendor }, { play: true })));
       }}
     >
-      <h2 className="border-b-2 border-ink px-5 py-4 text-center text-xl font-bold">우리 회사 업체로 기안 올리기</h2>
+      <h2 className="border-b border-line px-5 py-4 text-center font-serif text-xl font-extrabold">우리 회사 업체로 기안 올리기</h2>
 
       <Choices legend="어떤 업체가 필요하세요?" name="category" value={category} onChange={pickCategory}
         items={catalog.categories.map((c) => ({ value: c.key, label: c.label }))} />

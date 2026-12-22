@@ -51,17 +51,27 @@ function assertWeek(what: string, got: string | undefined, want: string) {
 const bySize = (a: SourceCount, b: SourceCount) =>
   b.answers - a.answers || a.domain.localeCompare(b.domain);
 
+/** 업체 id → 인용 출처 */
+export function compactSources(week: string, graph: RawGraph): Record<string, SourceCount[]> {
+  assertWeek("graph", graph.window.to_week, week);
+  const types = new Map(graph.sources.domains.map((d) => [d.domain, d.type as SourceType]));
+  const found: Record<string, SourceCount[]> = {};
+  for (const l of graph.sources.links) {
+    (found[l.entity_id] ??= []).push({ domain: l.domain, type: types.get(l.domain) ?? "other", answers: l.answers });
+  }
+  for (const list of Object.values(found)) list.sort(bySize);
+  return found;
+}
+
 export function compactCategory(
-  category: string, week: string, history: RawHistory, matrix: RawMatrix, graph: RawGraph,
+  category: string, week: string, history: RawHistory, matrix: RawMatrix, sources: Record<string, SourceCount[]> = {},
 ): CategoryEdition {
   const weeks = history.weeks.map((w) => w.week_start).sort().slice(-WEEKS);
   assertWeek("history", weeks.at(-1), week);
   assertWeek("matrix", matrix.window.to_week, week);
-  assertWeek("graph", graph.window.to_week, week);
 
   const scored = matrix.surfaces.filter((s) => s.role === "scored");
   const surfaces: Surface[] = scored.map((s) => ({ id: s.model_id, name: s.name }));
-  const types = new Map(graph.sources.domains.map((d) => [d.domain, d.type as SourceType]));
 
   const ranks = new Map<string, Map<string, number>>();
   for (const p of history.points) {
@@ -80,10 +90,7 @@ export function compactCategory(
       name: row.name,
       ranks: weeks.map((w) => ranks.get(row.id)?.get(w) ?? null),
       mentions: surfaces.map((s) => cell(row, s.id)?.mentions ?? 0),
-      sources: graph.sources.links
-        .filter((l) => l.entity_id === row.id)
-        .map((l) => ({ domain: l.domain, type: types.get(l.domain) ?? ("other" as const), answers: l.answers }))
-        .sort(bySize),
+      sources: sources[row.id] ?? [],
     }));
 
   const first = matrix.rows[0];

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { summarize, type Gap } from "@/lib/gaps";
 import { catalog, type HomeData } from "@/lib/genrank/load";
-import { resultPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
+import { categoryPath, resultPath, shortRegion, SOURCE, vendorKey, weekLabel } from "@/lib/labels";
 import { genrankCategory } from "@/lib/links";
 import { GenrankLink } from "./genrank-link";
 
@@ -14,9 +14,9 @@ export function Finding({ week, gaps }: Pick<HomeData, "week" | "gaps">) {
   const rows = [...gaps].sort((a, b) => absentIn(b) - absentIn(a));
   const asked = gaps.flatMap((g) => g.regions).reduce((n, r) => n + r.asked, 0);
   return (
-    <section aria-labelledby="finding" className="scroll-mt-4 border-2 border-ink bg-paper">
-      <div className="border-b-2 border-ink px-4 pb-5 pt-4 sm:px-6">
-        <h2 id="finding" className="text-lg font-bold leading-7">AI가 꼽은 전국 1위 업체, 우리 지역을 넣어 물으면?</h2>
+    <section aria-labelledby="finding" className="scroll-mt-4 bg-paper">
+      <div className="border-b border-line px-4 pb-5 pt-4 sm:px-6">
+        <h2 id="finding" className="font-serif text-xl font-extrabold leading-7">AI가 꼽은 전국 1위 업체, 우리 지역을 넣어 물으면?</h2>
         <p className="mt-3 flex items-end gap-3">
           <span className="text-[4.25rem] font-extrabold leading-[0.85] tracking-tighter text-seal tabular-nums sm:text-8xl">{absent}</span>
           <span className="pb-0.5 text-lg font-bold leading-6">곳에서 언급 0번<span className="block font-medium text-sub">지역 {total}곳 가운데</span></span>
@@ -47,7 +47,7 @@ function Row({ gap: g }: { gap: Gap }) {
   const worst = [...g.regions].sort((a, b) => a.said - b.said)[0];
   return (
     <li className="border-b border-line px-4 pt-3 last:border-b-0 sm:px-6">
-      <Link href={resultPath({ category: g.category, region: worst.region, vendor: g.leader.id }, { play: true })} className="block rounded-lg hover:bg-wash">
+      <Link href={resultPath({ category: g.category, region: worst.region, vendor: vendorKey(g.leader) }, { play: true })} className="block rounded-lg hover:bg-wash">
         <span className="flex items-baseline justify-between gap-3">
           <span className="min-w-0"><span className="text-sm text-sub">{label} 전국 1위</span><span className="block font-bold leading-6">{g.leader.name}</span></span>
           <span className={`shrink-0 text-sm font-bold tabular-nums ${absent ? "text-seal" : "text-sub"}`}>{absent ? `${absent}곳에서 0번` : "모든 지역에서 언급"}</span>
@@ -61,7 +61,7 @@ function Row({ gap: g }: { gap: Gap }) {
           ))}
         </span>
       </Link>
-      <GenrankLink href={genrankCategory(g.category)}>{label} 전국 순위</GenrankLink>
+      <span className="flex gap-x-5"><Link href={categoryPath(g.category)} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">{label} 지역별로 보기</Link><GenrankLink href={genrankCategory(g.category)}>전국 순위</GenrankLink></span>
     </li>
   );
 }

@@ -152,14 +152,14 @@ export function regionalMentions(edition: RegionEdition, nationalId: string): nu
 }
 
 export function judge(
-  category: CategoryEdition, region: RegionEdition, vendorId: string,
+  category: CategoryEdition, region: RegionEdition, vendorKey: string,
   labels: { category: string; region: string },
 ): Verdict | null {
   if (category.week !== region.week || category.category !== region.category) {
     throw new Error("측정 주나 업종이 다른 자료를 함께 판정할 수 없습니다.");
   }
-  const regional = region.vendors.find((v) => v.id === vendorId);
-  const national = category.vendors.find((v) => v.id === (regional?.nationalId ?? vendorId));
+  const regional = region.vendors.find((v) => v.id === vendorKey || v.slug === vendorKey);
+  const national = category.vendors.find((v) => (regional?.nationalId ? v.id === regional.nationalId : v.id === vendorKey || v.slug === vendorKey));
 
   let checks: Check[];
   let vendor: Verdict["vendor"];

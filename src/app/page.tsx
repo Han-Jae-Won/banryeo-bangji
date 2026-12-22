@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BossGame, type Challenge } from "@/components/boss-game";
 import { Finding } from "@/components/finding";
+import { Folder } from "@/components/paper";
+import { QuickCheck } from "@/components/quick-check";
+import { SavedDrafts } from "@/components/saved-drafts";
+import { Weekly } from "@/components/weekly";
 import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
 import { summarize } from "@/lib/gaps";
-import { loadHome, snapshotHome, type HomeData } from "@/lib/genrank/load";
+import { catalog, loadHome, snapshotHome, type HomeData } from "@/lib/genrank/load";
 import { weekName } from "@/lib/labels";
 
 type Search = PageProps<"/">["searchParams"];
@@ -37,20 +40,20 @@ export async function generateMetadata({ searchParams }: PageProps<"/">): Promis
 
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
-      <div className="lg:pt-4">
-        <h1 className="text-[2rem] font-extrabold leading-[1.2] tracking-tight sm:text-5xl">오늘은 당신이 부장입니다</h1>
-        <Suspense fallback={<Lead home={snapshotHome()} />}><LiveLead /></Suspense>
+    <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
+      <div>
+        <h1 className="mb-4 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mt-4">이 업체로 올리면 부장님이 도장 찍을까?</h1>
+        <Suspense fallback={<QuickCheck catalog={catalog} gaps={snapshotHome().gaps} />}><LiveCheck /></Suspense>
+        <SavedDrafts />
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+        <h2 className="font-serif text-2xl font-extrabold leading-tight">이번엔 당신이 부장입니다</h2>
+        <Suspense fallback={<Lead home={snapshotHome()} />}><LiveLead /></Suspense>
         <Suspense fallback={<Desk />}><Game search={searchParams} /></Suspense>
       </div>
-      <div className="mt-4 lg:mt-2">
+      <div className="grid content-start gap-7">
+        <Suspense fallback={<Weekly {...snapshotHome()} />}><LiveWeekly /></Suspense>
         <Suspense fallback={<Finding {...snapshotHome()} />}><LiveFinding /></Suspense>
-        <Link href="/check" className="mt-5 flex min-h-16 items-center justify-between gap-3 rounded-lg bg-ink px-5 py-3 text-white hover:bg-[#333d4b]">
-          <span><span className="block text-lg font-bold">진짜 우리 회사 기안도 점검하기</span><span className="block text-sm opacity-90">막힐 질문과 선정 사유서를 바로 받습니다</span></span>
-          <span aria-hidden className="text-2xl">›</span>
-        </Link>
       </div>
     </div>
   );
@@ -59,15 +62,25 @@ export default function Home({ searchParams }: PageProps<"/">) {
 function Lead({ home }: { home: HomeData }) {
   const { total, absent } = summarize(home.gaps);
   return (
-    <p className="mt-3 max-w-[36rem] leading-7 sm:text-lg sm:leading-8">
-      AI가 전국 1위로 꼽은 업체도 <a href="#finding" className="font-bold text-seal underline decoration-seal/40 underline-offset-4">지역 {total}곳 중 {absent}곳에서는 한 번도 안 나옵니다.</a> 직원이 AI만 믿고 올린 기안, 승인할까요?
+    <p className="mb-3 mt-2 leading-7">
+      AI 전국 1위도 <a href="#finding" className="font-bold text-seal underline decoration-seal/40 underline-offset-4">지역 {total}곳 중 {absent}곳에서는 한 번도 안 나옵니다.</a> 직원이 AI만 믿고 올린 기안, 가려낼 수 있을까요?
     </p>
   );
+}
+
+async function LiveCheck() {
+  await connection();
+  return <QuickCheck catalog={catalog} gaps={(await loadHome()).gaps} />;
 }
 
 async function LiveLead() {
   await connection();
   return <Lead home={await loadHome()} />;
+}
+
+async function LiveWeekly() {
+  await connection();
+  return <Weekly {...await loadHome()} />;
 }
 
 async function LiveFinding() {
@@ -96,10 +109,10 @@ async function Game({ search }: { search: Search }) {
 
 function Desk() {
   return (
-    <div role="status" className="border-2 border-ink bg-paper px-4 pb-6 pt-3">
+    <div role="status"><Folder><div className="px-4 pb-6 pt-4">
       <p className="font-bold">직원이 기안을 가져오는 중입니다</p>
-      <div className="mt-6 h-8 w-2/3 animate-pulse rounded bg-wash" /><div className="mt-5 h-16 animate-pulse rounded bg-wash" />
+      <div className="mt-6 h-8 w-2/3 animate-pulse bg-wash" /><div className="mt-5 h-16 animate-pulse bg-wash" />
       <div className="mt-24 grid grid-cols-2 gap-3"><div className="h-16 rounded-lg bg-wash" /><div className="h-16 rounded-lg bg-wash" /></div>
-    </div>
+    </div></Folder></div>
   );
 }

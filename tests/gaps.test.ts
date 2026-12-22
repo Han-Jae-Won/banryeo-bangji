@@ -30,9 +30,9 @@ describe("전국 1위와 지역 답변의 차이", () => {
   it("답변이 없는 지역은 '나오지 않음'으로 세지 않는다", () => {
     const local = { id: "x", slug: null, name: "x", aiCount: 1, nationalTop: false };
     expect(summarize([{ category: "c", leader: { id: "a", slug: null, name: "a" }, regions: [
-      { region: "r1", asked: 0, said: 0, local: null },
-      { region: "r2", asked: 24, said: 0, local },
-      { region: "r3", asked: 24, said: 2, local: { ...local, nationalTop: true } },
+      { region: "r1", asked: 0, said: 0, aiCount: 0, local: null },
+      { region: "r2", asked: 24, said: 0, aiCount: 0, local },
+      { region: "r3", asked: 24, said: 2, aiCount: 2, local: { ...local, nationalTop: true } },
     ] }])).toEqual({ total: 2, absent: 1, unknown: 1 });
   });
 });

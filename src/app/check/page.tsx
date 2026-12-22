@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CheckPage() {
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-[2rem] font-extrabold leading-[1.2] tracking-tight sm:text-4xl">부장님이 반려하기 전에, 먼저 반려당해 보세요</h1>
+      <h1 className="font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">부장님이 반려하기 전에, 먼저 반려당해 보세요</h1>
       <p className="mb-6 mt-3 leading-7 text-sub sm:text-lg">결재에 올릴 업체를 고르면 막힐 질문 네 가지와 근거, 붙여 넣을 선정 사유서를 드립니다.</p>
       <SavedDrafts />
       <DraftForm catalog={catalog} />

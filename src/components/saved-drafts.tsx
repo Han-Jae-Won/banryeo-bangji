@@ -10,8 +10,8 @@ export function SavedDrafts() {
   const drafts = useSyncExternalStore(subscribeDrafts, readDrafts, noDrafts);
   if (drafts.length === 0) return null;
   return (
-    <div className="mb-6">
-      <h2 className="font-bold">결재 기다리는 기안</h2>
+    <div className="mb-6 mt-5">
+      <h2 className="font-serif text-xl font-extrabold">결재 기다리는 기안</h2>
       <p className="mt-1 text-sm leading-6 text-sub">측정은 매주 일요일에 새로 합니다. 다시 열면 지난 판정이 뒤집혔는지 알려 드립니다.</p>
       <ul className="mt-3 grid gap-2">
         {drafts.map((d) => (

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import "server-only";
 import { cacheLife } from "next/cache";
 import catalogJson from "@/data/catalog.json";
@@ -5,12 +6,14 @@ import linksJson from "@/data/links.json";
 import snapshotJson from "@/data/snapshot.json";
 import { genrank, GenRankError, type FailureReason } from "./client";
 import {
-  compactCategory, compactRegion, EditionMismatch,
+  compactCategory, compactRegion, compactSources, EditionMismatch,
   type RawGraph, type RawHistory, type RawMatrix, type RawQuestionResult,
 } from "./compact";
 import { buildDrafts, type Draft } from "../boss";
 import { findGap, type Gap } from "../gaps";
-import type { Catalog, CategoryEdition, RegionEdition } from "./types";
+import { leafOf } from "../labels";
+import { findMoves, type Move } from "../moves";
+import type { Catalog, CategoryEdition, RegionEdition, SourceCount } from "./types";
 
 export const catalog: Catalog = catalogJson;
 const snapshot = snapshotJson as unknown as { week: string; categories: CategoryEdition[]; regions: RegionEdition[] };
@@ -55,30 +58,37 @@ async function currentWeek(): Promise<Result<string>> {
   return result;
 }
 
-async function liveCategory(key: string, week: string): Promise<Result<CategoryEdition>> {
+/** 한 업종의 한 측정 주: 전국 순위와 모든 지역 답변. 모든 화면이 이 묶음을 함께 쓴다. */
+export interface Edition { category: CategoryEdition; regions: RegionEdition[] }
+
+/** 지역 질문은 한 번에 묶어 받아 업종당 3회만 부른다. */
+async function liveEdition(key: string, week: string): Promise<Result<Edition>> {
   "use cache: remote";
   const result = await attempt(async () => {
-    const [history, matrix, graph] = await Promise.all([
+    const slugs = catalog.categories.find((c) => c.key === key)!.regions;
+    const [history, matrix, { results }] = await Promise.all([
       genrank<RawHistory>(`/categories/${key}/history`, { weeks: 4, top: 20 }),
       genrank<RawMatrix>(`/categories/${key}/matrix`, { limit: 20 }),
-      genrank<RawGraph>(`/categories/${key}/graph`, { nodes: 20, domains: 30 }),
+      genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: slugs.map((r) => `${key}--${r}`).join(",") }),
     ]);
-    return compactCategory(key, week, history, matrix, graph);
+    const category = compactCategory(key, week, history, matrix);
+    const regions = slugs.map((region) => {
+      const raw = results.find((r) => r.question.slug === `${key}--${region}`);
+      if (!raw) throw new GenRankError("upstream", `지역 결과 없음: ${key}--${region}`);
+      return compactRegion(key, region, week, raw, linksJson, category.vendors);
+    });
+    return { category, regions };
   });
   if (result.ok) cacheLife(EDITION);
   else cacheLife(FAILURE);
   return result;
 }
 
-async function liveRegion(key: string, region: string, week: string): Promise<Result<RegionEdition>> {
+/** 전국 업체의 인용 출처. 기안 판정에만 필요해 따로 받는다. */
+async function liveSources(key: string, week: string): Promise<Result<Record<string, SourceCount[]>>> {
   "use cache: remote";
-  const category = await liveCategory(key, week);
-  const result = category.ok
-    ? await attempt(async () => {
-        const raw = await genrank<RawQuestionResult>(`/questions/${key}--${region}/results`, { week });
-        return compactRegion(key, region, week, raw, linksJson, category.data.vendors);
-      })
-    : category;
+  const result = await attempt(async () =>
+    compactSources(week, await genrank<RawGraph>(`/categories/${key}/graph`, { nodes: 20, domains: 30 })));
   if (result.ok) cacheLife(EDITION);
   else cacheLife(FAILURE);
   return result;
@@ -104,67 +114,66 @@ export async function loadCase(category: string, region: string): Promise<CaseDa
   const week = await currentWeek();
   let reason: FailureReason;
   if (week.ok) {
-    const [c, r] = await Promise.all([liveCategory(category, week.data), liveRegion(category, region, week.data)]);
-    if (c.ok && r.ok) return { category: c.data, region: r.data, status: { source: "live", week: week.data } };
-    reason = !c.ok ? c.reason : !r.ok ? r.reason : "upstream";
+    const [edition, sources] = await Promise.all([liveEdition(category, week.data), liveSources(category, week.data)]);
+    if (edition.ok && sources.ok) {
+      const { category: c, regions } = edition.data;
+      return {
+        category: { ...c, vendors: c.vendors.map((v) => ({ ...v, sources: sources.data[v.id] ?? [] })) },
+        region: regions.find((r) => r.region === region)!,
+        status: { source: "live", week: week.data },
+      };
+    }
+    reason = !edition.ok ? edition.reason : !sources.ok ? sources.reason : "upstream";
   } else {
     reason = week.reason;
   }
 
-  const c = snapshot.categories.find((x) => x.category === category);
-  const r = snapshot.regions.find((x) => x.category === category && x.region === region);
-  if (!c || !r) throw new Error(`스냅샷에 없는 조합입니다: ${category}, ${region}`);
-  return { category: c, region: r, status: { source: "snapshot", week: snapshot.week, reason } };
+  const saved = snapshotEdition(category);
+  return { category: saved.category, region: saved.regions.find((r) => r.region === region)!, status: { source: "snapshot", week: snapshot.week, reason } };
 }
 
-/** 첫 화면에 필요한 자료: 전국 1위와 지역의 차이, 부장 체험에 쓸 기안 후보 */
-interface Desk { gap: Gap; drafts: Draft[] }
+const snapshotEdition = (key: string): Edition => ({
+  category: snapshot.categories.find((c) => c.category === key)!,
+  regions: snapshot.regions.filter((r) => r.category === key),
+});
 
-function desk(category: CategoryEdition, regions: RegionEdition[]): Desk {
-  const label = catalog.categories.find((c) => c.key === category.category)!.label;
-  return {
-    gap: findGap(category.category, category.vendors, regions),
-    drafts: buildDrafts(category, regions, { category: label, region: (slug) => catalog.regions[slug] }),
-  };
+/** 업종 하나의 전국 순위와 지역 답변. 업종·질문 페이지에서 쓴다. */
+export async function loadEdition(key: string): Promise<Edition & { week: string }> {
+  const week = await currentWeek();
+  const live = week.ok ? await liveEdition(key, week.data) : null;
+  return week.ok && live?.ok ? { ...live.data, week: week.data } : { ...snapshotEdition(key), week: snapshot.week };
 }
 
-/** 지역 질문은 한 번에 묶어 받아 업종당 3회만 부른다. */
-async function liveDesk(key: string, week: string): Promise<Result<Desk>> {
-  "use cache: remote";
-  const result = await attempt(async () => {
-    const regions = catalog.categories.find((c) => c.key === key)!.regions;
-    const [history, matrix, { results }] = await Promise.all([
-      genrank<RawHistory>(`/categories/${key}/history`, { weeks: 4, top: 20 }),
-      genrank<RawMatrix>(`/categories/${key}/matrix`, { limit: 20 }),
-      genrank<{ results: RawQuestionResult[] }>("/questions/results", { slugs: regions.map((r) => `${key}--${r}`).join(",") }),
-    ]);
-    // 첫 화면은 출처를 쓰지 않으므로 graph는 부르지 않는다.
-    const category = compactCategory(key, week, history, matrix, { window: { to_week: week }, sources: { domains: [], links: [] } });
-    return desk(category, regions.map((region) => {
-      const raw = results.find((r) => r.question.slug === `${key}--${region}`);
-      if (!raw) throw new GenRankError("upstream", `지역 결과 없음: ${key}--${region}`);
-      return compactRegion(key, region, week, raw, linksJson, category.vendors);
-    }));
-  });
-  if (result.ok) cacheLife(EDITION);
-  else cacheLife(FAILURE);
-  return result;
-}
+export interface Editions { week: string; editions: Edition[] }
 
-export interface HomeData { week: string; source: "live" | "snapshot"; gaps: Gap[]; drafts: Draft[] }
-
-const home = (week: string, source: HomeData["source"], desks: Desk[]): HomeData =>
-  ({ week, source, gaps: desks.map((d) => d.gap), drafts: desks.flatMap((d) => d.drafts) });
-
-export function snapshotHome(): HomeData {
-  return home(snapshot.week, "snapshot", snapshot.categories.map((c) => desk(c, snapshot.regions.filter((r) => r.category === c.category))));
-}
+export const snapshotEditions = (): Editions => ({ week: snapshot.week, editions: catalog.categories.map((c) => snapshotEdition(c.key)) });
 
 /** 여덟 업종이 모두 같은 측정 주일 때만 실시간 값을 쓴다. 하나라도 빠지면 스냅샷 전체로 돌아간다. */
-export async function loadHome(): Promise<HomeData> {
+export async function loadEditions(): Promise<Editions> {
   const week = await currentWeek();
-  if (!week.ok) return snapshotHome();
-  const all = await Promise.all(catalog.categories.map((c) => liveDesk(c.key, week.data)));
-  const desks = all.flatMap((r) => (r.ok ? [r.data] : []));
-  return desks.length === all.length ? home(week.data, "live", desks) : snapshotHome();
+  if (!week.ok) return snapshotEditions();
+  const all = await Promise.all(catalog.categories.map((c) => liveEdition(c.key, week.data)));
+  const editions = all.flatMap((r) => (r.ok ? [r.data] : []));
+  return editions.length === all.length ? { week: week.data, editions } : snapshotEditions();
 }
+
+/** 첫 화면: 전국 1위와 지역의 차이, 부장 체험 기안 후보, 지난주와 달라진 순위 */
+export interface HomeData { week: string; gaps: Gap[]; drafts: Draft[]; moves: Move[] }
+
+function toHome({ week, editions }: Editions): HomeData {
+  return {
+    week,
+    gaps: editions.map((e) => findGap(e.category.category, e.category.vendors, e.regions)),
+    drafts: editions.flatMap((e) => buildDrafts(e.category, e.regions, {
+      category: categoryLabel(e.category.category), region: (slug) => catalog.regions[slug],
+    })),
+    moves: findMoves(editions.map((e) => e.category)),
+  };
+}
+export const snapshotHome = () => toHome(snapshotEditions());
+/** 한 요청 안에서는 한 번만 계산한다. */
+export const loadHome = cache(async () => toHome(await loadEditions()));
+
+export const categoryLabel = (key: string) => catalog.categories.find((c) => c.key === key)!.label;
+/** 주소의 "pest-control"을 GenRank 업종 key로 되돌린다. */
+export const categoryFromLeaf = (leaf: string) => catalog.categories.find((c) => leafOf(c.key) === leaf);

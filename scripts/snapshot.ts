@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  compactCategory, compactRegion, normalizeName,
+  compactCategory, compactRegion, compactSources, normalizeName,
   isBranchName, type RawGraph, type RawHistory, type RawMatrix, type RawQuestionResult,
 } from "../src/lib/genrank/compact.ts";
 import type { Catalog, CategoryEdition, RegionEdition } from "../src/lib/genrank/types.ts";
@@ -90,7 +90,7 @@ for (const c of catalog.categories) {
   const history = await get<RawHistory>(`/categories/${c.key}/history`, { weeks: 4, top: 20 });
   const matrix = await get<RawMatrix>(`/categories/${c.key}/matrix`, { limit: 20 });
   const graph = await get<RawGraph>(`/categories/${c.key}/graph`, { nodes: 20, domains: 30 });
-  const edition = compactCategory(c.key, week, history, matrix, graph);
+  const edition = compactCategory(c.key, week, history, matrix, compactSources(week, graph));
   categories.push(edition);
 
   const { results } = await get<{ results: RawQuestionResult[] }>("/questions/results", {

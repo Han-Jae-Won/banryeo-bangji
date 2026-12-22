@@ -1,5 +1,5 @@
 import type { Surface } from "./genrank/types.ts";
-import type { Outcome, Stamp } from "./verdict/types.ts";
+import type { Outcome, QuestionId, Stamp } from "./verdict/types.ts";
 
 const SURFACES: Record<string, string> = {
   "serpapi/naver-ai-overview": "네이버 AI 브리핑",
@@ -39,12 +39,37 @@ export function weekName(week: string): string {
   return `${m}월 ${d}일 주`;
 }
 
-export interface CaseRef { category: string; region: string; vendor: string }
+/** 다음 측정이 시작되는 일요일. "12월 27일 일요일" */
+export function nextMeasure(week: string): string {
+  const d = new Date(`${week}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 7);
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 일요일`;
+}
 
-/** 공유 링크에는 기안 조건과 측정 주만 담는다. */
-export function resultPath(c: CaseRef, extra: { week?: string; play?: boolean } = {}): string {
-  const q = new URLSearchParams({ c: c.category, r: c.region, v: c.vendor });
+/** 주소에 쓰는 짧은 업종 이름. "services-home-pest-control" → "pest-control" */
+export const leafOf = (key: string) => key.split("-").slice(2).join("-");
+
+/** vendor는 GenRank slug 또는 id */
+export interface CaseRef { category: string; region: string; vendor: string }
+export const vendorKey = (v: { id: string; slug: string | null }) => v.slug ?? v.id;
+
+/** 업종, 질문, 기안, 브랜드마다 고유한 주소를 갖는다. */
+export const categoryPath = (category: string) => `/c/${leafOf(category)}`;
+export const questionPath = (category: string, region: string) => `${categoryPath(category)}/${region}`;
+export const brandPath = (v: { id: string; slug: string | null }) => `/b/${encodeURIComponent(vendorKey(v))}`;
+
+export type Sign = "approve" | `reject-${QuestionId}`;
+export function parseSign(raw: string): Sign | null {
+  return /^(approve|reject-(trend|agreement|region|sources))$/.test(raw) ? (raw as Sign) : null;
+}
+
+/** play: 질문을 하나씩 보여 준다. ask: 부장님께 결재를 요청한다. sign: 부장님이 찍은 결과. */
+export function resultPath(c: CaseRef, extra: { week?: string; play?: boolean; ask?: boolean; sign?: Sign } = {}): string {
+  const q = new URLSearchParams();
   if (extra.week) q.set("w", extra.week);
   if (extra.play) q.set("play", "1");
-  return `/result?${q}`;
+  if (extra.ask) q.set("ask", "1");
+  if (extra.sign) q.set("sign", extra.sign);
+  const path = `${questionPath(c.category, c.region)}/${encodeURIComponent(c.vendor)}`;
+  return q.size ? `${path}?${q}` : path;
 }

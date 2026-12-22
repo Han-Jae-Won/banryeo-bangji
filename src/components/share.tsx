@@ -9,7 +9,7 @@ import type { Verdict } from "@/lib/verdict/types";
 export function Share({ caseRef, verdict: v, title }: { caseRef: CaseRef; verdict: Verdict; title: string }) {
   const [notice, setNotice] = useState("");
   const memo = buildMemo(v);
-  const card = `/api/card?${new URLSearchParams({ c: caseRef.category, r: caseRef.region, v: caseRef.vendor, w: v.week })}`;
+  const card = `/api/card?${new URLSearchParams({ c: caseRef.category, r: caseRef.region, v: v.vendor.id, w: v.week })}`;
   const path = resultPath(caseRef, { week: v.week });
   const text = `${v.vendor.name} 올렸더니 부장님 판정은 ${OUTCOME_LABEL[v.outcome]}. 너희 회사 업체도 올려 봐. (GenRank.com 데이터 기준)`;
 
@@ -37,8 +37,8 @@ export function Share({ caseRef, verdict: v, title }: { caseRef: CaseRef; verdic
 
   return (
     <>
-      <section className="mt-6 border-2 border-ink bg-paper">
-        <h2 className="border-b border-line px-4 py-4 text-lg font-bold sm:px-6">결재에 붙일 선정 사유서</h2>
+      <section className="mt-6 bg-paper">
+        <h2 className="border-b border-line px-4 py-4 font-serif text-xl font-extrabold sm:px-6">결재에 붙일 선정 사유서</h2>
         <pre className="max-h-80 overflow-y-auto whitespace-pre-wrap px-4 py-4 font-sans leading-7 sm:px-6" tabIndex={0}>{memo}</pre>
         <div className="grid gap-2 border-t border-line p-4 sm:grid-cols-2 sm:px-6">
           <button type="button" onClick={() => copy(memo, "사유서를 복사했습니다. 결재 문서에 붙여 넣으세요.")} className="min-h-12 rounded-lg bg-ink font-bold text-white hover:bg-[#333d4b]">사유서 복사</button>
@@ -52,7 +52,7 @@ export function Share({ caseRef, verdict: v, title }: { caseRef: CaseRef; verdic
       </section>
 
       <section className="mt-6">
-        <h2 className="text-lg font-bold">동료에게 결재 결과 보내기</h2>
+        <h2 className="font-serif text-xl font-extrabold">동료에게 결재 결과 보내기</h2>
         {/* 카드는 서버가 그린 이미지라 화면과 공유물이 같은 숫자를 쓴다. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={card} width={1080} height={1080} loading="lazy" alt={`${title} 결재 결과 카드: ${OUTCOME_LABEL[v.outcome]}`} className="mt-3 h-auto w-full bg-paper" />

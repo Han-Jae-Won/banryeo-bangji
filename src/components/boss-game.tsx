@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { APPROVE_AT, encodeStamps, gradeBoss, type Draft, type Stamp as Mark } from "@/lib/boss";
-import { DISCLAIMER, resultPath, SOURCE, weekLabel, weekName } from "@/lib/labels";
+import { DISCLAIMER, resultPath, SOURCE, vendorKey, weekLabel, weekName } from "@/lib/labels";
 import { genrankBrand, genrankQuestion } from "@/lib/links";
 import { GenrankLink } from "./genrank-link";
+import { Folder } from "./paper";
 import { Stamp } from "./seal";
 
 export interface Challenge { correct: number; title: string }
@@ -39,7 +40,7 @@ export function BossGame({ set, no, week, challenge }: { set: Draft[]; no: numbe
   }
 
   return (
-    <section ref={top} tabIndex={-1} aria-label="부장 체험" className="scroll-mt-3 border-2 border-ink bg-paper outline-none">
+    <section ref={top} tabIndex={-1} aria-label="부장 체험" className="scroll-mt-3 outline-none"><Folder>
       <div className="flex min-h-12 items-center justify-between border-b-2 border-ink px-4 sm:px-6">
         <p className="font-bold">{over ? "결재 끝" : `결재할 기안 ${at + 1}/${set.length}`}</p>
         <p className="flex gap-1.5" aria-label={`맞힌 기안 ${marks.filter((m, i) => m === set[i].answer).length}건`}>
@@ -55,7 +56,7 @@ export function BossGame({ set, no, week, challenge }: { set: Draft[]; no: numbe
         <strong className="font-semibold text-ink">{weekLabel(week)} · {SOURCE}</strong>
         {(over || showing) && <><br />{DISCLAIMER}</>}
       </p>
-    </section>
+    </Folder></section>
   );
 }
 
@@ -68,7 +69,7 @@ function Case({ draft: d, mark, clue, onClue, onStamp, onNext, last }: {
     <div>
       <div className="relative px-4 pb-4 pt-4 sm:px-6">
         <p className="text-sm text-sub">{d.region.label} {d.category.label} 업체 선정</p>
-        <h2 className={`mt-0.5 pr-20 font-extrabold leading-tight tracking-tight sm:text-3xl ${d.vendor.name.length > 9 ? "text-[1.3125rem]" : "text-[1.75rem]"}`}>{d.vendor.name}</h2>
+        <h2 className={`mt-0.5 pr-20 font-serif font-extrabold leading-tight sm:text-3xl ${d.vendor.name.length > 9 ? "text-[1.3125rem]" : "text-[1.75rem]"}`}>{d.vendor.name}</h2>
         <p className="mt-3 border-l-4 border-ink pl-3 leading-7"><span className="text-sm text-sub">직원의 선정 사유</span><br /><span className="text-lg font-semibold">“{d.pitch}”</span></p>
         {mark && <Stamp kind={mark} animate className="absolute right-3 top-3 bg-paper/80 sm:right-6" />}
       </div>
@@ -152,7 +153,7 @@ function Result({ set, marks, no, week, challenge, onRetry }: {
   return (
     <div className="px-4 py-5 sm:px-6">
       <p className="text-sub">{set.length}건 중 {r.correct}건을 맞힌 당신은</p>
-      <h2 className="mt-1 text-4xl font-extrabold tracking-tight">{r.title}</h2>
+      <h2 className="mt-1 font-serif text-4xl font-extrabold">{r.title}</h2>
       <p className="mt-2 leading-7">{r.line}</p>
       {challenge && (
         <p className="mt-3 rounded-lg bg-ink px-4 py-3 font-semibold leading-6 text-white">
@@ -162,7 +163,7 @@ function Result({ set, marks, no, week, challenge, onRetry }: {
       <ul className="mt-4 border-t border-line">
         {set.map((d, i) => (
           <li key={i} className="border-b border-line">
-            <Link href={resultPath({ category: d.category.key, region: d.region.slug, vendor: d.vendor.id })} className="flex min-h-14 items-center justify-between gap-3 py-2 hover:bg-wash">
+            <Link href={resultPath({ category: d.category.key, region: d.region.slug, vendor: vendorKey(d.vendor) })} className="flex min-h-14 items-center justify-between gap-3 py-2 hover:bg-wash">
               <span className="min-w-0"><span className="block font-semibold leading-6">{d.vendor.name}</span><span className="block text-sm text-sub">{d.region.label} {d.category.label}, {d.asked}번 중 {d.said}번</span></span>
               <span className={`shrink-0 text-sm font-bold ${marks[i] === d.answer ? "text-pass" : "text-seal"}`}>{marks[i] === d.answer ? "맞음" : "틀림"} ›</span>
             </Link>

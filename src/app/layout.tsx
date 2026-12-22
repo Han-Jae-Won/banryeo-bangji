@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DISCLAIMER } from "@/lib/labels";
+import { catalog } from "@/lib/genrank/load";
+import { categoryPath, DISCLAIMER } from "@/lib/labels";
 import { SITE_URL } from "@/lib/site";
+import "@fontsource/nanum-myeongjo/800.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
@@ -19,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 pt-2">
-          <Link href="/" className="inline-flex min-h-11 items-center text-lg font-extrabold tracking-tight">반려방지</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center font-serif text-xl font-extrabold">반려방지</Link>
           <Link href="/check" className="inline-flex min-h-11 items-center font-semibold underline decoration-line underline-offset-4 hover:decoration-ink">우리 회사 기안 점검</Link>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-12 pt-2">{children}</main>
@@ -29,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {" "}지표와 판정은 반려방지 자체 계산이며 GenRank의 발표가 아닙니다.
           </p>
           <p>{DISCLAIMER}</p>
+          <nav aria-label="업종별 점검" className="mt-3 flex flex-wrap gap-x-4">
+            {catalog.categories.map((c) => <Link key={c.key} href={categoryPath(c.key)} className="inline-flex min-h-11 items-center underline underline-offset-4">{c.label}</Link>)}
+          </nav>
         </footer>
       </body>
     </html>

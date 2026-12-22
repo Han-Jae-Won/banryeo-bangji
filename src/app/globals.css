@@ -10,7 +10,10 @@
   --color-seal: #c81e2c;
   --color-pass: #1553b7;
   --color-fix: #8a5200;
+  /* 비닐 결재판 */
+  --color-folder: #1f4a3d;
   --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
   --animate-stamp: stamp 260ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
   --animate-rise: rise 240ms ease-out both;
 
@@ -20,6 +23,11 @@
   @keyframes rise {
     from { opacity: 0; transform: translateY(8px); }
   }
+}
+
+/* 인주가 고르게 묻지 않은 자국 */
+.seal-ink {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.7'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 :root { color-scheme: light; }
