@@ -4,7 +4,7 @@ import { catalog, loadAnswers, loadHome, snapshotAnswers, snapshotFacts, type An
 import { byVendor } from "./phones";
 import type { Paper } from "./answers/extract";
 import { ITEMS, type QuoteItem } from "./quotes/items";
-import { marketOf, mid } from "./quotes/quotes";
+import { marketOf, mid, vatOf, type Quote } from "./quotes/quotes";
 
 export interface PriceRow {
   item: QuoteItem;
@@ -14,7 +14,7 @@ export interface PriceRow {
   /** 저장해 둔 주보다 가운데 값이 얼마나 달라졌는지. 같은 주면 null */
   moved: number | null;
 }
-export interface Board { week: string; baseWeek: string; status: DataStatus; rows: PriceRow[]; phones: { vendors: number; agreed: number }; papers: Paper[] }
+export interface Board { week: string; baseWeek: string; status: DataStatus; rows: PriceRow[]; phones: { vendors: number; agreed: number }; papers: Paper[]; vat: { total: number; said: Quote[] } }
 
 function toBoard(all: Answers[]): Board {
   const base = catalog.categories.map((c) => snapshotAnswers(c.key));
@@ -30,8 +30,10 @@ function toBoard(all: Answers[]): Board {
   // 저장본에는 010 번호가 빠져 있어, 하나라도 저장본이면 미리 세어 둔 수를 쓴다.
   const live = all.every((a) => a.status.source === "live");
   const vendors = live ? all.flatMap((a) => byVendor(a.phones)) : null;
+  // 배관 추가금 같은 곁다리 값은 빼고, 견적 12종의 값만 본다.
+  const values = all.flatMap((a) => a.quotes).filter((q) => ITEMS.some((i) => i.slug === q.item));
   return {
-    week, status, rows, baseWeek: base[0].week,
+    week, status, rows, vat: { total: values.length, said: values.filter((q) => vatOf(q.text)) }, baseWeek: base[0].week,
     phones: vendors ? { vendors: vendors.length, agreed: vendors.filter((v) => v.phones[0].models.length > 1).length } : snapshotFacts,
     papers: (live ? all : base).flatMap((a) => a.papers),
   };

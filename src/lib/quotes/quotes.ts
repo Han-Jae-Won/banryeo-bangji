@@ -120,3 +120,9 @@ export function quoteMemo(item: QuoteItem, m: Market, v: PriceVerdict, total: nu
     `측정 주 ${week}, 출처: GenRank.com. 범위는 AI 답변 문장에서 반려방지가 계산한 값이며 검증된 시세가 아님`,
   ].join("\n");
 }
+
+/** 값이 적힌 문장이 부가세를 어떻게 밝혔는지. "부가세 포함 여부를 확인하세요"는 밝힌 것이 아니다. */
+export function vatOf(text: string): "별도" | "포함" | null {
+  const m = text.match(/(?:부가세|부가가치세|VAT)[^.]{0,14}?(별도|포함(?! ?여부))/i);
+  return m ? (m[1] as "별도" | "포함") : null;
+}

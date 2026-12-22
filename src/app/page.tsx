@@ -9,6 +9,7 @@ import { Folder } from "@/components/paper";
 import { PriceBoard, RawFinding } from "@/components/price-board";
 import { QuickCheck } from "@/components/quick-check";
 import { PaperFinding } from "@/components/paper-finding";
+import { VatFinding } from "@/components/vat-finding";
 import { QuoteBox } from "@/components/quote-box";
 import { QuoteDesk } from "@/components/quote-desk";
 import { SavedDrafts } from "@/components/saved-drafts";
@@ -65,7 +66,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <QuoteBox regions={catalog.regions} />
         <Contracts />
         <SavedDrafts />
-        <Suspense fallback={<PaperFinding {...snapshotBoard()} />}><LivePapers /></Suspense>
+        <Suspense fallback={<><VatFinding {...snapshotBoard()} /><PaperFinding {...snapshotBoard()} /></>}><LivePapers /></Suspense>
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <h2 className="font-serif text-2xl font-extrabold leading-tight">이번엔 당신이 부장입니다</h2>
@@ -100,7 +101,8 @@ async function LiveCheck() {
 
 async function LivePapers() {
   await connection();
-  return <PaperFinding {...await loadBoard()} />;
+  const board = await loadBoard();
+  return <><VatFinding {...board} /><PaperFinding {...board} /></>;
 }
 
 async function LiveBoard() {

@@ -10,6 +10,7 @@ import { findAmounts, type PriceLine } from "@/lib/answers/extract";
 import { byVendor, judgePhones, phonesOf, samePlace } from "@/lib/phones";
 import { ITEMS, itemOf } from "@/lib/quotes/items";
 import { judgePrice, marketOf, parseMoney, parseQty, pickEvidence, quoteMemo, range, readQuotes, vendorMessage, won, type Quote } from "@/lib/quotes/quotes";
+import { vatOf } from "@/lib/quotes/quotes";
 
 const line = (text: string, region: string | null = null): PriceLine => ({ model: "a", question: "q", region, text, amounts: findAmounts(text) });
 const read = (category: string, text: string) => readQuotes(category, [line(text)]).map((q) => [q.item, q.low, q.high]);
@@ -119,4 +120,11 @@ describe("전화번호", () => {
   });
   it("업체마다 한 번씩만 나온다", () => expect(byVendor([p("a", "1"), p("b", "1", "2")])).toHaveLength(1));
   it("지점 이름이 붙어도 같은 곳으로 본다", () => expect([samePlace("가나클린 부산점", "가나 클린"), samePlace("다른곳", "가나클린")]).toEqual([true, false]));
+});
+
+describe("부가세를 밝힌 문장", () => {
+  it.each([
+    ["1인 22,000원~ VAT 별도이며", "별도"], ["1인 35,000원 (출장비+VAT별도)", "별도"], ["부가세와 출장 세팅비는 별도라고", "별도"], ["월 88,000원(부가세 포함)", "포함"],
+    ["추가 비용: 앵글, 부가세 포함 여부. (벽걸이 14만 원 선과 별도 추가금)", null], ["평당 12,000원, 폐기물 별도", null],
+  ])("%s", (text, want) => expect(vatOf(text)).toBe(want));
 });

@@ -1,0 +1,75 @@
+/**
+ * 실제 브라우저로 화면을 열어 휴대폰 배치를 재고 docs/phone-check.md에 적는다.
+ *   npm run build && npm start 뒤에
+ *   npx -y -p playwright node scripts/phone-check.mjs [http://localhost:3000]
+ */
+import { createRequire } from "node:module";
+import { writeFileSync } from "node:fs";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const host = process.argv[2] ?? "http://localhost:3000";
+const SIZES = [[320, 568, "아주 작은 폰"], [360, 740, "작은 폰"], [390, 844, "기준 폰"], [430, 932, "큰 폰"], [768, 1024, "태블릿"], [1280, 900, "컴퓨터"]];
+const PAGES = ["/", "/q/move-in-cleaning/busan?p=480000&n=30", "/c/pest-control/daegu", "/check"];
+
+const browser = await chromium.launch();
+const measure = () => {
+  const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden" && !e.closest(".sr-only"); };
+  const taps = [...document.querySelectorAll("main a, main button, main input, main select, main summary, main textarea")].filter(seen);
+  // 문장 속 링크는 글줄 높이를 따르므로 따로 센다 (WCAG 2.5.8의 예외).
+  const inline = (e) => e.tagName === "A" && getComputedStyle(e).display === "inline";
+  const texts = [...document.querySelectorAll("main *")].filter((e) => seen(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+  return {
+    over: document.documentElement.scrollWidth - innerWidth,
+    taps: taps.filter((e) => !inline(e)).length,
+    low: taps.filter((e) => !inline(e) && e.getBoundingClientRect().height < 43.5).map((e) => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 20)),
+    small: Math.min(...texts.map((e) => parseFloat(getComputedStyle(e).fontSize))),
+  };
+};
+const rows = await Promise.all(SIZES.map(async ([width, height, name]) => {
+  const context = await browser.newContext({ viewport: { width, height }, locale: "ko-KR" });
+  const out = [];
+  for (const path of PAGES) {
+    const page = await context.newPage();
+    await page.goto(host + path, { waitUntil: "networkidle" });
+    out.push({ width, name, path, ...await page.evaluate(measure) });
+  }
+  await context.close();
+  return out;
+}));
+
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "ko-KR" });
+await page.goto(host, { waitUntil: "networkidle" });
+// 저장본 안내가 떠 있으면 평소 배치가 아니므로 빼고 잰다.
+await page.addStyleTag({ content: "main p[role=status].mb-3 { display: none }" });
+const PARTS = [
+  ["제목", "main h1"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자와 빨간펜, 도장", ".letter"], ["내가 받은 견적 문자 넣기", "main button.bg-seal"],
+  ["부장님 한마디와 얼마나 비싼지", "[aria-live=polite]"], ["비교견적함", "#box"], ["부가세 이야기", "section:has(> #vat)"], ["번호와 금액 이야기", "section:has(> #papers)"],
+];
+const parts = await page.evaluate((list) => list.map(([name, css]) => {
+  const e = document.querySelector(css);
+  const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+  return { name, y: Math.round(r.top + scrollY), h: Math.round(r.height), w: Math.round(r.width), font: `${s.fontFamily.split(",")[0].replaceAll('"', "")} ${parseFloat(s.fontSize)}px ${s.fontWeight}` };
+}), PARTS);
+await browser.close();
+
+const all = rows.flat();
+writeFileSync("docs/phone-check.md", `# 휴대폰 화면을 잰 값
+
+\`scripts/phone-check.mjs\`가 Chromium으로 열어 잰 값입니다. 손으로 고치지 않습니다.
+
+## 첫 화면을 위에서부터 (390×844)
+
+| 무엇 | 위에서 | 높이 | 폭 | 글자 | 스크롤 없이 |
+| --- | --- | --- | --- | --- | --- |
+${parts.map((p) => `| ${p.name} | ${p.y}px | ${p.h}px | ${p.w}px | ${p.font} | ${p.y + Math.min(p.h, 60) <= 844 ? "보임" : "아래"} |`).join("\n")}
+
+## 화면 폭 여섯, 페이지 넷
+
+문장 속 링크는 글줄 높이를 따르므로 누르는 곳에서 뺐습니다.
+
+| 화면 | 페이지 | 옆으로 넘침 | 누르는 곳 | 44px보다 낮은 곳 | 가장 작은 글자 |
+| --- | --- | --- | --- | --- | --- |
+${all.map((r) => `| ${r.width}px ${r.name} | \`${r.path}\` | ${r.over > 0 ? `${r.over}px` : "없음"} | ${r.taps}곳 | ${r.low.length}곳 | ${r.small}px |`).join("\n")}
+`);
+for (const r of all) if (r.over > 0 || r.low.length || r.small < 12) console.log(r.width, r.path, "넘침", r.over, "낮은 곳", r.low, "작은 글자", r.small);
+console.table(parts);
