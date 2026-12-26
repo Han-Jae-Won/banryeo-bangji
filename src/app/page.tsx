@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { BossGame, type Challenge } from "@/components/boss-game";
+import { BossGame, type Challenge } from "@/game/boss-game";
 import { Contracts } from "@/components/contracts";
 import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
@@ -17,7 +17,7 @@ import { Since } from "@/components/since";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
 import { loadBoard, snapshotBoard } from "@/lib/board";
-import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
+import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/game/boss";
 import { catalog, loadHome, snapshotHome } from "@/lib/genrank/load";
 import { weekName } from "@/lib/labels";
 import { loadItem, snapshotItem } from "@/lib/quotes/load";

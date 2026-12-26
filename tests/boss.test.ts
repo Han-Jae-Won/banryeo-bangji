@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import catalog from "@/data/catalog.json";
 import snapshotJson from "@/data/snapshot.json";
-import { buildDrafts, decodeStamps, encodeStamps, gradeBoss, pickSet, SET_SIZE } from "@/lib/boss";
+import { buildDrafts, decodeStamps, encodeStamps, gradeBoss, pickSet, SET_SIZE } from "@/game/boss";
 import type { CategoryEdition, RegionEdition } from "@/lib/genrank/types";
 import { judge } from "@/lib/verdict/rules";
 

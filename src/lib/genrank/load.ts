@@ -11,7 +11,7 @@ import {
   compactCategory, compactRegion, compactSources, EditionMismatch,
   type RawGraph, type RawHistory, type RawMatrix, type RawQuestionResult,
 } from "./compact";
-import { buildDrafts, type Draft } from "../boss";
+import { buildDrafts, type Draft } from "@/game/boss";
 import { findGap, type Gap } from "../gaps";
 import { readAnswers, type PhoneLine, type Paper, type PriceLine } from "../answers/extract";
 import { leafOf } from "../labels";

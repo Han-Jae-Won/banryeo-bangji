@@ -1,4 +1,4 @@
-import { APPROVE_AT } from "./boss.ts";
+import { REGION_PASS } from "./verdict/questions.ts";
 import type { CategoryEdition, RegionEdition } from "./genrank/types.ts";
 import { regionalMentions } from "./verdict/rules.ts";
 
@@ -17,8 +17,8 @@ export function sortLocal(c: CategoryEdition, r: RegionEdition) {
   return {
     asked: r.trials.reduce((a, b) => a + b, 0),
     /** AI 절반 이상이 언급 */
-    ready: named.filter((v) => v.aiCount >= APPROVE_AT),
-    weak: named.filter((v) => v.aiCount < APPROVE_AT),
+    ready: named.filter((v) => v.aiCount >= REGION_PASS),
+    weak: named.filter((v) => v.aiCount < REGION_PASS),
     /** 전국 상위 5위인데 이 지역에서는 0번 */
     absent: national.filter((v) => v.aiCount === 0 && v.rank !== null && v.rank <= 5),
   };

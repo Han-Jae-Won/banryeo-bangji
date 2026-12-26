@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
-import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
+import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/game/boss";
 import { cardFonts } from "@/lib/card-fonts";
 import { summarize } from "@/lib/gaps";
 import { loadHome } from "@/lib/genrank/load";

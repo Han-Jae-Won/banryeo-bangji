@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { APPROVE_AT, encodeStamps, gradeBoss, type Draft, type Stamp as Mark } from "@/lib/boss";
+import { GenrankLink } from "@/components/genrank-link";
+import { Folder } from "@/components/paper";
+import { Stamp } from "@/components/seal";
+import { encodeStamps, gradeBoss, type Draft, type Stamp as Mark } from "@/game/boss";
 import { DISCLAIMER, resultPath, SOURCE, vendorKey, weekLabel, weekName } from "@/lib/labels";
 import { genrankBrand, genrankQuestion } from "@/lib/links";
-import { GenrankLink } from "./genrank-link";
-import { Folder } from "./paper";
-import { Stamp } from "./seal";
+import { questionOf, REGION_PASS } from "@/lib/verdict/questions";
 
 export interface Challenge { correct: number; title: string }
 
-const CLUES = [["trend", "지난주에도 그랬어?"], ["agreement", "다른 AI도 그래?"]] as const;
+const CLUES = (["trend", "agreement"] as const).map((id) => [id, questionOf(id).question] as const);
 
 const shareQuery = (no: number, marks: Mark[], week: string) => new URLSearchParams({ s: String(no), a: encodeStamps(marks), w: week });
 const cardUrl = (no: number, marks: Mark[], week: string) => `/api/boss?${shareQuery(no, marks, week)}`;
@@ -117,7 +118,7 @@ function Case({ draft: d, mark, clue, onClue, onStamp, onNext, last }: {
             <button type="button" onClick={() => onStamp("reject")} className="min-h-16 rounded-lg bg-seal text-xl font-extrabold text-white transition-transform active:scale-95">반려</button>
             <button type="button" onClick={() => onStamp("approve")} className="min-h-16 rounded-lg bg-pass text-xl font-extrabold text-white transition-transform active:scale-95">승인</button>
           </div>
-          <p className="mt-3 text-center text-sm text-sub">지역 이름을 넣어 물었을 때 AI 6곳 중 {APPROVE_AT}곳 이상이 말하면 승인감입니다.</p>
+          <p className="mt-3 text-center text-sm text-sub">지역 이름을 넣어 물었을 때 AI 6곳 중 {REGION_PASS}곳 이상이 말하면 승인감입니다.</p>
         </div>
       )}
     </div>

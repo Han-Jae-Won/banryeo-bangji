@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { Loading, Paper } from "@/components/paper";
-import { APPROVE_AT } from "@/lib/boss";
+import { REGION_PASS } from "@/lib/verdict/questions";
 import { findBrand } from "@/lib/brands";
 import { evidence, TONE } from "@/lib/evidence";
 import { catalog, categoryLabel, loadEditions } from "@/lib/genrank/load";
@@ -19,7 +19,7 @@ async function find(params: Props["params"]) {
   let key: string;
   try { key = decodeURIComponent((await params).slug); } catch { return null; }
   const brand = findBrand(data, key);
-  return brand && { ...brand, week: data.week, status: data.status, passes: brand.rows.filter((r) => r.aiCount >= APPROVE_AT) };
+  return brand && { ...brand, week: data.week, status: data.status, passes: brand.rows.filter((r) => r.aiCount >= REGION_PASS) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
