@@ -4,16 +4,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import type { Catalog } from "@/lib/genrank/types";
 import { resultPath } from "@/lib/labels";
+import { failureOf, fetchJson, type LoadFailure } from "@/lib/fetch-json";
 import { genrankCategory, genrankRegion } from "@/lib/links";
 import { GenrankLink } from "./genrank-link";
+import { StateNotice } from "./state-notice";
 
 interface Options {
   national: { id: string; name: string; rank: number | null }[];
   regional: { id: string; name: string; aiCount: number }[];
 }
-type Loaded = { key: string; options: Options | null };
-
-const TIMEOUT_MS = 15_000;
+type Loaded = { key: string } & ({ options: Options; failed?: undefined } | { options?: undefined; failed: LoadFailure });
 
 export function DraftForm({ catalog }: { catalog: Catalog }) {
   const router = useRouter();
@@ -33,11 +33,9 @@ export function DraftForm({ catalog }: { catalog: Catalog }) {
     if (!key) return;
     const controller = new AbortController();
     const [c, r] = key.split("|");
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(TIMEOUT_MS)]);
-    fetch(`/api/options?${new URLSearchParams({ category: c, region: r })}`, { signal })
-      .then((res) => (res.ok ? (res.json() as Promise<Options>) : Promise.reject(new Error(String(res.status)))))
+    fetchJson<Options>(`/api/options?${new URLSearchParams({ category: c, region: r })}`, controller.signal)
       .then((options) => setLoaded({ key, options }))
-      .catch(() => { if (!controller.signal.aborted) setLoaded({ key, options: null }); });
+      .catch((e) => { if (!controller.signal.aborted) setLoaded({ key, failed: failureOf(e) }); });
     return () => controller.abort();
   }, [key]);
 
@@ -77,13 +75,8 @@ export function DraftForm({ catalog }: { catalog: Catalog }) {
         <fieldset className="border-b border-line px-5 py-5">
           <legend className="float-left mb-3 w-full font-bold">어느 업체로 올릴까요?</legend>
           <div className="clear-both" aria-live="polite">
-            {!current && <VendorSkeleton />}
-            {current && !current.options && (
-              <div className="rounded-lg bg-wash p-4">
-                <p>업체 목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.</p>
-                <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-3 min-h-11 rounded-lg bg-ink px-4 font-semibold text-white">다시 불러오기</button>
-              </div>
-            )}
+            {!current && <StateNotice state="loading" waiting="이번 주 AI 답변에서 업체를 찾는 중입니다" />}
+            {current?.failed && <StateNotice state={current.failed} onRetry={() => setAttempt((n) => n + 1)} />}
             {current?.options && (
               <>
                 <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="업체 이름으로 찾기" placeholder="업체 이름으로 찾기"
@@ -152,15 +145,6 @@ function VendorGroup({ title, items, value, onChange }: {
           <span className="shrink-0 text-sm tabular-nums opacity-80">{v.note}</span>
         </label>
       ))}
-    </div>
-  );
-}
-
-function VendorSkeleton() {
-  return (
-    <div>
-      <p className="mb-3 text-sub">이번 주 AI 답변에서 업체를 찾는 중입니다.</p>
-      {[0, 1, 2, 3].map((i) => <div key={i} className="mb-2 h-11 animate-pulse rounded-lg bg-wash" />)}
     </div>
   );
 }

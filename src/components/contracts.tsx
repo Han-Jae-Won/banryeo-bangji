@@ -7,6 +7,7 @@ import { quotePath } from "@/lib/labels";
 import { itemOf, type QuoteItem } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { judgePrice, marketOf, won } from "@/lib/quotes/quotes";
+import { StateNotice } from "./state-notice";
 import { useWeekQuotes } from "./use-week-quotes";
 
 /** 견적이 통과된 뒤: 끝나는 날을 적어 두면 견적을 다시 받을 때를 알려 준다. */
@@ -35,12 +36,13 @@ export function ContractForm({ item, region, total, qty }: { item: QuoteItem; re
 /** 우리 회사 계약 달력. 끝나는 날이 가까운 순서로, 이번 주 AI 답변의 값과 다시 견준다. */
 export function Contracts() {
   const list = useSyncExternalStore(contracts.subscribe, contracts.read, contracts.none);
-  const now = useWeekQuotes(list.map((c) => c.item));
+  const { now, failed, retry } = useWeekQuotes(list.map((c) => c.item));
   if (list.length === 0) return null;
   const today = todayKst();
   return (
     <section id="contracts" className="mt-6 scroll-mt-4">
       <h2 className="font-serif text-xl font-extrabold">우리 회사 계약 달력</h2>
+      {failed && <div className="mt-3 bg-paper p-4"><StateNotice state={failed} onRetry={retry} /></div>}
       <ul className="mt-3 grid gap-2">{list.map((c) => <Row key={c.id} contract={c} data={now[c.item]} today={today} />)}</ul>
     </section>
   );

@@ -6,6 +6,7 @@ import { Folder, Loading } from "@/components/paper";
 import { VendorPhones } from "@/components/phones";
 import { getVerdict } from "@/lib/cases";
 import { categoryFromLeaf } from "@/lib/genrank/load";
+import { pageHead } from "@/lib/page-head";
 import { OUTCOME_LABEL, parseSign, resultPath, vendorKey, type CaseRef } from "@/lib/labels";
 
 type Props = PageProps<"/c/[category]/[region]/[vendor]">;
@@ -33,11 +34,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     : `${v.checks.map((c) => `${c.question} ${c.value}`).join(" / ")}. 출처: GenRank.com`;
   const canonical = resultPath({ ...ref, vendor: vendorKey(v.vendor) });
   const image = `/api/card?${new URLSearchParams({ c: ref.category, r: ref.region, v: v.vendor.id, w: v.week, size: "og" })}`;
-  return {
-    title, description, alternates: { canonical },
-    openGraph: { title, description, url: canonical, images: [{ url: image, width: 1200, height: 630, alt: title }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-  };
+  return pageHead({ title, description, path: canonical, image });
 }
 
 export default function CasePage(props: Props) {
