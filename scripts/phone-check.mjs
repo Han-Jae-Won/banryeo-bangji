@@ -9,7 +9,7 @@ import { writeFileSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const host = process.argv[2] ?? "http://localhost:3000";
 const SIZES = [[320, 568, "아주 작은 폰"], [360, 740, "작은 폰"], [390, 844, "기준 폰"], [430, 932, "큰 폰"], [768, 1024, "태블릿"], [1280, 900, "컴퓨터"]];
-const PAGES = ["/", "/q/move-in-cleaning/busan?p=480000&n=30", "/c/pest-control/daegu", "/check"];
+const PAGES = ["/", "/q/move-in-cleaning/busan?p=480000&n=30", "/c/pest-control/daegu", "/check", "/c/pest-control/busan/세스코/reply"];
 
 const browser = await chromium.launch();
 const measure = () => {
@@ -87,7 +87,7 @@ ${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.
 | --- | --- | --- | --- | --- | --- |
 ${parts.map((p) => `| ${p.name} | ${p.y}px | ${p.h}px | ${p.w}px | ${p.font} | ${p.y + Math.min(p.h, 60) <= 844 ? "보임" : "아래"} |`).join("\n")}
 
-## 화면 폭 여섯, 페이지 넷
+## 화면 폭 여섯, 페이지 다섯
 
 문장 속 링크는 글줄 높이를 따르므로 누르는 곳에서 뺐습니다.
 

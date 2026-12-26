@@ -39,7 +39,7 @@ export function ReplyEntry({ caseRef }: { caseRef: CaseRef }) {
   const mine = sheets.find((s) => s.id === sheetId(caseRef));
   return (
     <section className="mt-6 bg-paper px-4 py-5 sm:px-6">
-      <h2 className="font-serif text-2xl font-extrabold leading-tight">이 네 가지, 직접 물으시면요?</h2>
+      <h2 className="font-serif text-2xl font-extrabold leading-tight">부장님이 이 네 가지를 물으시면?</h2>
       <p className="mt-2 leading-7">위 근거를 내 말로 옮겨 두면 메일이나 결재 문서에 바로 붙일 수 있습니다. 원하는 결정과 기한까지 한 줄로 정리합니다.</p>
       <Link href={replyPath(caseRef)} className="mt-4 flex min-h-14 items-center justify-center rounded-lg bg-ink px-3 text-center text-lg font-bold text-white hover:bg-[#333d4b]">
         {mine ? `쓰던 답 이어서 쓰기 (${QUESTIONS.length}개 중 ${answered(mine)}개)` : "부장님께 드릴 답 쓰기"}

@@ -23,7 +23,7 @@
 | 부가세 이야기 | 2602px | 601px | 358px | Pretendard Variable 16px 400 | 아래 |
 | 번호와 금액 이야기 | 3230px | 739px | 358px | Pretendard Variable 16px 400 | 아래 |
 
-## 화면 폭 여섯, 페이지 넷
+## 화면 폭 여섯, 페이지 다섯
 
 문장 속 링크는 글줄 높이를 따르므로 누르는 곳에서 뺐습니다.
 
@@ -33,23 +33,29 @@
 | 320px 아주 작은 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
+| 320px 아주 작은 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
 | 360px 작은 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
+| 360px 작은 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
 | 390px 기준 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
+| 390px 기준 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
 | 430px 큰 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
+| 430px 큰 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
 | 768px 태블릿 | `/` | 없음 | 125곳 | 0곳 | 12px |
 | 768px 태블릿 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 768px 태블릿 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 768px 태블릿 | `/check` | 없음 | 9곳 | 0곳 | 14px |
+| 768px 태블릿 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/` | 없음 | 125곳 | 0곳 | 12px |
 | 1280px 컴퓨터 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/check` | 없음 | 9곳 | 0곳 | 14px |
+| 1280px 컴퓨터 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |

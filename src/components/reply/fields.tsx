@@ -36,7 +36,7 @@ export function AnswerField({ label, value, onChange, frame, hint, lines = 1 }: 
 function VagueNotes({ text }: { text: string }) {
   const found = findVague(text);
   if (found.length === 0) return null;
-  const advice = [...new Map(found.map((v) => [v.text, v.advice]))];
+  const tips = [...new Set(found.map((v) => v.advice))];
   return (
     <div className="mt-2 rounded-lg bg-wash px-3 py-3">
       <p className="text-sm font-bold text-seal">부장님이 되물을 만한 말 {found.length}곳</p>
@@ -45,7 +45,7 @@ function VagueNotes({ text }: { text: string }) {
         {text.slice(found.at(-1)!.end)}
       </p>
       <ul className="mt-2 grid gap-1 text-sm leading-6">
-        {advice.map(([word, tip]) => <li key={word}><strong>‘{word}’</strong> {tip}</li>)}
+        {tips.map((tip) => <li key={tip}><strong>{[...new Set(found.filter((v) => v.advice === tip).map((v) => `‘${v.text}’`))].join(", ")}</strong> {tip}</li>)}
       </ul>
     </div>
   );

@@ -57,9 +57,9 @@ function Desk({ verdict: v }: { verdict: Verdict }) {
 
   const q = QUESTIONS[step - 1];
   return (
-    <div onKeyDown={onKeyDown} className={`mx-auto max-w-xl ${step > 0 ? "lg:grid lg:max-w-4xl lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-6" : ""}`}>
+    <div ref={top} onKeyDown={onKeyDown} className={`mx-auto scroll-mt-3 max-w-xl ${step > 0 ? "lg:grid lg:max-w-4xl lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-6" : ""}`}>
       {step > 0 && <ReplyCards sheet={sheet} onGo={go} />}
-      <div ref={top} className="min-w-0 scroll-mt-3">
+      <div className="min-w-0">
         <div className="bg-paper px-4 py-5 sm:px-6">
           {step === 0 && <StepExample title={sheet.title} />}
           {q && (
