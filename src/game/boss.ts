@@ -1,6 +1,7 @@
-import type { CategoryEdition, RegionEdition, RegionalVendor } from "./genrank/types.ts";
-import { surfaceLabel } from "./labels.ts";
-import { regionalMentions } from "./verdict/rules.ts";
+import type { CategoryEdition, RegionEdition, RegionalVendor } from "../lib/genrank/types.ts";
+import { surfaceLabel } from "../lib/labels.ts";
+import { REGION_PASS } from "../lib/verdict/questions.ts";
+import { regionalMentions } from "../lib/verdict/rules.ts";
 
 export type Stamp = "approve" | "reject";
 /**
@@ -32,8 +33,6 @@ export interface Draft {
 }
 
 export const SET_SIZE = 5;
-/** 지역 질문에서 AI 절반 이상이 언급하면 승인. 결과 화면의 지역 질문 통과 기준과 같다. */
-export const APPROVE_AT = 3;
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 const count = (xs: number[]) => xs.filter((x) => x > 0).length;
@@ -55,7 +54,7 @@ export function buildDrafts(
         question: e.question,
         ais: e.surfaces.map((s, i) => ({ name: surfaceLabel(s), said: mentions[i] })),
         asked: sum(e.trials), said: sum(mentions),
-        answer: aiCount >= APPROVE_AT ? "approve" : "reject",
+        answer: aiCount >= REGION_PASS ? "approve" : "reject",
         local: other ? { id: other.id, slug: other.slug, name: other.name, aiCount: count(other.mentions) } : null,
       };
     };
@@ -66,7 +65,7 @@ export function buildDrafts(
       if (!rank || rank > 5) continue;
       const local = regionalMentions(e, v.id) ?? e.surfaces.map(() => 0);
       const n = count(local);
-      const kind = n === 0 && rank <= 3 ? "star" : n >= APPROVE_AT ? "solid" : null;
+      const kind = n === 0 && rank <= 3 ? "star" : n >= REGION_PASS ? "solid" : null;
       if (!kind) continue;
       drafts.push(make(kind, { id: v.id, slug: v.slug, name: v.name }, rank, local, `AI가 꼽은 ${labels.category} 전국 ${rank}위입니다.`, {
         trend: `최근 4주 전국 순위는 ${v.ranks.map((r) => (r ? `${r}위` : "순위 밖")).join(", ")}입니다.`,
@@ -85,7 +84,7 @@ export function buildDrafts(
     if (hidden) drafts.push(make("hidden", pick(hidden), null, hidden.mentions, `전국 상위 ${c.vendors.length}위 안에는 없는 업체입니다.`, unranked));
 
     // 물을 때마다 나왔지만 다른 AI 대부분은 말하지 않은 업체. 개인 이름으로 된 사무소는 반려 문제로 내지 않는다.
-    const fan = locals.find((v) => !/세무사|노무사/.test(v.name.replace(/사무소/g, "")) && count(v.mentions) < APPROVE_AT && v.mentions.some((m, i) => m >= 4 && m === e.trials[i]));
+    const fan = locals.find((v) => !/세무사|노무사/.test(v.name.replace(/사무소/g, "")) && count(v.mentions) < REGION_PASS && v.mentions.some((m, i) => m >= 4 && m === e.trials[i]));
     if (fan) {
       const i = fan.mentions.findIndex((m, k) => m >= 4 && m === e.trials[k]);
       drafts.push(make("fan", pick(fan), null, fan.mentions,

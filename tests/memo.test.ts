@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import snapshotJson from "@/data/snapshot.json";
 import type { CategoryEdition, RegionEdition } from "@/lib/genrank/types";
 import { DISCLAIMER } from "@/lib/labels";
-import { buildMemo, TODO } from "@/lib/verdict/memo";
+import { buildMemo } from "@/lib/verdict/memo";
+import { questionOf } from "@/lib/verdict/questions";
 import { judge } from "@/lib/verdict/rules";
 
 const snapshot = snapshotJson as unknown as { week: string; categories: CategoryEdition[]; regions: RegionEdition[] };
@@ -27,7 +28,7 @@ describe("선정 사유서", () => {
     const weak = verdicts.filter((v) => v.outcome !== "approved");
     expect(weak.length).toBeGreaterThan(0);
     for (const v of weak) {
-      for (const c of v.checks.filter((c) => c.stamp !== "pass")) expect(buildMemo(v)).toContain(TODO[c.id]);
+      for (const c of v.checks.filter((c) => c.stamp !== "pass")) expect(buildMemo(v)).toContain(questionOf(c.id).todo);
     }
   });
 

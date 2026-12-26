@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Interview } from "@/components/interview";
+import { PreCheck } from "@/components/check/pre-check";
 import { Folder, Loading } from "@/components/paper";
 import { VendorPhones } from "@/components/phones";
 import { getVerdict } from "@/lib/cases";
@@ -65,7 +65,7 @@ async function Body({ params, searchParams }: Props) {
   const sign = parseSign(one(q.sign));
   return (
     <>
-      <Interview key={`${ref.category}${ref.region}${ref.vendor}${one(q.ask)}${sign}`} verdict={result.verdict} status={result.status}
+      <PreCheck key={`${ref.category}${ref.region}${ref.vendor}${one(q.ask)}${sign}`} verdict={result.verdict} status={result.status}
         sharedWeek={one(q.w)} play={one(q.play) === "1" && !sign} ask={one(q.ask) === "1" && !sign} sign={sign} />
       <Suspense><VendorPhones category={ref.category} region={ref.region} vendor={result.verdict.vendor} /></Suspense>
     </>

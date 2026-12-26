@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { BossGame, type Challenge } from "@/components/boss-game";
+import { BossGame, type Challenge } from "@/game/boss-game";
 import { Contracts } from "@/components/contracts";
 import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
@@ -13,11 +13,12 @@ import { PaperFinding } from "@/components/paper-finding";
 import { VatFinding } from "@/components/vat-finding";
 import { QuoteBox } from "@/components/quote-box";
 import { QuoteDesk } from "@/components/quote-desk";
+import { ReplyList } from "@/components/reply/reply-list";
 import { Since } from "@/components/since";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
 import { loadBoard, snapshotBoard } from "@/lib/board";
-import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/lib/boss";
+import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/game/boss";
 import { catalog, loadHome, snapshotHome } from "@/lib/genrank/load";
 import { weekName } from "@/lib/labels";
 import { loadItem, snapshotItem } from "@/lib/quotes/load";
@@ -70,6 +71,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <QuoteBox regions={catalog.regions} />
         <Contracts />
         <SavedDrafts />
+        <ReplyList />
         <Suspense fallback={<><VatFinding {...snapshotBoard()} /><PaperFinding {...snapshotBoard()} /></>}><LivePapers /></Suspense>
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">

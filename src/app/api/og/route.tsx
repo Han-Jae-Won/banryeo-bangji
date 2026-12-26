@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
-import { APPROVE_AT } from "@/lib/boss";
+import { REGION_PASS } from "@/lib/verdict/questions";
 import { findBrand } from "@/lib/brands";
 import { cardFonts } from "@/lib/card-fonts";
 import { findGap } from "@/lib/gaps";
@@ -37,7 +37,7 @@ async function find(c: string, r: string, b: string): Promise<Card | null> {
     const data = await loadEditions();
     const brand = findBrand(data, b);
     if (!brand) return null;
-    const enough = brand.rows.filter((x) => x.aiCount >= APPROVE_AT).length;
+    const enough = brand.rows.filter((x) => x.aiCount >= REGION_PASS).length;
     return { title: brand.name, big: `${enough}`, unit: `/ ${brand.rows.length}곳`, line: "지역 질문에서 AI 절반 이상이 이 이름을 말한 곳", week: data.week };
   }
   if (!catalog.categories.some((x) => x.key === c)) return null;

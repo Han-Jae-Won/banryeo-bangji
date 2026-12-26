@@ -5,14 +5,11 @@
 import { domainToUnicode } from "node:url";
 import type { CategoryEdition, NationalVendor, RegionEdition, RegionalVendor, SourceCount, Surface } from "../genrank/types.ts";
 import { surfaceLabel } from "../labels.ts";
-import type { Alternative, Check, Evidence, Outcome, Stamp, Verdict } from "./types.ts";
+import { questionOf, REGION_PASS } from "./questions.ts";
+import type { Alternative, Check, Evidence, Outcome, QuestionId, Stamp, Verdict } from "./types.ts";
 
-export const QUESTIONS = {
-  trend: "지난주에도 그랬어?",
-  agreement: "다른 AI도 그래?",
-  region: "우리 지역에서도 알아줘?",
-  sources: "한쪽 글만 보고 하는 말 아냐?",
-} as const;
+/** 판정에 함께 담는 질문 이름과 문구 */
+const ask = (id: QuestionId) => ({ id, question: questionOf(id).question });
 
 const TOP = 5;
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -34,7 +31,7 @@ export function decide(stamps: Stamp[]): Outcome {
 
 /** 순위 안정성: 최근 4주 순위의 최댓값과 최솟값 차이 */
 export function trendCheck(ranks: (number | null)[], weeks: string[] = []): Check {
-  const base = { id: "trend", question: QUESTIONS.trend } as const;
+  const base = ask("trend");
   const seen = ranks.filter((r): r is number => r !== null);
   if (ranks.length < 4 || seen.length === 0) {
     return { ...base, stamp: "none", value: "자료 없음", answer: "최근 4주 전국 순위 자료가 없습니다.", evidence: EMPTY };
@@ -65,7 +62,7 @@ export function agreementCheck(edition: CategoryEdition, vendor: NationalVendor)
   const n = agreeing.length;
   const names = agreeing.map(surfaceLabel).join(", ");
   return {
-    id: "agreement", question: QUESTIONS.agreement,
+    ...ask("agreement"),
     stamp: n >= 4 ? "pass" : n >= 2 ? "fix" : "reject",
     value: `AI ${total}곳 중 ${n}곳`,
     answer: n === 0
@@ -81,8 +78,8 @@ export function regionCheck(edition: RegionEdition, regionLabel: string, mention
   const n = mentions ? namedBy(mentions) : 0;
   const names = edition.surfaces.filter((_, i) => mentions && mentions[i] > 0).map(surfaceLabel).join(", ");
   return {
-    id: "region", question: QUESTIONS.region,
-    stamp: n >= 3 ? "pass" : n >= 1 ? "fix" : "reject",
+    ...ask("region"),
+    stamp: n >= REGION_PASS ? "pass" : n >= 1 ? "fix" : "reject",
     value: `AI ${total}곳 중 ${n}곳`,
     answer: n === 0
       ? `"${edition.question}"라는 질문에 최근 4주 동안 이 업체를 언급한 AI가 없습니다.`
@@ -93,7 +90,7 @@ export function regionCheck(edition: RegionEdition, regionLabel: string, mention
 
 /** 출처 분산도: 인용 도메인 수와 가장 많이 인용된 도메인의 비중 */
 export function sourcesCheck(sources: SourceCount[], limits: { pass: number; reject: number }): Check {
-  const base = { id: "sources", question: QUESTIONS.sources } as const;
+  const base = ask("sources");
   const total = sum(sources.map((s) => s.answers));
   if (total === 0) {
     return { ...base, stamp: "none", value: "자료 없음", answer: "이 업체를 언급한 답변에서 확인할 수 있는 인용 출처가 없습니다.", evidence: EMPTY };
@@ -116,7 +113,7 @@ export function sourcesCheck(sources: SourceCount[], limits: { pass: number; rej
 /** 지역 업체는 전국 순위가 없어, 같은 지역 질문을 4주 동안 되풀이했을 때 얼마나 꾸준히 나왔는지로 본다. */
 export function repeatCheck(edition: RegionEdition, vendor: RegionalVendor): Check {
   const asked = sum(edition.trials);
-  const base = { id: "trend", question: QUESTIONS.trend } as const;
+  const base = ask("trend");
   if (asked === 0) return { ...base, stamp: "none", value: "자료 없음", answer: "최근 4주 지역 답변 자료가 없습니다.", evidence: EMPTY };
   const said = sum(vendor.mentions);
   const rate = said / asked;
@@ -134,7 +131,7 @@ export function regionalAgreementCheck(edition: RegionEdition, vendor: RegionalV
   const total = edition.surfaces.length;
   const n = vendor.mentions.filter((m) => m >= 2).length;
   return {
-    id: "agreement", question: QUESTIONS.agreement,
+    ...ask("agreement"),
     stamp: n >= 4 ? "pass" : n >= 2 ? "fix" : "reject",
     value: `AI ${total}곳 중 ${n}곳`,
     answer: n === 0

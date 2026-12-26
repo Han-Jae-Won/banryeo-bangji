@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DraftForm } from "@/components/draft-form";
+import { ReplyList } from "@/components/reply/reply-list";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { catalog } from "@/lib/genrank/load";
 
@@ -18,6 +19,7 @@ export default function CheckPage() {
       <h1 className="font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">부장님이 반려하기 전에, 먼저 반려당해 보세요</h1>
       <p className="mb-6 mt-3 leading-7 text-sub sm:text-lg">결재에 올릴 업체를 고르면 막힐 질문 네 가지와 근거, 붙여 넣을 선정 사유서를 드립니다.</p>
       <SavedDrafts />
+      <ReplyList />
       <DraftForm catalog={catalog} />
     </div>
   );
