@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import { DraftForm } from "@/components/draft-form";
 import { ReplyList } from "@/components/reply/reply-list";
 import { SavedDrafts } from "@/components/saved-drafts";
-import { pageHead } from "@/lib/page-head";
 import { catalog } from "@/lib/genrank/load";
 
 const title = "우리 회사 기안 점검";
 const description = "청소, 이사, 방역 업체를 고르면 결재 때 막힐 네 가지 질문과 선정 사유서를 바로 받습니다.";
-export const metadata: Metadata = pageHead({ title, description, path: "/check", image: "/api/og?check=1" });
+const image = "/api/og?check=1";
+const images = [{ url: image, width: 1200, height: 630, alt: title }];
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/check" },
+  openGraph: { title, description, url: "/check", images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+  twitter: { card: "summary_large_image", title, description, images },
+};
 
 export default function CheckPage() {
   return (

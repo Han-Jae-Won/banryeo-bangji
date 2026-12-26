@@ -12,7 +12,6 @@ import { QuoteLinks } from "@/components/quote-links";
 import { catalog, categoryFromLeaf, isKnownCase, loadEdition } from "@/lib/genrank/load";
 import { categoryPath, DISCLAIMER, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
 import { genrankQuestion } from "@/lib/links";
-import { pageHead } from "@/lib/page-head";
 import { sortLocal } from "@/lib/local";
 
 type Props = PageProps<"/c/[category]/[region]">;
@@ -31,7 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!d) return { title: "없는 지역입니다" };
   const title = `${d.place} ${d.c.label} 업체, 누구로 올려야 결재가 통과될까`;
   const description = `“${d.question}”라고 AI 6곳에 ${d.asked}번 물었습니다. 절반 이상이 말한 업체는 ${d.ready.slice(0, 3).map((v) => v.name).join(", ") || "없습니다"}. ${SOURCE}`;
-  return pageHead({ title, description, path: questionPath(d.c.key, d.region), image: `/api/og?c=${d.c.key}&r=${d.region}` });
+  const path = questionPath(d.c.key, d.region);
+  const image = `/api/og?c=${d.c.key}&r=${d.region}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default function QuestionPage({ params }: Props) {

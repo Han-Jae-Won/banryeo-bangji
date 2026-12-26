@@ -10,7 +10,6 @@ import { findBrand } from "@/lib/brands";
 import { evidence, TONE } from "@/lib/evidence";
 import { catalog, categoryLabel, loadEditions } from "@/lib/genrank/load";
 import { brandPath, categoryPath, DISCLAIMER, resultPath, SOURCE, vendorKey, weekLabel } from "@/lib/labels";
-import { pageHead } from "@/lib/page-head";
 import { genrankBrand, genrankQuestion } from "@/lib/links";
 
 type Props = PageProps<"/b/[slug]">;
@@ -28,7 +27,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!b) return { title: "이번 주 답변에 없는 업체입니다" };
   const title = `${b.name}, 우리 지역에서 결재 올려도 될까`;
   const description = `지역 질문 ${b.rows.length}개 중 ${b.passes.length}개에서 AI 절반 이상이 ${b.name} 이름을 말했습니다. 지역별 근거를 확인하세요. ${SOURCE}`;
-  return pageHead({ title, description, path: brandPath(b), image: `/api/og?${new URLSearchParams({ b: vendorKey(b) })}` });
+  const path = brandPath(b);
+  const image = `/api/og?${new URLSearchParams({ b: vendorKey(b) })}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default function BrandPage({ params }: Props) {
