@@ -13,6 +13,7 @@ import { PaperFinding } from "@/components/paper-finding";
 import { VatFinding } from "@/components/vat-finding";
 import { QuoteBox } from "@/components/quote-box";
 import { QuoteDesk } from "@/components/quote-desk";
+import { ReplyList } from "@/components/reply/reply-list";
 import { Since } from "@/components/since";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Weekly } from "@/components/weekly";
@@ -70,6 +71,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <QuoteBox regions={catalog.regions} />
         <Contracts />
         <SavedDrafts />
+        <ReplyList />
         <Suspense fallback={<><VatFinding {...snapshotBoard()} /><PaperFinding {...snapshotBoard()} /></>}><LivePapers /></Suspense>
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">

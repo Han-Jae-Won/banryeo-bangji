@@ -12,6 +12,7 @@ import { AskBoss, BossDesk, SignedNote } from "../approval";
 import { GenrankLink } from "../genrank-link";
 import { DataNotice } from "../data-notice";
 import { Folder } from "../paper";
+import { ReplyEntry } from "../reply/reply-list";
 import { OutcomeSeal } from "../seal";
 import { QuestionRow } from "./question-row";
 import { ReasonMemo } from "./reason-memo";
@@ -107,6 +108,7 @@ export function PreCheck({ verdict: v, status, sharedWeek, play, ask, sign }: {
 
       {done && !ask && (
         <>
+          <ReplyEntry caseRef={caseRef} />
           {!sign && <AskBoss caseRef={caseRef} verdict={v} />}
           {v.alternatives.length > 0 && (
             <section id="alternatives" className="mt-6 scroll-mt-4">

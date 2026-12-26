@@ -81,6 +81,9 @@ export function resultPath(c: CaseRef, extra: { week?: string; play?: boolean; a
   return q.size ? `${path}?${q}` : path;
 }
 
+/** 부장님께 드릴 답을 쓰는 주소 */
+export const replyPath = (c: CaseRef) => `${resultPath(c)}/reply`;
+
 /** 견적 결재 주소. sign은 부장님이 찍은 결과 */
 export type QuoteSign = "approve" | "reject-price" | "reject-scope" | "reject-compare";
 export const QUOTE_REASONS: Record<Exclude<QuoteSign, "approve">, string> = {

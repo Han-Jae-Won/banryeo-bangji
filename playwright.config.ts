@@ -7,6 +7,7 @@ const installed = "/opt/pw-browsers/chromium";
 
 export default defineConfig({
   testDir: "e2e",
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   use: {
     baseURL: `http://localhost:${PORT}`, locale: "ko-KR", viewport: { width: 390, height: 844 },
