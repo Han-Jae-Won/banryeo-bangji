@@ -10,7 +10,6 @@ import { QuoteLinks } from "@/components/quote-links";
 import { findGap } from "@/lib/gaps";
 import { catalog, categoryFromLeaf, loadEdition } from "@/lib/genrank/load";
 import { categoryPath, questionPath, SOURCE, weekLabel } from "@/lib/labels";
-import { pageHead } from "@/lib/page-head";
 import { genrankCategory } from "@/lib/links";
 
 type Props = PageProps<"/c/[category]">;
@@ -20,7 +19,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return { title: "없는 업종입니다" };
   const title = `${c.label} 업체 선정, 지역마다 누구로 올려야 할까`;
   const description = `${c.regions.map((r) => catalog.regions[r]).join(", ")}에서 AI가 실제로 말하는 ${c.label} 업체와 결재 때 막힐 업체를 확인하세요. ${SOURCE}`;
-  return pageHead({ title, description, path: categoryPath(c.key), image: `/api/og?c=${c.key}` });
+  const path = categoryPath(c.key);
+  const image = `/api/og?c=${c.key}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default function CategoryPage({ params }: Props) {

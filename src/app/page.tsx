@@ -21,7 +21,6 @@ import { loadBoard, snapshotBoard } from "@/lib/board";
 import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/game/boss";
 import { catalog, loadHome, snapshotHome } from "@/lib/genrank/load";
 import { weekName } from "@/lib/labels";
-import { pageHead } from "@/lib/page-head";
 import { loadItem, snapshotItem } from "@/lib/quotes/load";
 
 /** 처음 열었을 때 들어 있는 예시 견적 */
@@ -38,7 +37,15 @@ async function parse(search: Search) {
 const title = "반려방지, 이 견적 통과될까?";
 const description = "업체가 보낸 견적 문자를 붙여 넣으면 부장님이 빨간펜으로 비싼 금액과 숨은 비용을 짚고 도장을 찍습니다. AI 6곳의 답변에 나온 값과 견줍니다.";
 /** 첫 화면의 공유 그림에는 첫 화면에 놓인 예시 견적의 판정이 그려진다. */
-const HEAD = pageHead({ title, description, path: "/", image: `/api/og?${new URLSearchParams({ q: EXAMPLE.item, r: EXAMPLE.region, p: String(EXAMPLE.total), n: String(EXAMPLE.qty) })}`, full: true });
+const image = `/api/og?${new URLSearchParams({ q: EXAMPLE.item, r: EXAMPLE.region, p: String(EXAMPLE.total), n: String(EXAMPLE.qty) })}`;
+const images = [{ url: image, width: 1200, height: 630, alt: title }];
+const HEAD: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+  twitter: { card: "summary_large_image", title, description, images },
+};
 
 export async function generateMetadata({ searchParams }: PageProps<"/">): Promise<Metadata> {
   const { no, stamps, week } = await parse(searchParams);
@@ -50,7 +57,14 @@ export async function generateMetadata({ searchParams }: PageProps<"/">): Promis
   const title = `나는 ‘${r.title}’, 기안 ${SET_SIZE}건 중 ${r.correct}건`;
   const description = "같은 기안에 직접 승인과 반려 도장을 찍어 보세요. 출처: GenRank.com";
   const image = `/api/boss?${new URLSearchParams({ s: String(no), a: one((await searchParams).a), w: week, size: "og" })}`;
-  return pageHead({ title, description, path: "/", image, full: true });
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: "/", images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default function Home({ searchParams }: PageProps<"/">) {
