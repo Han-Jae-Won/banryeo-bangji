@@ -4,7 +4,7 @@
 
 ## 휴대폰 세 크기의 첫 화면
 
-| 화면 | 옆으로 넘침 | 견적 문자 입력창이 끝나는 곳 | [빨간펜 받기]가 끝나는 곳 | 이번 주 시세 변동이 시작하는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
+| 화면 | 옆으로 넘침 | 견적 문자 입력창이 끝나는 곳 | [빨간펜 받기]가 끝나는 곳 | 이번 주 시세 변동 제목이 시작하는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 360×740 | 0px | 438px | 498px | 702px | 시세 변동까지 | 52px | 16px | 4.8:1 |
 | 390×844 | 0px | 438px | 498px | 682px | 시세 변동까지 | 52px | 16px | 4.8:1 |
@@ -19,10 +19,10 @@
 | 견적 문자 입력창 | 246px | 192px | 310px | Pretendard Variable 16px 400 | 보임 |
 | 빨간펜 받기 | 446px | 52px | 310px | Pretendard Variable 18px 700 | 보임 |
 | 예시 견적으로 먼저 보기 | 566px | 56px | 310px | Pretendard Variable 14px 400 | 보임 |
-| 이번 주 시세 변동 | 666px | 315px | 358px | Pretendard Variable 16px 400 | 보임 |
+| 이번 주 시세 변동(상자) | 666px | 315px | 358px | Pretendard Variable 16px 400 | 보임 |
 | 비교견적함 | 1009px | 264px | 358px | Pretendard Variable 16px 400 | 아래 |
-| 부가세 이야기 | 1325px | 601px | 358px | Pretendard Variable 16px 400 | 아래 |
-| 번호와 금액 이야기 | 1954px | 763px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 부가세 이야기 | 2335px | 601px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 번호와 금액 이야기 | 2964px | 763px | 358px | Pretendard Variable 16px 400 | 아래 |
 
 ## 화면 폭 여섯, 페이지 다섯
 
@@ -30,32 +30,32 @@
 
 | 화면 | 페이지 | 옆으로 넘침 | 누르는 곳 | 44px보다 낮은 곳 | 가장 작은 글자 |
 | --- | --- | --- | --- | --- | --- |
-| 320px 아주 작은 폰 | `/` | 없음 | 110곳 | 0곳 | 12px |
+| 320px 아주 작은 폰 | `/` | 없음 | 113곳 | 0곳 | 12px |
 | 320px 아주 작은 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 360px 작은 폰 | `/` | 없음 | 110곳 | 0곳 | 12px |
+| 360px 작은 폰 | `/` | 없음 | 113곳 | 0곳 | 12px |
 | 360px 작은 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 390px 기준 폰 | `/` | 없음 | 110곳 | 0곳 | 12px |
+| 390px 기준 폰 | `/` | 없음 | 113곳 | 0곳 | 12px |
 | 390px 기준 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 430px 큰 폰 | `/` | 없음 | 110곳 | 0곳 | 12px |
+| 430px 큰 폰 | `/` | 없음 | 113곳 | 0곳 | 12px |
 | 430px 큰 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 768px 태블릿 | `/` | 없음 | 110곳 | 0곳 | 12px |
+| 768px 태블릿 | `/` | 없음 | 113곳 | 0곳 | 12px |
 | 768px 태블릿 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 768px 태블릿 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 768px 태블릿 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 768px 태블릿 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 1280px 컴퓨터 | `/` | 없음 | 110곳 | 0곳 | 12px |
+| 1280px 컴퓨터 | `/` | 없음 | 113곳 | 0곳 | 12px |
 | 1280px 컴퓨터 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/check` | 없음 | 9곳 | 0곳 | 14px |
