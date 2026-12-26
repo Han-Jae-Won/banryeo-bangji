@@ -1,37 +1,78 @@
 # 반려방지
 
-업체에서 견적을 받은 회사 총무 담당자가, 이 금액으로 결재를 올려도 될지 확인하려고 여는 서비스입니다. 업체가 보낸 문자를 그대로 붙여 넣으면 부장님이 그 위에 빨간펜을 긋습니다. AI 6곳의 답변에 실제로 적힌 값보다 비싼 금액에 동그라미를 치고, 금액을 안 밝힌 "별도"에는 "이건 얼마?"라고 적은 뒤 승인, 보류, 반려 도장을 찍습니다.
+업체에서 받은 견적 문자를 그대로 붙여 넣으면, AI 6곳의 답변에 적힌 값과 견주어 빨간펜으로 금액을 짚고 승인·보류·반려 도장을 찍는 회사 총무 담당자용 결재 점검 서비스입니다.
 
-**AI가 알려 준 견적 값 221개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 그래서 금액만 견주지 않고, 문자에 적힌 "부가세 별도", "선금", "당일 추가", "현금가"마다 표준약관, 법령, 판례, 피해 통계를 꺼내 옆에 놓습니다. (측정 주 2026-12-20)
+**배포 주소: https://banryeo-bangji.vercel.app** (로그인 없음) · **출처: GenRank.com** — AI 답변 원문과 순위·인용 자료는 GenRank.com API에서 가져옵니다.
 
-**바로 해 보기: https://banryeo-bangji.vercel.app** (로그인 없음)
+## 실행 방법
 
-| 견적 문자에 빨간펜 | 문자 속 말과 맞는 규정 | 이 서비스가 찾은 사실 | 비교견적함 |
+Node.js 22.18 이상이 필요합니다. 환경변수는 `GENRANK_API_KEY`(비워 두면 저장된 스냅샷으로 동작), `KAKAO_REST_API_KEY`(선택) 두 개이며 값은 저장소에 없습니다(`.env.example` 참고).
+
+```bash
+npm install
+cp .env.example .env.local   # GENRANK_API_KEY를 채웁니다
+npm run dev                  # 개발 서버
+npm run build && npm start   # 프로덕션 빌드·실행
+npm test                     # 단위 테스트 (Vitest, tests/*.test.ts)
+npm run build && npm run test:flow   # E2E 테스트 (Playwright, e2e/*.spec.ts, 키 없이 저장본으로 돎)
+npm run lint && npm run typecheck    # 코드·타입 검사
+```
+
+그 밖에 `node scripts/phone-check.mjs`(휴대폰 배치 측정), `npm run snapshot`(저장본 생성, `GENRANK_API_KEY` 필요), `npm run answers`(`/api/prices`에서 `src/data/answers.json` 갱신)가 있고, CI(`.github/workflows/check.yml`)는 lint → typecheck → test → build → test:flow 순서로 돕니다.
+
+## 호출하는 GenRank.com API 경로
+
+모두 `https://www.genrank.com/api/v2` 아래 경로로 **GET** 요청을 서버에서만 보냅니다(`Authorization: Bearer $GENRANK_API_KEY`, `language=ko`). 클라이언트는 `src/lib/genrank/client.ts`의 `genrank()`, 호출부는 `src/lib/genrank/load.ts`입니다.
+
+| HTTP | 경로 | 용도 | 호출 코드 |
 | --- | --- | --- | --- |
-| ![첫 화면: 견적 문자 위에 48만원을 동그라미 치고 6만 5,000원 비싸라고 적음](docs/phone-home.png) | ![이사 문자의 선금 30%에 표준약관 계약금 10%, 현금가에 현금영수증 의무발행 기준을 붙임](docs/phone-rules.png) | ![AI가 말한 값 221개 중 부가세를 밝힌 값은 7개, 모두 별도](docs/phone-vat.png) | ![업체 세 곳의 견적을 단가 순서로 놓고 승인, 보류, 반려를 찍음](docs/phone-box.png) |
+| GET | `/runs?scope=national`, `/runs?scope=regional` | 새 측정 주가 나왔는지 확인 | `src/lib/genrank/load.ts` `currentWeek()` |
+| GET | `/categories/{key}/history?weeks=4&top=20` | 최근 4주 순위 변동 | `src/lib/genrank/load.ts` `liveEdition()` |
+| GET | `/categories/{key}/matrix?limit=20` | AI별 업체 언급 횟수 | `src/lib/genrank/load.ts` `liveEdition()` |
+| GET | `/questions/results?slugs=…` | AI 답변 원문(`response_text`)에서 금액·전화번호 추출, 지역 언급 횟수 | `src/lib/genrank/load.ts` `liveEdition()`, `liveNational()` |
+| GET | `/categories/{key}/graph?nodes=20&domains=30` | 업체별 인용 출처 | `src/lib/genrank/load.ts` `liveSources()` |
+| GET | `/regions`, `/entities/{id}` | 저장본(`src/data/*.json`) 생성 때만 | `scripts/snapshot.ts` `get()` |
 
-## 빈 결과, 느린 응답, API 오류를 화면에서 알립니다
+## 빈 결과, 느린 응답, 오류 안내
 
-자료를 받아 오는 모든 화면이 안내 하나(`src/components/state-notice.tsx`)를 함께 쓰고, 요청은 모두 `src/lib/fetch-json.ts`를 거쳐 15초 한도와 실패 이유를 나눕니다. 어느 경우든 이유와 다음에 할 일을 적고, 다시 받을 수 있으면 [다시 불러오기]를 둡니다.
+화면이 서버에 묻는 요청은 모두 `src/lib/fetch-json.ts`를 거칩니다(15초 한도, `failureOf()`가 `offline`·`timeout`·`server`로 나눔). 서버가 GenRank.com을 부를 때는 `src/lib/genrank/client.ts`가 8초 한도를 겁니다. 자료를 받아 오는 모든 화면은 `src/components/state-notice.tsx`의 `StateNotice` 하나를 함께 쓰고, 아래 문구를 그대로 띄웁니다. **[다시 불러오기]** 버튼(`min-h-11`, 높이 44px)은 `onRetry`가 넘어온 경우(인터넷 끊김·15초 초과·서버 오류)에만 나옵니다.
+
+| 상황 | 화면에 나오는 문구 (제목 / 본문) | 기준·코드 | 나오는 화면 |
+| --- | --- | --- | --- |
+| **느린 응답**: 응답을 기다리는 중 3초가 지나면 | "AI 답변에서 값을 찾는 중입니다" / "평소보다 늦어지고 있습니다. GenRank가 8초 안에 답하지 않으면 저장해 둔 자료로 보여 드립니다." | `state-notice.tsx` `loading`, `src/app/globals.css` `--animate-late: late 1ms 3s both` | 견적 판정, 업체 고르기 |
+| **느린 응답**: 15초 초과 | "응답이 너무 늦습니다" / "15초를 기다렸지만 답이 오지 않았습니다. 잠시 뒤 다시 불러와 주세요." + [다시 불러오기] | `fetch-json.ts` `TIMEOUT_MS = 15_000`, `TimeoutError` → `timeout` | 견적 판정, 비교견적함, 계약 달력, 저장한 기안, 업체 고르기, 카카오맵 대조 |
+| **오류**: 인터넷 끊김 | "인터넷이 끊겨 있습니다" / "연결되면 다시 불러오기를 눌러 주세요. 적어 둔 내용은 그대로 남아 있습니다." + [다시 불러오기] | `failureOf()`: `navigator.onLine === false` → `offline` | 위와 같음 |
+| **오류**: 서버 오류 | "자료를 불러오지 못했습니다" / "서버에 문제가 생겼습니다. 잠시 뒤 다시 불러와 주세요." + [다시 불러오기] | 2xx가 아닌 응답(`HttpError`)이거나 이유를 못 가림 → `server` | 위와 같음 |
+| **빈 결과**: AI 답변의 값이 3개보다 적음 | "이번 주에는 견줄 값이 없습니다" / "AI 답변에 나온 값이 3개보다 적어 도장을 찍지 않습니다. 업체 두 곳 이상에서 견적을 받아 비교하세요." | `StateNotice state="few"` | 견적 판정, 비교견적함 |
+| **빈 결과**: AI 절반 이상이 말한 업체가 없음 | "AI 절반 이상이 말한 업체가 없습니다" / "이 지역은 AI 답변만으로 선정 근거를 대기 어렵습니다. 아래의 근거가 부족한 업체를 보거나 견적을 직접 받아 비교하세요." | `StateNotice state="noVendors"` | 지역별 업체 (`src/app/c/[category]/[region]/page.tsx`) |
+| **빈 결과**: AI 답변에 전화번호가 없음 | "AI 답변에서 전화번호를 찾지 못했습니다" / "이번 주에 번호를 적은 AI가 없습니다. 업체 홈페이지나 지도에서 번호를 확인하세요." | `StateNotice state="noPhones"` | 지역별 업체, 업체 판정 (`src/components/phones.tsx`) |
+| **빈 결과**: 이번 주 답변에 없는 업체 | "이번 주 답변에는 이 업체가 없습니다" | `src/app/c/[category]/[region]/[vendor]/page.tsx` (`unknown_vendor`) | 업체 판정 |
+| **문자를 읽지 못함**: 종류·금액이 없음 | "무슨 견적인지 읽지 못했습니다" / "위에서 견적 종류를 골라 주세요. 청소, 이사(1톤, 5톤), 방역, 에어컨 설치, 인테리어, 케이터링, 기장료, 노무 상담을 읽을 수 있습니다." · "금액을 찾지 못했습니다" / "문자에 “48만 원”이나 “480,000원”처럼 적힌 금액이 있는지 보고, 없으면 위에 직접 적어 주세요." | `StateNotice state="noItem"` · `"noMoney"` | 견적 판정 (`src/components/quote-desk.tsx`) |
+| **GenRank.com이 답하지 않을 때**: 8초 초과·한도 초과(429)·인증 거절(401/403)·5xx | "자료 조회 한도에 걸려 저장해 둔 12월 20일 주 자료로 보여 드립니다. 숫자는 그 주의 실제 GenRank 응답입니다." (앞말은 이유에 따라 "실시간 연결이 설정되지 않아"·"실시간 연결이 거절되어"·"자료 조회 한도에 걸려"·"GenRank 응답이 늦어"·"GenRank에 연결되지 않아"·"새 측정 주를 집계하는 중이라") | `src/lib/genrank/client.ts` `TIMEOUT_MS = 8_000`, `src/components/data-notice.tsx` `REASON` | 자료가 있는 모든 페이지 (첫 화면, 견적·업종·지역·업체·질문, 우리 회사 기안 점검) |
+| **서버가 그리는 중 느릴 때**: 3초가 지나면 | "GenRank 응답이 늦어지고 있습니다. 8초 안에 오지 않으면 저장해 둔 자료로 보여 드립니다." | `src/components/paper.tsx` `Loading` (`animate-late`) | 서버에서 자료를 처음 그리는 페이지 (견적·업종·지역·업체·답 쓰기) |
 
 | 인터넷이 끊겼을 때 | GenRank가 답하지 않아 저장본을 쓸 때 | 문자를 읽지 못했을 때 |
 | --- | --- | --- |
 | ![인터넷이 끊겨 있습니다, 다시 불러오기](docs/phone-offline.png) | ![저장해 둔 12월 20일 주 자료로 보여 드립니다](docs/phone-snapshot.png) | ![무슨 견적인지 읽지 못했습니다, 종류 고르기](docs/phone-unread.png) |
 
-| 상황 | 화면에 나오는 말 | 나오는 곳 |
-| --- | --- | --- |
-| **빈 결과**: 값이 3개보다 적음 | "이번 주에는 견줄 값이 없습니다" | 견적 판정, 비교견적함 |
-| **빈 결과**: AI 절반 이상이 말한 업체가 없음 | "AI 절반 이상이 말한 업체가 없습니다" | 지역별 업체 |
-| **빈 결과**: 답변에 번호가 없음 | "AI 답변에서 전화번호를 찾지 못했습니다" | 지역별 업체, 업체 판정 |
-| **빈 결과**: 이번 주 답변에 없는 업체 | "이번 주 답변에는 이 업체가 없습니다" | 업체 판정 |
-| **느린 응답**: 3초가 지남 | "평소보다 늦어지고 있습니다", 페이지를 열 때는 "GenRank 응답이 늦어지고 있습니다" | 견적 판정, 업체 고르기, 견적·업종·지역·업체 페이지 |
-| **느린 응답**: 15초가 지남 | "응답이 너무 늦습니다" | 견적 판정, 비교견적함, 계약 달력, 저장한 기안, 업체 고르기, 카카오맵 대조 |
-| **API 오류**: 서버 오류 | "자료를 불러오지 못했습니다" | 위와 같음 |
-| **API 오류**: 인터넷 끊김 | "인터넷이 끊겨 있습니다" | 위와 같음 |
-| **API 오류**: GenRank의 한도 초과(429), 키 거절(401), 장애(503), 8초 넘음 | "자료 조회 한도에 걸려 저장해 둔 12월 20일 주 자료로 보여 드립니다"처럼 이유와 측정 주 | 자료가 있는 모든 페이지 (`src/components/data-notice.tsx`) |
-| 문자에서 종류나 금액을 찾지 못함 | "무슨 견적인지 읽지 못했습니다", "금액을 찾지 못했습니다" | 견적 판정 |
+`e2e/states.spec.ts`가 브라우저에서 서버 오류(500 → [다시 불러오기] → 판정), 인터넷 끊김, 응답 지연(3초 늦어짐 안내와 15초 초과), 빈 결과("이번 주에는 견줄 값이 없습니다"), 업체 목록·비교견적함의 같은 안내를 확인합니다. `tests/load.test.ts`의 "장애 대응"이 키 없음, 429(한도 초과·`retry-after` 대기), 401, 503, 시간 초과, 깨진 JSON, 목록에 없는 조합 거절을 확인합니다. 둘 다 GitHub Actions(`.github/workflows/check.yml`)에서 돕니다.
 
-`e2e/states.spec.ts`가 브라우저에서 빈 결과, 15초 초과, 서버 오류, 인터넷 끊김을 일으켜 안내와 [다시 불러오기]를 확인하고, `tests/load.test.ts`가 429, 401, 503, 시간 초과, 깨진 JSON을 확인합니다. 둘 다 GitHub Actions에서 돕니다.
+## 첫 화면과 사용 흐름
+
+첫 화면(`/`, `src/app/page.tsx`)은 위에서부터 제목 → 답변 원문에서 찾은 사실 한 줄(`src/components/headline.tsx`) → 견적 넣기(`src/components/quote-desk.tsx`: [견적 문자 붙여 넣기]·[금액만 적기] 탭, 예시 견적 문자와 빨간펜·도장) → 비교견적함 → 부가세·번호·금액 사실 순서입니다. 저장한 견적이나 계약이 있으면 맨 위에 "지난번과 달라진 것"(`src/components/since.tsx`)이 뜹니다.
+
+1. 열자마자 "부산 30평 입주청소 총 48만원 …" 예시 문자가 빨간펜과 도장까지 찍힌 채로 보입니다. **[다른 예시 보기]**를 누르면 5톤 포장이사, 방역, 기장료, 에어컨 예시로 바뀝니다.
+2. **[내가 받은 견적 문자 넣기]**를 누르면 붙여 넣는 칸이 열립니다. **[금액만 적기]**나 **[고치기]**로 금액만 직접 적을 수도 있습니다. 문자는 브라우저 안에서만 읽고 서버로 보내지 않습니다(`src/lib/quotes/letter.ts`).
+3. 도장 아래의 [...으로 조정 문자 복사](비쌀 때) 또는 [포함 항목 묻는 문자 복사], [결재 문서용 복사], [부장님께 보내기]로 이어서 처리합니다.
+4. 비교견적함의 **[예시 세 장으로 미리 보기]**를 누르면 업체 세 곳을 견준 표가 나옵니다(`src/components/quote-box.tsx`).
+
+휴대폰 360·390·430px에서는 옆으로 넘침 0px, 스크롤 없이 견적 문자·도장·[내가 받은 견적 문자 넣기]까지 보이고, 누르는 곳은 44px 이상, 본문 16px, 가장 낮은 명암비 4.8:1입니다. 768px 태블릿은 한 단, 1280px 컴퓨터는 두 단으로 바뀌고 오른쪽 단에 "이번엔 당신이 부장입니다" 체험(`src/game/boss-game.tsx`)이 붙습니다. 잰 값은 [docs/phone-check.md](docs/phone-check.md), 재는 코드는 `scripts/phone-check.mjs`에 있습니다.
+
+| 견적 문자에 빨간펜 | 문자 속 말과 맞는 규정 | 이 서비스가 찾은 사실 | 비교견적함 |
+| --- | --- | --- | --- |
+| ![첫 화면: 견적 문자 위에 48만원을 동그라미 치고 6만 5,000원 비싸라고 적음](docs/phone-home.png) | ![이사 문자의 선금 30%에 표준약관 계약금 10%, 현금가에 현금영수증 의무발행 기준을 붙임](docs/phone-rules.png) | ![AI가 말한 값 221개 중 부가세를 밝힌 값은 7개, 모두 별도](docs/phone-vat.png) | ![업체 세 곳의 견적을 단가 순서로 놓고 승인, 보류, 반려를 찍음](docs/phone-box.png) |
+
+**AI가 알려 준 견적 값 221개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 그래서 금액만 견주지 않고, 문자에 적힌 "부가세 별도", "선금", "당일 추가", "현금가"마다 표준약관, 법령, 판례, 피해 통계를 꺼내 옆에 놓습니다. (측정 주 2026-12-20)
 
 ## 페이지마다 제목, 설명, 공유 그림이 다릅니다
 
@@ -133,38 +174,6 @@
 에어컨 배관처럼 금액이 적힌 추가금은 AI 답변에 나온 값과 견줍니다.
 
 <img src="docs/phone-letter.png" width="240" alt="에어컨 견적: 배관값 25,000원 옆에 보통 1만 3,500원~1만 9,000원이야라고 적음">
-
-## 실행
-
-Node.js 22.18 이상이 필요합니다.
-
-```bash
-npm install
-cp .env.example .env.local   # GENRANK_API_KEY를 채웁니다. 비워 두면 스냅샷으로 동작합니다. KAKAO_REST_API_KEY는 없어도 됩니다.
-npm run dev
-```
-
-| 명령 | 하는 일 |
-| --- | --- |
-| `npm test` | 판정 규칙, 응답 정리, 장애 대응 테스트 |
-| `npm run build` 뒤 `npm run test:flow` | 업체 고르기부터 판정, 답 쓰기, 복사까지 브라우저로 확인 (키 없이 저장본으로 돎) |
-| `npm run typecheck` / `npm run lint` | 타입과 코드 검사 |
-| `npm run build` | 프로덕션 빌드 |
-| `node scripts/phone-check.mjs` | 휴대폰 배치를 재서 `docs/phone-check.md`에 적기 (Playwright 필요) |
-| `npm run answers` | 배포된 서비스의 `/api/prices`에서 값과 전화번호 저장본(`src/data/answers.json`) 다시 만들기 |
-| `npm run snapshot` | 실제 API 응답으로 `src/data`를 다시 만들기 (`GENRANK_API_KEY` 환경변수 필요) |
-
-## 쓴 GenRank.com API
-
-모두 `https://www.genrank.com/api/v2` 아래의 경로이고, 서버에서만 부릅니다(`src/lib/genrank/client.ts`, `src/lib/genrank/load.ts`).
-
-| 경로 | 쓰는 곳 |
-| --- | --- |
-| `GET /questions/results?slugs=…` | AI 답변 원문(`response_text`)에서 금액과 전화번호를 찾음. 지역 질문에서 업체가 언급된 횟수 |
-| `GET /categories/{key}/history` | 최근 4주 순위의 변동 |
-| `GET /categories/{key}/matrix` | AI마다 업체를 언급한 횟수 |
-| `GET /categories/{key}/graph` | 업체별 인용 출처 |
-| `GET /runs` | 새 측정 주가 나왔는지 확인 |
 
 ## 이 서비스에서만 볼 수 있는 사실
 
