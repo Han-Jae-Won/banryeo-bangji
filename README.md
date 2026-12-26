@@ -74,6 +74,114 @@ npm run lint && npm run typecheck    # 코드·타입 검사
 
 **AI가 알려 준 견적 값 221개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 그래서 금액만 견주지 않고, 문자에 적힌 "부가세 별도", "선금", "당일 추가", "현금가"마다 표준약관, 법령, 판례, 피해 통계를 꺼내 옆에 놓습니다. (측정 주 2026-12-20)
 
+## 디자인 시스템과 휴대폰 실측 근거
+
+디자인 값과 실측 근거를 한곳에 모았습니다. 글꼴·색·여백 수치는 `src/app/globals.css`·`src/app/layout.tsx`·`src/app/page.tsx`에서, 측정값은 [docs/phone-check.md](docs/phone-check.md)에서 그대로 옮겼습니다.
+
+### 글꼴 3종 (로컬 번들 — 외부 CDN 없음)
+
+`src/app/layout.tsx`가 npm 패키지의 CSS를 직접 import하므로 글꼴이 빌드에 함께 번들되고, 외부 CDN으로 보내는 요청은 없습니다.
+
+| 쓰임 | 글꼴 | 굵기 | 패키지 · import (`src/app/layout.tsx`) | CSS 변수 (`src/app/globals.css`) |
+| --- | --- | --- | --- | --- |
+| 본문·견적 문자·숫자·버튼 | Pretendard Variable | 가변 | `pretendard` `^1.3.9` · `pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css` | `--font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif` |
+| 서류 제목·화면 제목·도장 글자 | Nanum Myeongjo (나눔명조) | 800 | `@fontsource/nanum-myeongjo` `^5.3.1` · `@fontsource/nanum-myeongjo/800.css` | `--font-serif: "Nanum Myeongjo", "Apple SD Gothic Neo", serif` |
+| 부장님 빨간펜 손글씨 | Nanum Pen Script (나눔손글씨 펜) | 400 | `@fontsource/nanum-pen-script` `^5.3.1` · `@fontsource/nanum-pen-script/400.css` | `--font-pen: "Nanum Pen Script", "Nanum Myeongjo", cursive` |
+
+- `body`는 `font-family: var(--font-sans)`이고, 제목에는 Tailwind `font-serif`(`--font-serif`), 빨간펜 손글씨에는 `font-pen`(`--font-pen`, `src/components/red-pen.tsx`)을 씁니다.
+- 공유 그림(`/api/og`, `/api/card`, `/api/boss`)은 `src/lib/card-fonts.ts`가 저장소 안 `assets/fonts/Pretendard-Medium.otf`·`assets/fonts/Pretendard-Bold.otf`를 읽어 Pretendard 500·700으로 그립니다.
+
+### 색 토큰과 명암비
+
+`src/app/globals.css`의 `@theme`에 정의한 색 토큰입니다.
+
+| 토큰 | HEX | 쓰임 |
+| --- | --- | --- |
+| `--color-desk` | `#e9ecf0` | 책상 바탕(`body` 배경) |
+| `--color-paper` | `#ffffff` | 흰 종이 |
+| `--color-ink` | `#191f28` | 본문 글자 |
+| `--color-sub` | `#4e5968` | 보조 글자 |
+| `--color-line` | `#c9ced6` | 선·괘선 |
+| `--color-wash` | `#f3f5f7` | 옅은 회색 바탕 |
+| `--color-seal` | `#c81e2c` | 도장 빨강·빨간펜 |
+| `--color-pass` | `#1553b7` | 통과 파랑·포커스 링 |
+| `--color-fix` | `#8a5200` | 보완 갈색 |
+| `--color-folder` | `#1f4a3d` | 비닐 결재판 초록 |
+| `.letter` 바탕 | `#fffef9` | 견적 문자 종이 |
+
+색은 결재판 초록 `#1f4a3d`, 도장 빨강 `#c81e2c`, 글자 `#191f28`, 종이 `#fffef9`입니다.
+
+| 글자와 바탕 | 명암비 (WCAG AA는 4.5:1 이상) |
+| --- | --- |
+| 본문 글자, 흰 종이 | 16.6:1 |
+| 보조 글자, 회색 바탕 | 6.0:1 |
+| 도장 빨강, 흰 종이 | 5.7:1 |
+| 통과 파랑, 흰 종이 | 7.1:1 |
+| 보완 갈색, 흰 종이 | 6.4:1 |
+| 흰 글자, 결재판 초록 | 10.0:1 |
+
+첫 화면에서 실제로 잰 가장 낮은 명암비는 360×740·390×844·430×932 모두 **4.8:1**입니다. `scripts/phone-check.mjs`가 글자 색과 그 글자 뒤의 불투명한 바탕 색을 WCAG 대비 공식으로 계산해 가장 낮은 값을 적습니다.
+
+### 여백·터치·접근성 기준
+
+휴대폰 화면 규격 (360px 폭 기준, `src/app/globals.css`)
+
+| 요소 | 값 |
+| --- | --- |
+| 화면 제목 | 나눔명조 800, 28px (`src/app/page.tsx` `text-[1.75rem]`) |
+| 업체 이름 | 나눔명조 800, 26px부터 |
+| 본문 | Pretendard, 16px, 줄 간격 28px |
+| 화면 양옆 여백 / 종이 안쪽 여백 | 16px / 16px |
+| 누르는 곳 | 높이 44px 이상, 승인과 반려는 56px 이상 |
+
+- 양옆 여백: `header`·`main`·`footer` 모두 `px-4`(16px)와 `max-w-5xl`(`src/app/layout.tsx`), 종이 안쪽은 `src/components/quote-desk.tsx` `px-4 pb-5 pt-4 sm:px-5`(16px)입니다.
+- 줄바꿈: `body { word-break: keep-all; overflow-wrap: anywhere; }` — 한국어 단어 중간에서 줄이 끊기지 않게 합니다.
+- 포커스 링: `:focus-visible { outline: 3px solid var(--color-pass); outline-offset: 2px; }` = `3px solid #1553b7`.
+- 누르는 곳: 버튼·링크는 `min-h-11`(2.75rem = 44px) 이상, 승인·반려 도장 버튼은 `min-h-14`(3.5rem = 56px)입니다(`src/components/approval.tsx`).
+- 옆 넘침: `main { overflow-x: clip; }` — 도장이 찍히는 순간 커지는 크기가 화면을 넓히지 않습니다.
+- 움직임 줄이기: `@media (prefers-reduced-motion: reduce)`에서 모든 요소와 `::before`·`::after`의 `animation-duration`·`transition-duration`을 `1ms !important`로 줄여 도장 애니메이션을 끕니다.
+
+### 휴대폰·태블릿·데스크톱 실측 (`docs/phone-check.md`)
+
+`scripts/phone-check.mjs`가 Chromium으로 실제 페이지를 열어 잰 값이고, 손으로 고치지 않습니다. 아래 표는 [docs/phone-check.md](docs/phone-check.md)의 값을 그대로 옮겼습니다.
+
+**휴대폰 세 크기의 첫 화면**
+
+| 화면 | 옆으로 넘침 | 견적 문자와 도장이 끝나는 곳 | [내가 받은 견적 문자 넣기]가 끝나는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 360×740 | 0px | 658px | 718px | 모두 보임 | 52px | 16px | 4.8:1 |
+| 390×844 | 0px | 622px | 682px | 모두 보임 | 52px | 16px | 4.8:1 |
+| 430×932 | 0px | 587px | 647px | 모두 보임 | 52px | 16px | 4.8:1 |
+
+**첫 화면을 위에서부터 (390×844)**
+
+| 무엇 | 위에서 | 높이 | 폭 | 글자 | 스크롤 없이 |
+| --- | --- | --- | --- | --- | --- |
+| 제목 | 60px | 70px | 358px | Nanum Myeongjo 28px 800 | 보임 |
+| 넣는 방법 고르기 | 218px | 52px | 310px | Pretendard Variable 16px 400 | 보임 |
+| 견적 문자와 빨간펜, 도장 | 314px | 308px | 310px | Pretendard Variable 16px 400 | 보임 |
+| 내가 받은 견적 문자 넣기 | 630px | 52px | 310px | Pretendard Variable 18px 700 | 보임 |
+| 부장님 한마디와 얼마나 비싼지 | 750px | 1504px | 310px | Pretendard Variable 16px 400 | 보임 |
+| 비교견적함 | 2310px | 264px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 부가세 이야기 | 2602px | 601px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 번호와 금액 이야기 | 3230px | 739px | 358px | Pretendard Variable 16px 400 | 아래 |
+
+**화면 폭 여섯, 페이지 다섯** — 320·360·390·430·768·1280px 폭에서 다섯 페이지(`/`, `/q/move-in-cleaning/busan?p=480000&n=30`, `/c/pest-control/daegu`, `/check`, `/c/pest-control/busan/세스코/reply`)를 30번 잰 결과입니다. 문장 속 링크는 글줄 높이를 따르므로 누르는 곳에서 뺐습니다.
+
+| 페이지 | 잰 화면 폭 | 옆으로 넘침 | 누르는 곳 | 44px보다 낮은 곳 | 가장 작은 글자 |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 320·360·390·430·768·1280px | 없음 | 125곳 | 0곳 | 12px |
+| `/q/move-in-cleaning/busan?p=480000&n=30` | 같음 | 없음 | 40곳 | 0곳 | 14px |
+| `/c/pest-control/daegu` | 같음 | 없음 | 32곳 | 0곳 | 14px |
+| `/check` | 같음 | 없음 | 9곳 | 0곳 | 14px |
+| `/c/pest-control/busan/세스코/reply` | 같음 | 없음 | 1곳 | 0곳 | 14px |
+
+30번 모두 옆으로 넘침은 `없음`, 44px보다 낮은 곳은 0곳이었습니다. 문장 속 링크를 뺀 누르는 곳은 모두 높이 44px 이상입니다.
+
+재현: `npm run build && npm start`로 서버를 띄운 뒤 `node scripts/phone-check.mjs`(기본 주소 `http://localhost:3000`, playwright가 없으면 `npx -y -p playwright node scripts/phone-check.mjs`). 결과는 `docs/phone-check.md`에 다시 씁니다.
+
+화면 캡처는 `docs/phone-*.png` 18장, `docs/tablet-home.png` 1장, `docs/desktop-home.png` 1장이 저장소에 있고, 아래 디자인·오류 안내·답 쓰기 절의 그림이 그 캡처입니다.
+
 ## 페이지별 검색·공유 메타데이터
 
 `src/app` 아래 10개 `page.tsx`가 모두 자기 파일 안에서 `generateMetadata`(숫자가 바뀌는 페이지) 또는 `export const metadata`(고정 페이지)로 메타데이터를 직접 적습니다. 공통으로 `title`, `description`, `alternates: { canonical }`, `openGraph: { title, description, url, images, siteName: "반려방지", locale: "ko_KR", type: "website" }`, `twitter: { card: "summary_large_image", title, description, images }`를 두고, `images`는 `[{ url: <아래 og:image>, width: 1200, height: 630, alt: <title> }]`입니다. 이전에 쓰던 `src/lib/page-head.ts`의 `pageHead()`가 만들던 것과 같은 값이므로 생성되는 `<meta>` 태그는 그대로입니다. 예시 값은 저장본(측정 주 2026-12-20) 기준입니다.
@@ -92,16 +200,6 @@ npm run lint && npm run typecheck    # 코드·타입 검사
 | `/result` (`?c=&r=&v=`) | `src/app/result/page.tsx` | **title** `기안 이동 중`<br>**description** 예전 공유 주소를 새 결과 주소로 이동합니다.<br>**canonical** 없음(지정하지 않음, 리다이렉트만 함) | 없음(지정하지 않아 `layout.tsx`의 기본 `openGraph`만 상속) | **아님**: `robots: { index: false, follow: false }` (`noindex, nofollow`) |
 
 설명도 페이지마다 다릅니다. `/q/move-in-cleaning/busan`은 "AI 4곳의 답변에 나온 값 6개의 보통 범위는 평당 1만 2,500원~1만 3,900원입니다", `/b/세스코`는 "지역 질문 7개 중 3개에서 AI 절반 이상이 세스코 이름을 말했습니다"로 시작합니다. 그림은 `src/app/api/og/route.tsx`와 `src/app/api/card/route.tsx`가 그 페이지의 숫자로 그리고, 모든 페이지의 `images`에 `width: 1200, height: 630`과 `alt: <title>`이 들어갑니다. `e2e/head.spec.ts`가 아홉 페이지를 열어 제목과 설명이 서로 겹치지 않는지, 그림이 실제로 열리는지 확인합니다. 답 쓰기 페이지와 `/result`만 `noindex`이고, 나머지는 검색에 싣습니다.
-
-## 휴대폰 화면을 실제로 잰 값
-
-| 휴대폰 화면 | 옆으로 넘침 | 견적 문자와 도장이 끝나는 곳 | [내가 받은 견적 문자 넣기]가 끝나는 곳 | 스크롤 없이 | 큰 버튼 | 본문 | 가장 낮은 명암비 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 360×740 | 0px | 658px | 718px | 모두 보임 | 52px | 16px | 4.8:1 |
-| 390×844 | 0px | 622px | 682px | 모두 보임 | 52px | 16px | 4.8:1 |
-| 430×932 | 0px | 587px | 647px | 모두 보임 | 52px | 16px | 4.8:1 |
-
-문장 속 링크를 뺀 누르는 곳은 모두 높이 44px 이상입니다. `scripts/phone-check.mjs`가 브라우저의 휴대폰 크기에서 잰 값이고, 전체 기록은 [docs/phone-check.md](docs/phone-check.md)에 있습니다. 색은 결재판 초록 `#1f4a3d`, 도장 빨강 `#c81e2c`, 글자 `#191f28`, 종이 `#fffef9`입니다.
 
 ## 다시 여는 이유: 달라진 것만 맨 위에
 
@@ -235,26 +333,7 @@ GenRank 자료로 센 사실은 모두 측정 주마다 다시 계산합니다(`
 - 색: 빨강은 도장과 막힌 근거, 파랑은 통과한 근거, 초록은 결재판에만 씁니다.
 - 크기: 360px 폭을 기준으로 만들었고, 버튼은 44px 이상입니다.
 
-휴대폰 화면 규격 (360px 폭 기준, `src/app/globals.css`)
-
-| 요소 | 값 |
-| --- | --- |
-| 화면 제목 | 나눔명조 800, 28px |
-| 업체 이름 | 나눔명조 800, 26px부터 |
-| 본문 | Pretendard, 16px, 줄 간격 28px |
-| 화면 양옆 여백 / 종이 안쪽 여백 | 16px / 16px |
-| 누르는 곳 | 높이 44px 이상, 승인과 반려는 56px 이상 |
-
-| 글자와 바탕 | 명암비 (WCAG AA는 4.5:1 이상) |
-| --- | --- |
-| 본문 글자, 흰 종이 | 16.6:1 |
-| 보조 글자, 회색 바탕 | 6.0:1 |
-| 도장 빨강, 흰 종이 | 5.7:1 |
-| 통과 파랑, 흰 종이 | 7.1:1 |
-| 보완 갈색, 흰 종이 | 6.4:1 |
-| 흰 글자, 결재판 초록 | 10.0:1 |
-
-화면 폭 여섯(320, 360, 390, 430, 768, 1280px)과 페이지 다섯을 실제 브라우저로 열어 쟀습니다. 옆으로 넘치는 화면이 없고, 문장 속 링크를 뺀 누르는 곳은 모두 44px 이상입니다. 잰 값은 [docs/phone-check.md](docs/phone-check.md), 재는 코드는 `scripts/phone-check.mjs`에 있습니다. 움직임 줄이기를 켠 기기에서는 도장 애니메이션을 끕니다.
+글꼴·색 토큰·명암비·여백·터치 기준과 휴대폰·태블릿·데스크톱 실측 표는 위 [디자인 시스템과 휴대폰 실측 근거](#디자인-시스템과-휴대폰-실측-근거) 절에 모았습니다. 움직임 줄이기를 켠 기기에서는 도장 애니메이션을 끕니다.
 
 ## 견적 금액 결재
 
