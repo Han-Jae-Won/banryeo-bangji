@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BossGame, type Challenge } from "@/game/boss-game";
+import { AiExpose } from "@/components/ai-expose";
 import { Contracts } from "@/components/contracts";
 import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
@@ -62,6 +63,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <Suspense fallback={<Headline {...snapshotBoard()} />}><LiveHeadline /></Suspense>
         <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example paste />}><LiveQuote /></Suspense>
         <QuoteBox regions={catalog.regions} />
+        <AiExpose />
         <Contracts />
         <SavedDrafts />
         <ReplyList />
