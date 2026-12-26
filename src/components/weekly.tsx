@@ -5,7 +5,7 @@ import { brandPath, nextMeasure, weekName } from "@/lib/labels";
 /** 매주 다시 올 이유: 지난주와 달라진 순위와 다음 측정일 */
 export function Weekly({ week, moves }: Pick<HomeData, "week" | "moves">) {
   return (
-    <section aria-labelledby="weekly" className="bg-paper px-4 pb-4 pt-4 sm:px-6">
+    <section aria-labelledby="weekly" className="scroll-mt-4 bg-paper px-4 pb-4 pt-4 sm:px-6">
       <h2 id="weekly" className="font-serif text-xl font-extrabold">지난주 근거로 올리면 틀립니다</h2>
       <p className="mt-1 leading-6 text-sub">{weekName(week)}에 전국 순위가 크게 바뀐 업체입니다.</p>
       <ul className="mt-2">

@@ -46,7 +46,8 @@ const first = () => {
   const ratios = texts.map((e) => { const [a, b] = [light(rgb(getComputedStyle(e).color)), light(back(e))].sort((x, y) => y - x); return (a + 0.05) / (b + 0.05); });
   const button = document.querySelector("main button.bg-seal").getBoundingClientRect();
   const letter = document.querySelector(".letter").getBoundingClientRect();
-  return { over: document.documentElement.scrollWidth - innerWidth, letter: Math.round(letter.bottom), button: Math.round(button.bottom), tall: Math.round(button.height), body: getComputedStyle(document.querySelector(".letter p")).fontSize, contrast: Math.min(...ratios).toFixed(1) };
+  const week = document.querySelector("#week-change").getBoundingClientRect();
+  return { over: document.documentElement.scrollWidth - innerWidth, letter: Math.round(letter.bottom), button: Math.round(button.bottom), week: Math.round(week.top), tall: Math.round(button.height), body: getComputedStyle(document.querySelector(".letter p, textarea.letter")).fontSize, contrast: Math.min(...ratios).toFixed(1) };
 };
 const phones = await Promise.all([[360, 740], [390, 844], [430, 932]].map(async ([width, height]) => {
   const view = await browser.newPage({ viewport: { width, height }, locale: "ko-KR" });
@@ -60,8 +61,9 @@ await page.goto(host, { waitUntil: "networkidle" });
 // 저장본 안내가 떠 있으면 평소 배치가 아니므로 빼고 잰다.
 await page.addStyleTag({ content: "main p[role=status].mb-3 { display: none }" });
 const PARTS = [
-  ["제목", "main h1"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자와 빨간펜, 도장", ".letter"], ["내가 받은 견적 문자 넣기", "main button.bg-seal"],
-  ["부장님 한마디와 얼마나 비싼지", "[aria-live=polite]"], ["비교견적함", "#box"], ["부가세 이야기", "section:has(> #vat)"], ["번호와 금액 이야기", "section:has(> #papers)"],
+  ["제목", "main h1"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자 입력창", "main textarea.letter"], ["빨간펜 받기", "main button.bg-seal"],
+  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["이번 주 시세 변동", "section[aria-labelledby='week-change']"],
+  ["비교견적함", "#box"], ["부가세 이야기", "section:has(> #vat)"], ["번호와 금액 이야기", "section:has(> #papers)"],
 ];
 const parts = await page.evaluate((list) => list.map(([name, css]) => {
   const e = document.querySelector(css);
@@ -77,9 +79,9 @@ writeFileSync("docs/phone-check.md", `# 휴대폰 화면을 잰 값
 
 ## 휴대폰 세 크기의 첫 화면
 
-| 화면 | 옆으로 넘침 | 견적 문자와 도장이 끝나는 곳 | [내가 받은 견적 문자 넣기]가 끝나는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.letter}px | ${p.button}px | ${p.button <= p.height ? "모두 보임" : p.letter <= p.height ? "도장까지" : "일부"} | ${p.tall}px | ${p.body} | ${p.contrast}:1 |`).join("\n")}
+| 화면 | 옆으로 넘침 | 견적 문자 입력창이 끝나는 곳 | [빨간펜 받기]가 끝나는 곳 | 이번 주 시세 변동이 시작하는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.letter}px | ${p.button}px | ${p.week}px | ${p.week <= p.height ? "시세 변동까지" : p.button <= p.height ? "입력창까지" : "일부"} | ${p.tall}px | ${p.body} | ${p.contrast}:1 |`).join("\n")}
 
 ## 첫 화면을 위에서부터 (390×844)
 
