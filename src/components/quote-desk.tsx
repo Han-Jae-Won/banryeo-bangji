@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { questionPath, quotePath, shortRegion } from "@/lib/labels";
 import type { Catalog } from "@/lib/genrank/types";
+import { failureOf, fetchJson, type LoadFailure } from "@/lib/fetch-json";
 import { keepLastQuote, noLastQuote, readLastQuote, saveLastQuote, type LastQuote } from "@/lib/last-quote";
 import { ITEMS, itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
@@ -17,7 +18,7 @@ import { InstallShare } from "./install-share";
 import { ContractForm } from "./contracts";
 import { Folder } from "./paper";
 import { QuoteSheet } from "./quote-sheet";
-import { failureOf, QuoteNotice, type QuoteState } from "./quote-states";
+import { StateNotice } from "./state-notice";
 import { RedPen } from "./red-pen";
 import { RuleList } from "./rule-list";
 
@@ -59,7 +60,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
   const [count, setCount] = useState(String(start.qty));
   const [touched, setTouched] = useState(!example);
   const [data, setData] = useState<ItemQuotes | null>(initial);
-  const [failed, setFailed] = useState<QuoteState | null>(null);
+  const [failed, setFailed] = useState<LoadFailure | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState("");
 
@@ -68,8 +69,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
   useEffect(() => {
     if (ready) return;
     const stop = new AbortController();
-    fetch(`/api/quotes?item=${slug}`, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(15_000)]) })
-      .then((r) => (r.ok ? (r.json() as Promise<ItemQuotes>) : Promise.reject(new Error(String(r.status)))))
+    fetchJson<ItemQuotes>(`/api/quotes?item=${slug}`, stop.signal)
       .then((d) => { setData(d); setFailed(null); })
       .catch((e) => { if (!stop.signal.aborted) setFailed(failureOf(e)); });
     return () => stop.abort();
@@ -184,9 +184,9 @@ export function QuoteDesk({ catalog, initial, start, example = false, paste = fa
         {!touched && last && <button type="button" onClick={() => reopen(last)} className="mt-2 flex min-h-12 w-full items-center justify-between gap-2 rounded-lg bg-wash px-3 text-left text-sm leading-5 hover:bg-desk"><span>지난번 견적 <strong>{itemOf(last.item)?.label} {won(last.total)}</strong><span className="block text-sub">{week && last.week !== week ? "그 사이 값이 새로 나왔습니다. 도장이 바뀌었는지 보세요" : "값은 매주 새로 나옵니다. 다음 주에 다시 판정하세요"}</span></span><span className="shrink-0 font-bold text-pass">다시 판정</span></button>}
 
         {!writing && <div className="mt-4 border-t-2 border-ink pt-4" aria-live="polite">
-          {unread && <QuoteNotice state={unread} />}
-          {!unread && !ready && <QuoteNotice state={failed ?? "loading"} onRetry={failed ? () => { setFailed(null); setAttempt((n) => n + 1); } : undefined} />}
-          {!unread && ready && !market && <QuoteNotice state="few" />}
+          {unread && <StateNotice state={unread} />}
+          {!unread && !ready && <StateNotice state={failed ?? "loading"} onRetry={failed ? () => { setFailed(null); setAttempt((n) => n + 1); } : undefined} />}
+          {!unread && ready && !market && <StateNotice state="few" />}
           {!unread && market && !verdict && <p className="leading-7">{item.qty ? `${item.qty.label}와 받은 금액을` : "받은 금액을"} 적으면 바로 도장을 찍어 드립니다.</p>}
           {!unread && market && verdict && total && (
             <>

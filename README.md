@@ -10,6 +10,47 @@
 | --- | --- | --- | --- |
 | ![첫 화면: 견적 문자 위에 48만원을 동그라미 치고 6만 5,000원 비싸라고 적음](docs/phone-home.png) | ![이사 문자의 선금 30%에 표준약관 계약금 10%, 현금가에 현금영수증 의무발행 기준을 붙임](docs/phone-rules.png) | ![AI가 말한 값 221개 중 부가세를 밝힌 값은 7개, 모두 별도](docs/phone-vat.png) | ![업체 세 곳의 견적을 단가 순서로 놓고 승인, 보류, 반려를 찍음](docs/phone-box.png) |
 
+## 빈 결과, 느린 응답, API 오류를 화면에서 알립니다
+
+자료를 받아 오는 모든 화면이 안내 하나(`src/components/state-notice.tsx`)를 함께 쓰고, 요청은 모두 `src/lib/fetch-json.ts`를 거쳐 15초 한도와 실패 이유를 나눕니다. 어느 경우든 이유와 다음에 할 일을 적고, 다시 받을 수 있으면 [다시 불러오기]를 둡니다.
+
+| 인터넷이 끊겼을 때 | GenRank가 답하지 않아 저장본을 쓸 때 | 문자를 읽지 못했을 때 |
+| --- | --- | --- |
+| ![인터넷이 끊겨 있습니다, 다시 불러오기](docs/phone-offline.png) | ![저장해 둔 12월 20일 주 자료로 보여 드립니다](docs/phone-snapshot.png) | ![무슨 견적인지 읽지 못했습니다, 종류 고르기](docs/phone-unread.png) |
+
+| 상황 | 화면에 나오는 말 | 나오는 곳 |
+| --- | --- | --- |
+| **빈 결과**: 값이 3개보다 적음 | "이번 주에는 견줄 값이 없습니다" | 견적 판정, 비교견적함 |
+| **빈 결과**: AI 절반 이상이 말한 업체가 없음 | "AI 절반 이상이 말한 업체가 없습니다" | 지역별 업체 |
+| **빈 결과**: 답변에 번호가 없음 | "AI 답변에서 전화번호를 찾지 못했습니다" | 지역별 업체, 업체 판정 |
+| **빈 결과**: 이번 주 답변에 없는 업체 | "이번 주 답변에는 이 업체가 없습니다" | 업체 판정 |
+| **느린 응답**: 3초가 지남 | "평소보다 늦어지고 있습니다", 페이지를 열 때는 "GenRank 응답이 늦어지고 있습니다" | 견적 판정, 업체 고르기, 견적·업종·지역·업체 페이지 |
+| **느린 응답**: 15초가 지남 | "응답이 너무 늦습니다" | 견적 판정, 비교견적함, 계약 달력, 저장한 기안, 업체 고르기, 카카오맵 대조 |
+| **API 오류**: 서버 오류 | "자료를 불러오지 못했습니다" | 위와 같음 |
+| **API 오류**: 인터넷 끊김 | "인터넷이 끊겨 있습니다" | 위와 같음 |
+| **API 오류**: GenRank의 한도 초과(429), 키 거절(401), 장애(503), 8초 넘음 | "자료 조회 한도에 걸려 저장해 둔 12월 20일 주 자료로 보여 드립니다"처럼 이유와 측정 주 | 자료가 있는 모든 페이지 (`src/components/data-notice.tsx`) |
+| 문자에서 종류나 금액을 찾지 못함 | "무슨 견적인지 읽지 못했습니다", "금액을 찾지 못했습니다" | 견적 판정 |
+
+`e2e/states.spec.ts`가 브라우저에서 빈 결과, 15초 초과, 서버 오류, 인터넷 끊김을 일으켜 안내와 [다시 불러오기]를 확인하고, `tests/load.test.ts`가 429, 401, 503, 시간 초과, 깨진 JSON을 확인합니다. 둘 다 GitHub Actions에서 돕니다.
+
+## 페이지마다 제목, 설명, 공유 그림이 다릅니다
+
+아홉 종류의 페이지가 모두 `src/lib/page-head.ts`의 `pageHead()`로 자기 제목, 설명(meta description), 대표 주소, 공유 그림(og:image)을 답니다. 숫자가 바뀌는 페이지는 `generateMetadata`에서 그 페이지의 이번 주 값으로 만듭니다.
+
+| 페이지 | 제목 (2026-12-20 주) | 공유 그림에 그리는 것 | 코드 |
+| --- | --- | --- | --- |
+| `/` | 반려방지, 이 견적 통과될까? | 예시 견적의 판정 | `src/app/page.tsx` |
+| `/q/bookkeeping` | 개인사업자 기장료, 얼마면 결재가 통과될까 | 기장료의 이번 주 값 | `src/app/q/[item]/page.tsx` |
+| `/q/move-in-cleaning/busan` | 부산 입주·이사 청소 비용, 얼마면 결재가 통과될까 | 부산 청소의 이번 주 값 | `src/app/q/[item]/[region]/page.tsx` |
+| `/c/pest-control` | 방역·해충방제 업체 선정, 지역마다 누구로 올려야 할까 | 전국 1위가 안 나오는 지역 수 | `src/app/c/[category]/page.tsx` |
+| `/c/pest-control/daegu` | 대구 방역·해충방제 업체, 누구로 올려야 결재가 통과될까 | AI 절반 이상이 말한 업체 | `src/app/c/[category]/[region]/page.tsx` |
+| `/c/pest-control/busan/세스코` | 부산광역시 방역·해충방제 업체 세스코, 결재 올려도 될까? 사전 점검 승인 | 승인, 조건부 승인, 반려 도장 | `src/app/c/[category]/[region]/[vendor]/page.tsx` |
+| `/c/pest-control/busan/세스코/reply` | 부산광역시 방역·해충방제 업체 세스코, 부장님께 드릴 답 쓰기 | 그 업체의 도장 | `src/app/c/[category]/[region]/[vendor]/reply/page.tsx` |
+| `/b/세스코` | 세스코, 우리 지역에서 결재 올려도 될까 | 근거가 충분한 지역 수 | `src/app/b/[slug]/page.tsx` |
+| `/check` | 우리 회사 기안 점검 | 네 가지 질문 | `src/app/check/page.tsx` |
+
+설명도 다릅니다. `/q/move-in-cleaning/busan`은 "AI 4곳의 답변에 나온 값 6개의 보통 범위는 평당 1만 2,500원~1만 3,900원입니다", `/b/세스코`는 "지역 질문 7개 중 3개에서 AI 절반 이상이 세스코 이름을 말했습니다"로 시작합니다. 그림은 `src/app/api/og/route.tsx`와 `src/app/api/card/route.tsx`가 그 페이지의 숫자로 그립니다. `e2e/head.spec.ts`가 아홉 페이지를 열어 제목과 설명이 서로 겹치지 않는지, 그림이 실제로 열리는지 확인합니다. 답 쓰기 페이지만 그 업체의 판정 그림을 함께 씁니다.
+
 ## 휴대폰 화면을 실제로 잰 값
 
 | 휴대폰 화면 | 옆으로 넘침 | 견적 문자와 도장이 끝나는 곳 | [내가 받은 견적 문자 넣기]가 끝나는 곳 | 스크롤 없이 | 큰 버튼 | 본문 | 가장 낮은 명암비 |
@@ -162,66 +203,6 @@ GenRank 자료로 센 사실은 모두 측정 주마다 다시 계산합니다(`
 - 다시 열 때마다 그 주의 값으로 도장을 다시 찍습니다. "승인에서 반려로 바뀌었습니다"처럼 달라진 견적을 짚어 줍니다.
 
 가입은 없고 그 브라우저에만 저장합니다. 코드는 `src/lib/quote-box.ts`와 `src/components/quote-box.tsx`에 있습니다.
-
-## 페이지마다 다른 제목, 설명, 공유 그림
-
-여덟 종류의 페이지가 저마다 제목과 설명을 달고, 내용이 바뀌는 일곱 종류는 `generateMetadata`에서 그 페이지의 숫자로 만듭니다. 예를 들어 `src/app/q/[item]/[region]/page.tsx`는 이렇게 답니다.
-
-```tsx
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const p = await params;
-  const head = await quoteHead(p.item, p.region, await searchParams); // 이 견적, 이 지역의 이번 주 값
-  const { title, description, canonical, image } = head;
-  const images = [{ url: image, width: 1200, height: 630, alt: title }];
-  return {
-    title, description, alternates: { canonical },
-    openGraph: { title, description, url: canonical, images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
-}
-```
-
-| 페이지 | 제목 (2026-12-20 주) | 공유 그림에 그리는 것 | 코드 |
-| --- | --- | --- | --- |
-| `/` | 반려방지, 이 견적 통과될까? | 예시 견적의 판정 | `src/app/page.tsx` |
-| `/q/bookkeeping` | 개인사업자 기장료, 얼마면 결재가 통과될까 | 기장료의 이번 주 값 | `src/app/q/[item]/page.tsx` |
-| `/q/move-in-cleaning/busan` | 부산 입주·이사 청소 비용, 얼마면 결재가 통과될까 | 부산 청소의 이번 주 값 | `src/app/q/[item]/[region]/page.tsx` |
-| `/c/pest-control` | 방역·해충방제 업체 선정, 지역마다 누구로 올려야 할까 | 전국 1위가 안 나오는 지역 수 | `src/app/c/[category]/page.tsx` |
-| `/c/pest-control/daegu` | 대구 방역·해충방제 업체, 누구로 올려야 결재가 통과될까 | AI 절반 이상이 말한 업체 | `src/app/c/[category]/[region]/page.tsx` |
-| `/c/{업종}/{지역}/{업체}` | 그 업체의 판정 | 승인, 조건부 승인, 반려 도장 | `src/app/c/[category]/[region]/[vendor]/page.tsx` |
-| `/c/{업종}/{지역}/{업체}/reply` | 네 가지 질문에 뭐라고 답할까 |
-| `/b/{업체}` | 그 업체의 지역별 근거 | 근거가 충분한 지역 수 | `src/app/b/[slug]/page.tsx` |
-| `/check` | 우리 회사 기안 점검 | 네 가지 질문 | `src/app/check/page.tsx` |
-
-견적과 업종 그림은 `src/app/api/og/route.tsx`가 그립니다.
-
-## 빈 결과, 느린 응답, 오류를 화면에서 알리는 방법
-
-| 저장해 둔 자료로 바꿨을 때 | 인터넷이 끊겼을 때 | 문자를 읽지 못했을 때 |
-| --- | --- | --- |
-| ![저장해 둔 12월 20일 주 자료로 보여 드립니다](docs/phone-snapshot.png) | ![인터넷이 끊겨 있습니다, 다시 불러오기](docs/phone-offline.png) | ![무슨 견적인지 읽지 못했습니다, 종류 고르기](docs/phone-unread.png) |
-
-문구는 `src/components/quote-states.tsx`에 모아 두었고, 화면에는 `role="alert"`로 나옵니다.
-
-```tsx
-offline: ["인터넷이 끊겨 있습니다", "연결되면 다시 불러오기를 눌러 주세요. 적은 금액은 그대로 남아 있습니다."],
-timeout: ["응답이 너무 늦습니다", "15초를 기다렸지만 답이 오지 않았습니다. 잠시 뒤 다시 불러와 주세요."],
-server: ["값을 불러오지 못했습니다", "서버에 문제가 생겼습니다. …"],
-few: ["이번 주에는 견줄 값이 없습니다", "AI 답변에 나온 값이 3개보다 적어 도장을 찍지 않습니다. …"],
-```
-
-| 상황 | 화면에 나오는 말 | 코드 |
-| --- | --- | --- |
-| 느린 응답 | "AI 답변에서 값을 찾는 중입니다". 3초가 지나면 "평소보다 늦어지고 있습니다" | `src/components/quote-states.tsx` |
-| 15초 넘게 답이 없음 | "응답이 너무 늦습니다"와 다시 불러오기 | `src/components/quote-states.tsx` |
-| 인터넷 끊김, 서버 오류 | "인터넷이 끊겨 있습니다", "값을 불러오지 못했습니다"와 다시 불러오기 | `src/components/quote-states.tsx` |
-| 빈 결과: 이번 주 답변에 값이 3개보다 적음 | "이번 주에는 견줄 값이 없습니다"와 다음에 할 일 | `src/components/quote-states.tsx` |
-| 문자에서 종류나 금액을 찾지 못함 | "무슨 견적인지 읽지 못했습니다", "금액을 찾지 못했습니다"와 고르는 칸 | `src/components/quote-states.tsx` |
-| GenRank가 8초 안에 답하지 않음, 한도 초과(429), 키 거절(401), 장애(503) | 이유와 대신 보여 주는 측정 주. 저장해 둔 실제 응답을 씀 | `src/components/data-notice.tsx` |
-| 이번 주 답변에 없는 업체, 근거가 충분한 업체가 없는 지역 | 이유와 새로 고르는 버튼 | `src/app/c/[category]/[region]/[vendor]/page.tsx`, `src/app/c/[category]/[region]/page.tsx` |
-| 없는 주소, 예상하지 못한 오류 | 새 기안 쓰기, 다시 시도 버튼 | `src/app/not-found.tsx`, `src/app/error.tsx` |
-
-`tests/load.test.ts`에서 429, 401, 503, 시간 초과, 깨진 JSON을 각각 확인합니다.
 
 ## 디자인
 

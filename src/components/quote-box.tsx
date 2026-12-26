@@ -8,6 +8,7 @@ import { itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { judgePrice, marketOf, range, won, type PriceCall } from "@/lib/quotes/quotes";
 import { ChangeList } from "./since";
+import { StateNotice } from "./state-notice";
 import { useWeekQuotes } from "./use-week-quotes";
 
 const useBox = () => useSyncExternalStore(quoteBox.subscribe, quoteBox.read, quoteBox.none);
@@ -55,11 +56,12 @@ export function QuoteBox({ regions }: { regions: Record<string, string> }) {
   const [demo, setDemo] = useState(false);
   const showing = demo && mine.length === 0;
   const list = showing ? DEMO : mine;
-  const now = useWeekQuotes(list.map((q) => q.item));
+  const { now, failed, waiting, retry } = useWeekQuotes(list.map((q) => q.item));
   return (
     <section id="box" aria-labelledby="box-title" className="mt-7 scroll-mt-4">
       <h2 id="box-title" className="font-serif text-xl font-extrabold">비교견적함</h2>
-      <p className="mt-1 leading-6 text-sub">{list.length === 0 ? "업체 세 곳의 견적을 모으면 결재에 붙일 비교표가 됩니다." : showing ? "예시입니다. 저장하지 않으며, 내 견적을 넣으면 사라집니다." : "열 때마다 그 주의 값으로 도장을 다시 찍습니다. 이 브라우저에만 저장합니다."}</p>
+      <p className="mt-1 leading-6 text-sub">{list.length === 0 ? "업체 세 곳의 견적을 모으면 결재에 붙일 비교표가 됩니다." : showing ? "예시입니다. 저장하지 않으며, 내 견적을 넣으면 사라집니다." : waiting ? "이번 주 값으로 도장을 다시 찍는 중입니다." : "열 때마다 그 주의 값으로 도장을 다시 찍습니다. 이 브라우저에만 저장합니다."}</p>
+      {failed && <div className="mt-3 bg-paper p-4"><StateNotice state={failed} onRetry={retry} /></div>}
       {list.length === 0
         ? <div className="mt-3 bg-paper px-4"><Blanks from={0} /><button type="button" onClick={() => setDemo(true)} className="min-h-12 w-full border-t border-line font-bold text-pass">예시 세 장으로 미리 보기</button></div>
         : bundle(list).map((b) => <Compare key={`${b.item}/${b.region}`} bundle={b} place={b.region ? shortRegion(regions[b.region] ?? "") : ""} data={now[b.item]} demo={showing} />)}
@@ -98,6 +100,7 @@ function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: stri
   return (
     <div className="mt-3 bg-paper px-4 pb-4 pt-3">
       <h3 className="font-bold">{place && `${place} `}{item.label}</h3>
+      {data && !market && <StateNotice state="few" />}
       {market && <p className="text-sm leading-6 text-sub">AI 답변의 보통 범위 {item.per} {range(market.low, market.high)}</p>}
       <ol className="mt-1">{rows.map(({ quote: q, call, over }, i) => {
         const changed = !demo && call && data && data.week !== q.week && call !== q.call;

@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { digits, judgePhones, PHONE_NOTE, type AiPhone, type Place } from "@/lib/phones";
+import { failureOf, fetchJson, type LoadFailure } from "@/lib/fetch-json";
 import { surfaceLabel } from "@/lib/labels";
 import { genrankAsked } from "@/lib/links";
 import { GenrankLink } from "./genrank-link";
+import { StateNotice } from "./state-notice";
 
 export interface PhoneVendor { id: string; name: string; phones: AiPhone[] }
-type Found = { places: (Place & { same: boolean })[] } | "failed" | "loading" | null;
+type Found = { places: (Place & { same: boolean })[] } | LoadFailure | "loading" | null;
 
 /** AI가 알려 준 번호. 지도 번호와의 대조는 누를 때만 하고 결과를 남기지 않는다. */
 export function PhoneRow({ vendor: v, category, region, regionLabel, map }: { vendor: PhoneVendor; category: string; region: string; regionLabel: string; map: boolean }) {
@@ -16,10 +18,8 @@ export function PhoneRow({ vendor: v, category, region, regionLabel, map }: { ve
   async function check() {
     setFound("loading");
     try {
-      const r = await fetch(`/api/phone?${new URLSearchParams({ c: category, r: region, v: v.id })}`, { signal: AbortSignal.timeout(10_000) });
-      if (!r.ok) throw new Error();
-      setFound(await r.json());
-    } catch { setFound("failed"); }
+      setFound(await fetchJson(`/api/phone?${new URLSearchParams({ c: category, r: region, v: v.id })}`));
+    } catch (e) { setFound(failureOf(e)); }
   }
   return (
     <li className="border-b border-line px-4 py-3 last:border-b-0 sm:px-6">
@@ -34,14 +34,14 @@ export function PhoneRow({ vendor: v, category, region, regionLabel, map }: { ve
       ))}</ul>
       {map && found === null && <button type="button" onClick={check} className="mt-1 min-h-11 w-full rounded-lg bg-wash font-semibold hover:bg-desk">카카오맵에 등록된 번호와 대조하기</button>}
       {!map && <a href={`https://map.kakao.com/?q=${encodeURIComponent(`${regionLabel} ${v.name}`)}`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-sm font-semibold text-pass underline underline-offset-4">카카오맵에서 번호 직접 확인<span aria-hidden> ↗</span></a>}
-      <div aria-live="polite">{found && <Result found={found} name={v.name} />}</div>
+      <div aria-live="polite">{found && <Result found={found} name={v.name} onRetry={check} />}</div>
     </li>
   );
 }
 
-function Result({ found, name }: { found: NonNullable<Found>; name: string }) {
+function Result({ found, name, onRetry }: { found: NonNullable<Found>; name: string; onRetry: () => void }) {
   if (found === "loading") return <p className="py-2 text-sub">카카오맵에서 찾는 중입니다.</p>;
-  if (found === "failed") return <p className="py-2 leading-6">지금은 카카오맵에 물어볼 수 없습니다. 잠시 뒤 다시 눌러 주세요.</p>;
+  if (typeof found === "string") return <StateNotice state={found} onRetry={onRetry} />;
   if (found.places.length === 0) return <p className="py-2 font-semibold leading-6 text-seal">카카오맵에서 이 지역의 ‘{name}’을(를) 찾지 못했습니다. 사업자등록증을 먼저 받아 보세요.</p>;
   const same = found.places.some((p) => p.same);
   return (
