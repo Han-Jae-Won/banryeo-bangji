@@ -16,6 +16,7 @@ import { QuoteDesk } from "@/components/quote-desk";
 import { ReplyList } from "@/components/reply/reply-list";
 import { Since } from "@/components/since";
 import { SavedDrafts } from "@/components/saved-drafts";
+import { WeekChange } from "@/components/week-change";
 import { Weekly } from "@/components/weekly";
 import { loadBoard, snapshotBoard } from "@/lib/board";
 import { decodeStamps, gradeBoss, parseSetNo, pickSet, SET_SIZE } from "@/game/boss";
@@ -59,13 +60,13 @@ export default function Home({ searchParams }: PageProps<"/">) {
       <div>
         <h1 className="mb-2 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
         <Since />
-        <Suspense fallback={<Headline {...snapshotBoard()} />}><LiveHeadline /></Suspense>
-        <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} example paste />}><LiveQuote /></Suspense>
+        <Suspense fallback={<QuoteDesk catalog={catalog} initial={snapshotItem(EXAMPLE.item)} start={EXAMPLE} inputFirst />}><LiveQuote /></Suspense>
+        <Suspense fallback={<WeekChange {...snapshotBoard()} moves={snapshotHome().moves} />}><LiveWeekChange /></Suspense>
         <QuoteBox regions={catalog.regions} />
         <Contracts />
         <SavedDrafts />
         <ReplyList />
-        <Suspense fallback={<><VatFinding {...snapshotBoard()} /><PaperFinding {...snapshotBoard()} /></>}><LivePapers /></Suspense>
+        <Suspense fallback={<><Headline {...snapshotBoard()} /><VatFinding {...snapshotBoard()} /><PaperFinding {...snapshotBoard()} /></>}><LivePapers /></Suspense>
       </div>
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
         <h2 className="font-serif text-2xl font-extrabold leading-tight">이번엔 당신이 부장입니다</h2>
@@ -89,7 +90,14 @@ export default function Home({ searchParams }: PageProps<"/">) {
 async function LiveQuote() {
   await connection();
   const data = (await loadItem(EXAMPLE.item))!;
-  return <><DataNotice status={data.status} /><QuoteDesk catalog={catalog} initial={data} start={EXAMPLE} example paste /></>;
+  return <><DataNotice status={data.status} /><QuoteDesk catalog={catalog} initial={data} start={EXAMPLE} inputFirst /></>;
+}
+
+/** 입력창 바로 아래: 이번 주에 달라진 값과 순위. */
+async function LiveWeekChange() {
+  await connection();
+  const [board, home] = await Promise.all([loadBoard(), loadHome()]);
+  return <WeekChange {...board} moves={home.moves} />;
 }
 
 async function LiveCheck() {
@@ -98,15 +106,10 @@ async function LiveCheck() {
   return <QuickCheck catalog={catalog} gaps={home.gaps} />;
 }
 
-async function LiveHeadline() {
-  await connection();
-  return <Headline {...await loadBoard()} />;
-}
-
 async function LivePapers() {
   await connection();
   const board = await loadBoard();
-  return <><VatFinding {...board} /><PaperFinding {...board} /></>;
+  return <><Headline {...board} /><VatFinding {...board} /><PaperFinding {...board} /></>;
 }
 
 async function LiveBoard() {
