@@ -50,13 +50,11 @@ test("/expose 머리말에 제목·설명·대표 주소·공유 그림이 있�
   expect(res.headers()["content-type"]).toContain("image/png");
 });
 
-test("첫 화면에 AI 가격 폭로 카드가 있고 누르면 /expose로 간다", async ({ page }) => {
+test("첫 화면의 다른 할 일에서 /expose로 간다", async ({ page }) => {
   await page.goto("/");
-  const heading = page.getByRole("heading", { name: /AI 6곳이 부른 견적, 어디까지 다를까\?/ });
-  await heading.scrollIntoViewIfNeeded();
-  await expect(heading).toBeVisible();
-  await page.getByRole("link", { name: /전체 보기/ }).click();
+  await page.getByRole("link", { name: /AI 가격 폭로/ }).click();
   await expect(page).toHaveURL(/\/expose$/);
+  await expect(page.getByRole("heading", { level: 1, name: "AI 가격 폭로" })).toBeVisible();
 });
 
 test("좁은 휴대폰 화면에서도 /expose와 첫 화면 카드가 옆으로 넘치지 않는다", async ({ page }) => {

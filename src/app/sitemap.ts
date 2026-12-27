@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 
 /** 견적, 업종, 질문, 브랜드, 그리고 업종별 전국 상위 업체의 지역 기안 */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = new Set(["/", "/check", "/expose"]);
+  const paths = new Set(["/", "/check", "/expose", "/week", "/facts", "/boss"]);
   for (const c of catalog.categories) {
     paths.add(categoryPath(c.key));
     for (const r of c.regions) paths.add(questionPath(c.key, r));

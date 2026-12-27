@@ -49,3 +49,13 @@ describe("장애 대응", () => {
     await expect((await load())("services-home-pest-control", "nowhere")).rejects.toThrow();
   });
 });
+
+describe("배포할 때", () => {
+  it("키가 있어도 GenRank를 부르지 않고 저장본으로 HTML을 만든다", async () => {
+    vi.stubEnv("GENRANK_API_KEY", "test"); vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    const fetch = vi.fn(); vi.stubGlobal("fetch", fetch);
+    const data = await (await load())(...CASE);
+    expect(data.status).toMatchObject({ source: "snapshot", reason: "build" });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});

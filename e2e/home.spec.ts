@@ -52,32 +52,42 @@ test("예시 견적은 입력창 아래에서 열고, 다른 예시와 내 문�
   await expect(page.getByRole("textbox", { name: "업체가 보낸 견적 문자" })).toBeVisible();
 });
 
-test("이번 주 시세 변동 요약이 입력창 아래에 먼저 오고, 시세판과 주간 비교로 이어진다", async ({ page }) => {
+test("이번 주 시세 변동은 입력창 아래에 있고, 시세판과 주간 비교 페이지로 이어진다", async ({ page }) => {
   await open(page);
   const week = page.locator("section[aria-labelledby='week-change']");
-  const heading = week.getByRole("heading", { name: "이번 주 시세 변동" });
-  await expect(heading).toBeVisible();
-  await expect(heading).toBeInViewport();
+  await expect(week.getByRole("heading", { name: "이번 주 시세 변동" })).toBeVisible();
   await expect(week.getByText(/새로 측정합니다/)).toBeVisible();
   await expect(week.getByText(/순위는 \d+곳이 바뀌었습니다/)).toBeVisible();
-
-  // 입력창보다 아래, 상세 섹션(#board, #weekly)보다는 위에 있다.
-  const order = await page.evaluate(() => {
-    const a = document.querySelector("#week-change")!;
-    const input = document.querySelector("main textarea")!;
-    const board = document.querySelector("#board")!;
-    const weekly = document.querySelector("#weekly")!;
-    const after = (x: Node, y: Node) => !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING);
-    return { afterInput: after(input, a), beforeBoard: after(a, board), beforeWeekly: after(a, weekly) };
-  });
-  expect(order).toEqual({ afterInput: true, beforeBoard: true, beforeWeekly: true });
-
   await week.getByRole("link", { name: /이번 주 시세판/ }).click();
-  await expect(page).toHaveURL(/#board$/);
+  await expect(page).toHaveURL(/\/week#board$/);
   await expect(page.locator("#board")).toBeInViewport();
+});
 
+test("순위가 바뀐 업체 목록으로 이어진다", async ({ page }) => {
   await open(page);
   await page.locator("section[aria-labelledby='week-change']").getByRole("link", { name: /순위가 바뀐 업체/ }).click();
-  await expect(page).toHaveURL(/#weekly$/);
+  await expect(page).toHaveURL(/\/week#weekly$/);
   await expect(page.locator("#weekly")).toBeInViewport();
+});
+
+test("결재를 막는 말 네 가지를 센 결과에 측정 주와 답변 원문, 공식 기준이 함께 있다", async ({ page }) => {
+  await open(page);
+  const terms = page.locator("section[aria-labelledby='terms']");
+  await expect(terms.getByText(/측정 주: \d{4}-\d{2}-\d{2} 시작/)).toBeVisible();
+  await expect(terms.locator("a[href*='genrank.com/ko-kr/q/']").first()).toBeVisible();
+  await expect(terms.locator("a[href*='easylaw.go.kr']")).toBeVisible();
+});
+
+test("판정한 뒤 다시 볼 날을 달력 파일로 받는다", async ({ page, request }) => {
+  await open(page);
+  await page.getByRole("button", { name: "예시 견적으로 먼저 보기" }).click();
+  const href = await page.getByRole("link", { name: /재확인, 달력에 넣기/ }).getAttribute("href");
+  const r = await request.get(href!);
+  expect(r.headers()["content-type"]).toContain("text/calendar");
+});
+
+test("예전 도전장 링크는 부장 체험으로 이어지고, 새 기안도 열린다", async ({ page }) => {
+  await page.goto("/?s=3&a=11111&w=2026-12-20");
+  await expect(page).toHaveURL(/\/boss\?s=3/);
+  await expect(page.getByText("결재할 기안 1/5")).toBeVisible();
 });
