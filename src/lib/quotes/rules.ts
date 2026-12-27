@@ -65,6 +65,12 @@ const ENTRIES: Entry[] = [
   },
 ];
 
+/** 견적 하나에 매이지 않은 기준의 제목과 출처 */
+export function ruleOf(id: string): Pick<Rule, "title" | "source" | "url"> {
+  const { title, source, url } = ENTRIES.find((e) => e.id === id)!;
+  return { title, source, url };
+}
+
 /** 문자에 적힌 말마다 꺼내 보일 공식 기준. 문자에 나온 순서대로 놓는다. */
 export function rulesFor(text: string, item: string, total: number): Rule[] {
   return ENTRIES.flatMap(({ match, items, text: say, ...rest }) => {

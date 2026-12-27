@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { LocalList } from "@/components/local-list";
-import { Loading, Paper } from "@/components/paper";
+import { Paper } from "@/components/paper";
 import { RegionPhones } from "@/components/phones";
 import { StateNotice } from "@/components/state-notice";
 import { QuoteLinks } from "@/components/quote-links";
 import { catalog, categoryFromLeaf, isKnownCase, loadEdition } from "@/lib/genrank/load";
-import { categoryPath, DISCLAIMER, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
+import { categoryPath, DISCLAIMER, leafOf, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
 import { genrankQuestion } from "@/lib/links";
 import { sortLocal } from "@/lib/local";
 
@@ -24,6 +23,10 @@ async function find(params: Props["params"]) {
   const r = regions.find((x) => x.region === region)!;
   return { c, region, week, status, question: r.question, place: shortRegion(catalog.regions[region]), ...sortLocal(edition, r) };
 }
+
+/** 완성된 HTML만 보낸다. 미리 만들지 않은 주소도 첫 방문에서 다 그린 뒤에 보낸다. */
+export const ensureStatic = "navigation";
+export const generateStaticParams = () => catalog.categories.flatMap((c) => c.regions.map((region) => ({ category: leafOf(c.key), region })));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await find(params);
@@ -42,11 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function QuestionPage({ params }: Props) {
-  return <Suspense fallback={<Loading text="지역 답변을 모으는 중입니다" />}><Body params={params} /></Suspense>;
-}
-
-async function Body({ params }: { params: Props["params"] }) {
+export default async function QuestionPage({ params }: Props) {
   const d = await find(params);
   if (!d) notFound();
   const list = { category: d.c.key, region: d.region, asked: d.asked };
@@ -73,7 +72,7 @@ async function Body({ params }: { params: Props["params"] }) {
           <LocalList {...list} items={d.weak} tone="fix" />
         </details>
       )}
-      <Suspense><RegionPhones category={d.c.key} region={d.region} /></Suspense>
+      <RegionPhones category={d.c.key} region={d.region} />
       <QuoteLinks category={d.c.key} region={d.region} place={d.place} />
       <p className="mt-4 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(d.week)} · {SOURCE}</strong><br />{DISCLAIMER} 다음 측정은 {nextMeasure(d.week)}입니다.</p>
       <GenrankLink href={genrankQuestion(d.c.key, d.region)}>이 질문의 AI 답변 원문</GenrankLink>

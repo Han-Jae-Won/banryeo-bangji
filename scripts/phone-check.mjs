@@ -9,7 +9,7 @@ import { writeFileSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const host = process.argv[2] ?? "http://localhost:3000";
 const SIZES = [[320, 568, "아주 작은 폰"], [360, 740, "작은 폰"], [390, 844, "기준 폰"], [430, 932, "큰 폰"], [768, 1024, "태블릿"], [1280, 900, "컴퓨터"]];
-const PAGES = ["/", "/q/move-in-cleaning/busan?p=480000&n=30", "/c/pest-control/daegu", "/check", "/c/pest-control/busan/세스코/reply"];
+const PAGES = ["/", "/week", "/facts", "/q/move-in-cleaning/busan?p=480000&n=30", "/c/pest-control/daegu", "/check", "/c/pest-control/busan/세스코/reply"];
 
 const browser = await chromium.launch();
 const measure = () => {
@@ -46,8 +46,8 @@ const first = () => {
   const ratios = texts.map((e) => { const [a, b] = [light(rgb(getComputedStyle(e).color)), light(back(e))].sort((x, y) => y - x); return (a + 0.05) / (b + 0.05); });
   const button = document.querySelector("main button.bg-seal").getBoundingClientRect();
   const letter = document.querySelector(".letter").getBoundingClientRect();
-  const week = document.querySelector("#week-change").getBoundingClientRect();
-  return { over: document.documentElement.scrollWidth - innerWidth, letter: Math.round(letter.bottom), button: Math.round(button.bottom), week: Math.round(week.top), tall: Math.round(button.height), body: getComputedStyle(document.querySelector(".letter p, textarea.letter")).fontSize, contrast: Math.min(...ratios).toFixed(1) };
+  const sample = document.querySelector("main button[aria-label='예시 견적으로 먼저 보기']").getBoundingClientRect();
+  return { over: document.documentElement.scrollWidth - innerWidth, letter: Math.round(letter.bottom), button: Math.round(button.bottom), sample: Math.round(sample.bottom), tall: Math.round(button.height), body: getComputedStyle(document.querySelector(".letter p, textarea.letter")).fontSize, contrast: Math.min(...ratios).toFixed(1) };
 };
 const phones = await Promise.all([[360, 740], [390, 844], [430, 932]].map(async ([width, height]) => {
   const view = await browser.newPage({ viewport: { width, height }, locale: "ko-KR" });
@@ -61,9 +61,9 @@ await page.goto(host, { waitUntil: "networkidle" });
 // 저장본 안내가 떠 있으면 평소 배치가 아니므로 빼고 잰다.
 await page.addStyleTag({ content: "main p[role=status].mb-3 { display: none }" });
 const PARTS = [
-  ["제목", "main h1"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자 입력창", "main textarea.letter"], ["빨간펜 받기", "main button.bg-seal"],
-  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["이번 주 시세 변동(상자)", "section[aria-labelledby='week-change']"],
-  ["비교견적함", "#box"], ["부가세 이야기", "section:has(> #vat)"], ["번호와 금액 이야기", "section:has(> #papers)"],
+  ["제목", "main h1"], ["한 줄 설명", "main h1 + p"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자 입력창", "main textarea.letter"], ["빨간펜 받기", "main button.bg-seal"],
+  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["결재에서 막히는 말 네 가지(상자)", "section[aria-labelledby='terms']"], ["이번 주 시세 변동(상자)", "section[aria-labelledby='week-change']"],
+  ["비교견적함", "#box"], ["다른 할 일", "nav[aria-label='다른 할 일']"],
 ];
 const parts = await page.evaluate((list) => list.map(([name, css]) => {
   const e = document.querySelector(css);
@@ -79,9 +79,9 @@ writeFileSync("docs/phone-check.md", `# 휴대폰 화면을 잰 값
 
 ## 휴대폰 세 크기의 첫 화면
 
-| 화면 | 옆으로 넘침 | 견적 문자 입력창이 끝나는 곳 | [빨간펜 받기]가 끝나는 곳 | 이번 주 시세 변동 제목이 시작하는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
+| 화면 | 옆으로 넘침 | 견적 문자 입력창이 끝나는 곳 | [빨간펜 받기]가 끝나는 곳 | [예시 보기]가 끝나는 곳 | 스크롤 없이 보임 | 버튼 높이 | 본문 글자 | 가장 낮은 명암비 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.letter}px | ${p.button}px | ${p.week}px | ${p.week <= p.height ? "시세 변동까지" : p.button <= p.height ? "입력창까지" : "일부"} | ${p.tall}px | ${p.body} | ${p.contrast}:1 |`).join("\n")}
+${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.letter}px | ${p.button}px | ${p.sample}px | ${p.sample <= p.height ? "예시 보기까지" : p.button <= p.height ? "입력창까지" : "일부"} | ${p.tall}px | ${p.body} | ${p.contrast}:1 |`).join("\n")}
 
 ## 첫 화면을 위에서부터 (390×844)
 
@@ -89,7 +89,7 @@ ${phones.map((p) => `| ${p.width}×${p.height} | ${Math.max(0, p.over)}px | ${p.
 | --- | --- | --- | --- | --- | --- |
 ${parts.map((p) => `| ${p.name} | ${p.y}px | ${p.h}px | ${p.w}px | ${p.font} | ${p.y + Math.min(p.h, 60) <= 844 ? "보임" : "아래"} |`).join("\n")}
 
-## 화면 폭 여섯, 페이지 다섯
+## 화면 폭 여섯, 페이지 일곱
 
 문장 속 링크는 글줄 높이를 따르므로 누르는 곳에서 뺐습니다.
 

@@ -1,24 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import { DataNotice } from "@/components/data-notice";
-import { Loading } from "@/components/paper";
+import { parseCase } from "@/components/check/case-view";
 import { ReplyDesk } from "@/components/reply/reply-desk";
-import { getVerdict } from "@/lib/cases";
-import { categoryFromLeaf } from "@/lib/genrank/load";
-import { replyPath, resultPath, SOURCE, type CaseRef } from "@/lib/labels";
+import { getVerdict, topCases } from "@/lib/cases";
+import { replyPath, resultPath, SOURCE } from "@/lib/labels";
 
 type Props = PageProps<"/c/[category]/[region]/[vendor]/reply">;
 
-async function parse(params: Props["params"]): Promise<CaseRef> {
-  const p = await params;
-  let vendor = "";
-  try { vendor = decodeURIComponent(p.vendor); } catch { /* 깨진 주소는 없는 업체로 처리한다 */ }
-  return { category: categoryFromLeaf(p.category)?.key ?? "", region: p.region, vendor };
-}
+/** 완성된 HTML만 보낸다. 미리 만들지 않은 주소도 첫 방문에서 다 그린 뒤에 보낸다. */
+export const ensureStatic = "navigation";
+export const generateStaticParams = topCases;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const ref = await parse(params);
+  const ref = await parseCase(params);
   const result = await getVerdict(ref);
   if (result.kind !== "ok") return { title: "기안을 찾지 못했습니다", robots: { index: false } };
   const { verdict: v } = result;
@@ -40,12 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // 휴대폰 자판이 올라와도 아래의 다음 버튼이 가리지 않게 한다.
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
-export default function ReplyPage(props: Props) {
-  return <Suspense fallback={<Loading text="부장님의 질문을 가져오고 있습니다" />}><Body {...props} /></Suspense>;
-}
-
-async function Body({ params }: Props) {
-  const ref = await parse(params);
+export default async function ReplyPage({ params }: Props) {
+  const ref = await parseCase(params);
   const result = await getVerdict(ref);
   // 이번 주 답변에 없는 업체나 잘못된 주소는 점검 화면이 이유를 설명한다.
   if (result.kind !== "ok") return ref.category ? redirect(resultPath(ref)) : redirect("/check");

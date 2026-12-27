@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 /** 검색과 공유에 쓰는 정보. 페이지마다 자기 내용이어야 한다. */
-const PAGES = ["/", "/check", "/q/bookkeeping", "/q/move-in-cleaning/busan", "/c/pest-control", "/c/pest-control/daegu", "/c/pest-control/busan/세스코", "/c/pest-control/busan/세스코/reply", "/b/세스코"];
+const PAGES = ["/", "/check", "/q/bookkeeping", "/q/move-in-cleaning/busan", "/c/pest-control", "/c/pest-control/daegu", "/c/pest-control/busan/세스코", "/c/pest-control/busan/세스코/reply", "/b/세스코", "/week", "/facts", "/boss", "/expose"];
 
 test("페이지마다 제목, 설명, 대표 주소, 공유 그림이 있고 서로 겹치지 않는다", async ({ request }) => {
   const heads = await Promise.all(PAGES.map(async (path) => {
-    // 미리보기를 만드는 로봇은 머리말이 다 채워진 글을 받는다.
-    const html = await (await request.get(path, { headers: { "User-Agent": "Twitterbot" } })).text();
+    const html = await (await request.get(path)).text();
     const meta = (name: string) => html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1].replaceAll("&amp;", "&") ?? "";
     const head = { path, title: html.match(/<title>([^<]*)/)?.[1] ?? "", description: meta("description"), image: meta("og:image"), url: meta("og:url") };
     for (const [key, value] of Object.entries(head)) expect(value, `${path} ${key}`).not.toBe("");
@@ -22,4 +21,25 @@ test("페이지마다 제목, 설명, 대표 주소, 공유 그림이 있고 서
     const r = await request.get(pathname + search);
     expect(r.headers()["content-type"], path).toContain("image/png");
   }
+});
+
+test("자바스크립트 없이 받은 첫 HTML에 본문이 보이고, 메타태그는 head 안에 있다", async ({ request, browser }) => {
+  for (const path of PAGES) {
+    const html = await (await request.get(path)).text();
+    const head = html.slice(0, html.indexOf("</head>"));
+    for (const tag of ["<title>", 'name="description"', 'property="og:image"']) expect(head, path).toContain(tag);
+    // 숨겨 두었다가 스크립트로 끼워 넣는 조각이 없어야 한다.
+    expect(html, path).not.toContain('<div hidden id="S:');
+    expect(html, path).not.toContain("GenRank 응답이 늦어지고 있습니다");
+  }
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  // 답 쓰기는 이 브라우저에 쓰던 답을 읽어야 시작하는 화면이라 본문 길이를 보지 않는다.
+  for (const path of PAGES.filter((p) => !p.endsWith("/reply"))) {
+    await page.goto(path);
+    await expect(page.locator("h1"), path).toBeVisible();
+    expect((await page.locator("main").innerText()).length, path).toBeGreaterThan(200);
+    await expect(page.locator("main").getByText(/측정 주/).first(), path).toBeVisible();
+  }
+  await context.close();
 });

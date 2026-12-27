@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { REGION_PASS } from "@/lib/verdict/questions";
+import { loadBoard } from "@/lib/board";
 import { findBrand } from "@/lib/brands";
 import { cardFonts } from "@/lib/card-fonts";
 import { pct, snapshotExpose, type Expose } from "@/lib/expose";
@@ -32,6 +33,16 @@ async function quoteCard(q: URLSearchParams): Promise<Card | null> {
 interface Card { title: string; big: string; unit: string; line: string; week?: string }
 
 const CHECK: Card = { title: "이 업체로 올려도 될까", big: "4", unit: "가지 질문", line: "지난주에도 그랬어? 다른 AI도 그래? 우리 지역에서도 알아줘?" };
+
+/** 한 장짜리 페이지의 카드 */
+async function pageCard(page: string): Promise<Card | null> {
+  if (page === "boss") return { title: "이번엔 당신이 부장입니다", big: "5", unit: "건의 기안", line: "직원이 AI 추천만 보고 올렸습니다. 승인할까, 반려할까?" };
+  if (page !== "week" && page !== "facts") return null;
+  const { week, rows, vat } = await loadBoard();
+  return page === "week"
+    ? { title: "이번 주에는 이 값이면 통과", big: `${rows.length}`, unit: "가지 견적", line: rows.slice(0, 2).map((r) => `${r.item.label} ${r.item.per} ${range(r.low, r.high)}`).join(", "), week }
+    : { title: "AI가 말한 값에 부가세는 들어 있을까?", big: `${vat.said.length}`, unit: `/ ${vat.total}개`, line: "부가세를 밝힌 값", week };
+}
 
 async function find(c: string, r: string, b: string): Promise<Card | null> {
   if (b) {
@@ -99,7 +110,7 @@ export async function GET(request: NextRequest) {
     if (!ex.gaps[0]) return new Response("이번 측정 주 자료에 견줄 값이 없습니다.", { status: 404 });
     return new ImageResponse(<ExposeCard ex={ex} />, { width: 1200, height: 630, fonts: await cardFonts(), headers: { "Cache-Control": "public, max-age=300, s-maxage=3600" } });
   }
-  const card = q.has("check") ? CHECK : q.has("q") ? await quoteCard(q) : await find(q.get("c") ?? "", q.get("r") ?? "", q.get("b") ?? "");
+  const card = q.has("check") ? CHECK : q.has("page") ? await pageCard(q.get("page")!) : q.has("q") ? await quoteCard(q) : await find(q.get("c") ?? "", q.get("r") ?? "", q.get("b") ?? "");
   if (!card) return new Response("이번 측정 주 자료에 없는 페이지입니다.", { status: 404 });
   return new ImageResponse(
     (

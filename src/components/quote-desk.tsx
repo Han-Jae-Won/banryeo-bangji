@@ -13,7 +13,7 @@ import { judgePrice, marketOf, parseMoney, quoteMemo, vendorMessage, won } from 
 import { clearShared, sharedLetter } from "@/lib/shared-letter";
 import { rulesFor } from "@/lib/quotes/rules";
 import { send } from "./approval";
-import { BoxForm } from "./quote-box";
+import { BoxForm, Remind } from "./quote-box";
 import { InstallShare } from "./install-share";
 import { ContractForm } from "./contracts";
 import { Folder } from "./paper";
@@ -202,12 +202,14 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
           {!unread && market && verdict && total && (
             <>
               <QuoteSheet item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} regionLabel={place} week={ready.week} stamp={mode === "amount"} animate={touched} />
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <h2 className="mt-4 font-serif text-xl font-extrabold">이제 할 일</h2>
+              <div className="mt-2 grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => copy(vendorMessage(item, market, verdict, total, qty, asks, rules.map((r) => r.ask)), "업체에 보낼 문자를 복사했습니다.")} className="col-span-2 min-h-13 rounded-lg bg-ink px-3 text-lg font-bold text-white hover:bg-[#333d4b]">
                   {verdict.call === "pricey" ? `${won(verdict.target)}으로 조정 문자 복사` : "포함 항목 묻는 문자 복사"}
                 </button>
                 <button type="button" onClick={() => copy(quoteMemo(item, market, verdict, total, qty, ready.week), "결재 문서에 붙일 글을 복사했습니다.")} className="min-h-12 rounded-lg bg-wash px-2 font-bold hover:bg-desk">결재 문서용 복사</button>
                 <button type="button" onClick={async () => setNotice(await send(`${place && `${place} `}${item.label} 견적 ${won(total)} 올립니다. 근거 보시고 도장 부탁드립니다.`, location.origin + quotePath(slug, here, { total, qty, ask: true })))} className="min-h-12 rounded-lg bg-folder px-2 font-bold text-white hover:opacity-90">부장님께 보내기</button>
+                <Remind quote={{ item: slug, region: here, total, qty, week: ready.week }} button />
               </div>
               <p role="status" className={notice ? "mt-2 rounded-lg bg-wash px-3 py-2 text-center font-semibold" : "sr-only"}>{notice}</p>
               <RuleList rules={rules} />

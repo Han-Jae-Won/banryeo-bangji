@@ -136,7 +136,7 @@ function Result({ set, marks, no, week, challenge, onRetry }: {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(`${text}\n${location.origin}/?${q}`);
+      await navigator.clipboard.writeText(`${text}\n${location.origin}/boss?${q}`);
       setNotice("도전장과 링크를 복사했습니다.");
     } catch {
       setNotice("복사가 막혀 있습니다. 카드를 저장해서 보내 주세요.");
@@ -145,7 +145,7 @@ function Result({ set, marks, no, week, challenge, onRetry }: {
   async function share() {
     if (!navigator.share) return copy();
     try {
-      await navigator.share({ title: "반려방지", text, url: `${location.origin}/?${q}` });
+      await navigator.share({ title: "반려방지", text, url: `${location.origin}/boss?${q}` });
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "AbortError")) await copy();
     }
@@ -178,7 +178,7 @@ function Result({ set, marks, no, week, challenge, onRetry }: {
         <button type="button" onClick={share} className="col-span-2 min-h-14 rounded-lg bg-ink text-lg font-bold text-white hover:bg-[#333d4b]">같은 기안으로 도전장 보내기</button>
         <button type="button" onClick={copy} className="min-h-12 rounded-lg bg-wash font-bold hover:bg-desk">링크 복사</button>
         <a href={card} download="banryeo-boss.png" className="flex min-h-12 items-center justify-center rounded-lg bg-wash font-bold hover:bg-desk">카드 저장</a>
-        <a href={`/?s=${(no % 99) + 1}`} className="flex min-h-12 items-center justify-center rounded-lg border-2 border-ink font-bold hover:bg-wash">새 기안 5건</a>
+        <a href={`/boss?s=${(no % 99) + 1}`} className="flex min-h-12 items-center justify-center rounded-lg border-2 border-ink font-bold hover:bg-wash">새 기안 5건</a>
         <button type="button" onClick={onRetry} className="min-h-12 rounded-lg border-2 border-ink font-bold hover:bg-wash">다시 찍기</button>
       </div>
       <p className="mt-3 text-sm leading-6 text-sub">지금 기안은 {weekName(week)} 자료로 만들었습니다. 매주 일요일 새로 측정하면 기안도 정답도 바뀝니다.</p>
