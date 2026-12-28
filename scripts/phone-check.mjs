@@ -14,7 +14,8 @@ const PAGES = ["/", "/week", "/facts", "/q/move-in-cleaning/busan?p=480000&n=30"
 const browser = await chromium.launch();
 const measure = () => {
   const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden" && !e.closest(".sr-only"); };
-  const taps = [...document.querySelectorAll("main a, main button, main input, main select, main summary, main textarea")].filter(seen);
+  // 체크 상자는 글과 함께 묶은 줄 전체가 눌린다.
+  const taps = [...document.querySelectorAll("main a, main button, main input, main select, main summary, main textarea")].map((e) => (e.type === "checkbox" && e.closest("label")) || e).filter(seen);
   // 문장 속 링크는 글줄 높이를 따르므로 따로 센다 (WCAG 2.5.8의 예외).
   const inline = (e) => e.tagName === "A" && getComputedStyle(e).display === "inline";
   const texts = [...document.querySelectorAll("main *")].filter((e) => seen(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
@@ -31,6 +32,7 @@ const rows = await Promise.all(SIZES.map(async ([width, height, name]) => {
   for (const path of PAGES) {
     const page = await context.newPage();
     await page.goto(host + path, { waitUntil: "networkidle" });
+    await page.locator("main h1").first().waitFor();
     out.push({ width, name, path, ...await page.evaluate(measure) });
   }
   await context.close();
@@ -62,7 +64,7 @@ await page.goto(host, { waitUntil: "networkidle" });
 await page.addStyleTag({ content: "main p[role=status].mb-3 { display: none }" });
 const PARTS = [
   ["제목", "main h1"], ["한 줄 설명", "main h1 + p"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자 입력창", "main textarea.letter"], ["빨간펜 받기", "main button.bg-seal"],
-  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["결재에서 막히는 말 네 가지(상자)", "section[aria-labelledby='terms']"], ["이번 주 시세 변동(상자)", "section[aria-labelledby='week-change']"],
+  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["예시 견적의 판정(상자)", "section[aria-labelledby='example']"], ["예시의 이제 할 일", "section[aria-labelledby='next']"], ["도시만 바꿔 물은 값(상자)", "section[aria-labelledby='same']"], ["이번 주 시세 변동(상자)", "section[aria-labelledby='week-change']"],
   ["비교견적함", "#box"], ["다른 할 일", "nav[aria-label='다른 할 일']"],
 ];
 const parts = await page.evaluate((list) => list.map(([name, css]) => {

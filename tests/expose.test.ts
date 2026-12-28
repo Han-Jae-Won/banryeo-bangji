@@ -131,9 +131,9 @@ describe("같은 AI가 같은 업체에 다른 번호", () => {
 });
 
 describe("‘~부터’ 하한가와 번호·금액 동시 제공", () => {
-  it("견적 12종 값 221개 중 41개가 ‘~부터’ 하한가다", () => {
-    expect(ex.from).toEqual({ total: 221, from: 41 });
-    expect(pct(ex.from.from, ex.from.total)).toBe(18.6);
+  it("견적 12종 값 219개 중 41개가 ‘~부터’ 하한가다", () => {
+    expect(ex.from).toEqual({ total: 219, from: 41 });
+    expect(pct(ex.from.from, ex.from.total)).toBe(18.7);
   });
 
   it("지역 답변 336건의 번호·금액 제공 분포를 센다", () => {
@@ -156,7 +156,7 @@ describe("한 줄 요약", () => {
     expect(text).toContain("10.0배");
     expect(text).toContain("10만 원↔100만 원");
     expect(text).toContain("다른 번호를 준 곳 12곳");
-    expect(text).toContain("41개(18.6%)");
+    expect(text).toContain("41개(18.7%)");
     expect(text).toContain("38건(11.3%)");
     expect(text).toContain("측정 주: 2026-12-20 시작 · 출처: GenRank.com");
     expect(text.trimEnd().endsWith("https://banryeo.test/expose")).toBe(true);

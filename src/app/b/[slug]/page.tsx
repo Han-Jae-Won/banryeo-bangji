@@ -67,7 +67,7 @@ export default async function BrandPage({ params }: Props) {
                     <span><span className="block font-semibold leading-6">{catalog.regions[r.region]}</span><span className="block text-sm tabular-nums text-sub">{r.asked}번 중 {r.said}번, AI {r.aiCount}곳</span></span>
                     <span className={`shrink-0 font-serif text-lg font-extrabold ${TONE[evidence(r.aiCount)]}`}>{evidence(r.aiCount)}</span>
                   </Link>
-                  <GenrankLink href={genrankQuestion(key, r.region)} className="shrink-0 pl-2">원문</GenrankLink>
+                  <GenrankLink href={genrankQuestion(key, r.region)} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
                 </li>
               ))}
             </ul>

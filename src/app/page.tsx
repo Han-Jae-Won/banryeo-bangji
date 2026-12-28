@@ -7,7 +7,7 @@ import { QuoteDesk } from "@/components/quote-desk";
 import { ReplyList } from "@/components/reply/reply-list";
 import { SavedDrafts } from "@/components/saved-drafts";
 import { Since } from "@/components/since";
-import { TermFinding } from "@/components/term-finding";
+import { SameFinding } from "@/components/same-finding";
 import { WeekChange } from "@/components/week-change";
 import { loadBoard } from "@/lib/board";
 import { catalog, loadHome } from "@/lib/genrank/load";
@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 const MORE = [
   ["/week", "이번 주 시세와 순위", "견적 12종의 보통 범위와 순위가 바뀐 업체"],
   ["/check", "업체가 결재를 통과할까", "업체를 고르면 네 가지 질문과 선정 사유서"],
+  ["/facts", "AI 답변에서 찾은 사실", "부가세, 계약금, 전화번호를 AI가 몇 번이나 적었는지"],
   ["/expose", "AI 가격 폭로", "같은 질문에 AI마다 부른 값이 얼마나 다른지"],
   ["/boss", "부장 체험", "직원이 올린 기안 5건에 직접 도장 찍기"],
 ] as const;
@@ -52,8 +53,8 @@ export default async function Home() {
         <QuoteDesk catalog={catalog} initial={data!} start={EXAMPLE} inputFirst />
       </div>
       <div className="grid content-start gap-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-4">
-        <TermFinding week={board.week} terms={board.terms} />
         <WeekChange week={board.week} baseWeek={board.baseWeek} rows={board.rows} moves={home.moves} />
+        <SameFinding week={board.week} same={board.same} more />
       </div>
       <div>
         <QuoteBox regions={catalog.regions} />

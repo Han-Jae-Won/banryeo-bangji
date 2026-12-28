@@ -9,6 +9,10 @@ test("첫 화면에서 견적 문자 입력창이 먼저 열리고, 붙여 넣�
   const box = page.getByRole("textbox", { name: "업체가 보낸 견적 문자" });
   await expect(box).toBeVisible();
   await expect(page.getByRole("button", { name: "빨간펜 받기" })).toBeVisible();
+  // 누르지 않아도 예시 문자의 실제 판정과 다음 할 일이 입력창 아래에 보인다.
+  const example = page.locator("section[aria-labelledby='example']");
+  await expect(example.getByText(/비쌉니다|보통 범위/).first()).toBeVisible();
+  await expect(example.getByRole("heading", { name: "이제 할 일" })).toBeVisible();
   // 예시 견적은 입력창 아래 버튼으로 연다. 처음에는 예시 문자가 펼쳐져 있지 않다.
   await expect(page.getByText("예시 견적 문자")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "예시 견적으로 먼저 보기" })).toBeVisible();
@@ -16,6 +20,7 @@ test("첫 화면에서 견적 문자 입력창이 먼저 열리고, 붙여 넣�
   await box.fill(LETTER);
   await page.getByRole("button", { name: "빨간펜 받기" }).click();
 
+  await expect(example).toHaveCount(0);
   await expect(page.getByRole("button", { name: "결재 문서용 복사" })).toBeVisible();
   await expect(page.getByText(/포장이사 5톤/).first()).toBeVisible();
   await expect(page.locator("mark").first()).toBeVisible();
@@ -71,7 +76,7 @@ test("순위가 바뀐 업체 목록으로 이어진다", async ({ page }) => {
 });
 
 test("결재를 막는 말 네 가지를 센 결과에 측정 주와 답변 원문, 공식 기준이 함께 있다", async ({ page }) => {
-  await open(page);
+  await page.goto("/facts", { waitUntil: "networkidle" });
   const terms = page.locator("section[aria-labelledby='terms']");
   await expect(terms.getByText(/측정 주: \d{4}-\d{2}-\d{2} 시작/)).toBeVisible();
   await expect(terms.locator("a[href*='genrank.com/ko-kr/q/']").first()).toBeVisible();
@@ -90,4 +95,19 @@ test("예전 도전장 링크는 부장 체험으로 이어지고, 새 기안도
   await page.goto("/?s=3&a=11111&w=2026-12-20");
   await expect(page).toHaveURL(/\/boss\?s=3/);
   await expect(page.getByText("결재할 기안 1/5")).toBeVisible();
+});
+
+test("짚은 말의 체크를 풀면 업체에 보낼 문자에서 그 문장이 빠진다", async ({ page }) => {
+  await open(page);
+  const example = page.locator("section[aria-labelledby='example']");
+  const message = example.locator("h3:text('업체에 보낼 문자') + p");
+  await expect(message).toContainText("일반과세자인지");
+  await example.getByRole("checkbox", { name: /부가세 별도/ }).uncheck();
+  await expect(message).not.toContainText("일반과세자인지");
+});
+
+test("도시만 바꿔 물은 값마다 그 도시 질문의 GenRank 원문이 붙는다", async ({ page }) => {
+  await open(page);
+  const links = page.locator("section[aria-labelledby='same'] a[href*='genrank.com/ko-kr/q/']");
+  expect(await links.count()).toBeGreaterThan(1);
 });

@@ -21,7 +21,7 @@ export function PriceBoard({ week, baseWeek, rows }: Board) {
               <span className="min-w-0 leading-6"><span className="block text-sm font-semibold text-sub">{r.item.label}</span><span className="text-sm text-sub">{r.item.per} </span><strong className="tabular-nums">{range(r.low, r.high)}</strong></span>
               <span className="shrink-0 text-right leading-5">{r.moved ? <span className={`block text-sm font-bold ${r.moved > 0 ? "text-seal" : "text-pass"}`}>{won(Math.abs(r.moved))} {r.moved > 0 ? "오름" : "내림"}</span> : null}</span>
             </Link>
-            <GenrankLink href={genrankCategory(r.item.category)} className="shrink-0 pl-2">원문</GenrankLink>
+            <GenrankLink href={genrankCategory(r.item.category)} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
           </li>
         ))}
       </ul>
@@ -47,7 +47,7 @@ export function RawFinding({ week, rows, phones }: Board) {
             <span className="min-w-0"><span className="block font-semibold leading-5">{r.item.label}</span><span className="text-sm text-sub">{r.item.per} {won(r.min)}에서 {won(r.max)}까지</span></span>
             <strong className="shrink-0 text-lg text-seal tabular-nums">{(r.max / r.min).toFixed(1).replace(/\.0$/, "")}배</strong>
           </Link>
-          <GenrankLink href={genrankCategory(r.item.category)} className="shrink-0 pl-2">원문</GenrankLink>
+          <GenrankLink href={genrankCategory(r.item.category)} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
         </li>
       ))}</ul>
       <p className="mt-2 text-sm leading-6 text-sub">그래서 답변 하나를 믿지 않고, 답변 전체의 가운데 절반과 견줍니다. 업체 번호는 <Link href="/c/pest-control/daegu#phones" className="font-semibold text-pass underline underline-offset-4">지역 페이지</Link>에서 확인할 수 있습니다.<br /><strong className="text-ink">{weekLabel(week)} · {SOURCE}</strong></p>

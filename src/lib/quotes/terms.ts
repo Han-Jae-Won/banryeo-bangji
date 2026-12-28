@@ -2,7 +2,7 @@ import { vatOf, type Quote } from "./quotes.ts";
 import { ruleOf, type Rule } from "./rules.ts";
 
 /** 업체 문자에 흔히 적히고, 공식 기준이 따로 있는 말 */
-export interface TermCount { id: string; label: string; total: number; said: Quote[]; rule: Pick<Rule, "title" | "source" | "url"> }
+export interface TermCount { id: string; label: string; total: number; said: Quote[]; rule: Pick<Rule, "title" | "source" | "url" | "ask"> }
 
 /** "부가세 별도"의 별도까지 추가 비용으로 세지 않도록 뺀다. */
 const VAT = /(?:부가세|부가가치세|VAT)[^\n.,]{0,8}?(?:별도|미포함|제외|포함)/gi;
