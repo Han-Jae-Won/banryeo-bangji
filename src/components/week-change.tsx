@@ -57,6 +57,7 @@ export function WeekChange({ week, baseWeek, rows, moves }: Pick<Board, "week" |
             <Link href={quotePath(r.item.slug, "")} className="flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 py-1.5 hover:bg-wash">
               <span className="min-w-0 leading-6"><span className="block text-sm font-semibold text-sub">{r.item.label}</span><span className="text-sm text-sub">{r.item.per} </span><strong className="tabular-nums">{range(r.low, r.high)}</strong></span>
               <span className="shrink-0 text-right leading-5">
+                <span className="block text-sm text-sub">가운데 값</span>
                 <span className={`block text-sm font-bold ${r.moved! > 0 ? "text-seal" : "text-pass"}`}>{won(Math.abs(r.moved!))} {r.moved! > 0 ? "오름" : "내림"}</span>
               </span>
             </Link>
