@@ -21,7 +21,7 @@ export function LocalList({ items, category, region, asked, tone }: {
               {Array.from({ length: 6 }, (_, i) => <span key={i} className={`h-2 ${i < v.aiCount ? color : "bg-wash"}`} />)}
             </span>
           </Link>
-          <GenrankLink href={genrankBrand(v.slug, genrankQuestion(category, region))} className="shrink-0 pl-2">원문</GenrankLink>
+          <GenrankLink href={genrankBrand(v.slug, genrankQuestion(category, region))} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
         </li>
       ))}
     </ul>

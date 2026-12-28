@@ -35,12 +35,12 @@ export const ITEMS: QuoteItem[] = [
   {
     slug: "move-in-cleaning", category: "services-home-cleaning", label: "입주·이사 청소", per: "평당",
     qty: { label: "평수", unit: "평", initial: 30 }, range: [6_000, 30_000], ask: "창틀, 외창, 가전 내부, 폐기물 처리",
-    match: perPyeong(/에어컨|사무실|정기|추가 요금/),
+    match: perPyeong(/에어컨|사무실|정기|추가 요금|평 기준 월/),
   },
   {
     slug: "moving-5t", category: "services-logistics-moving", label: "포장이사 5톤", per: "1대",
     qty: null, range: [500_000, 4_000_000], ask: "사다리차, 에어컨 탈부착, 파손 보상, 추가 인력",
-    match: after(/5톤(?:\s?이상)?[^\d]{0,14}$/, /보관/),
+    match: after(/(?<![\d.])5톤(?:\s?이상)?[^\d]{0,14}$/, /보관/),
   },
   {
     slug: "moving-1t", category: "services-logistics-moving", label: "포장이사 1톤", per: "1대",

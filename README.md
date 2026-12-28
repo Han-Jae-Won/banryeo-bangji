@@ -1,8 +1,98 @@
 # 반려방지
 
-업체에서 받은 견적 문자를 그대로 붙여 넣으면, AI 6곳의 답변에 적힌 값과 견주어 빨간펜으로 금액을 짚고 승인·보류·반려 도장을 찍는 회사 총무 담당자용 결재 점검 서비스입니다.
+내일 결재를 올려야 하는데 업체 견적 문자를 막 받은 회사 총무 담당자가 여는 서비스입니다. 받은 견적 문자를 그대로 붙여 넣으면, AI 6곳의 답변에 적힌 값과 견주어 빨간펜으로 금액을 짚고 승인·보류·반려 도장을 찍습니다. 그리고 짚은 말마다 업체에 보낼 문자를 만들어 줍니다.
 
 **배포 주소: https://banryeo-bangji.vercel.app** (로그인 없음) · **출처: GenRank.com** — AI 답변 원문과 순위·인용 자료는 GenRank.com API에서 가져옵니다.
+
+## 화면
+
+| 예시 견적에 찍힌 도장 | 짚은 말마다 이어지는 다음 행동 | 이 서비스가 찾은 사실 | 첫 화면 |
+| --- | --- | --- | --- |
+| ![괘선 종이에 적힌 견적 문자, 48만원에 빨간 동그라미와 손글씨 6만 5,000원 비싸, 아래에 반려 도장](docs/phone-example.png) | ![짚은 말 세 개의 체크 상자와 물어볼 문장, 그 아래 완성된 업체 문자와 복사 버튼](docs/phone-next.png) | ![도시만 바꿔 물었는데 값이 똑같은 AI 답변과 도시마다 붙은 GenRank 원문 링크](docs/phone-same.png) | ![견적 문자 입력창, 빨간펜 받기, 예시 보기](docs/phone-home.png) |
+
+누르지 않아도 첫 화면에 예시 문자의 실제 판정이 나옵니다(그림은 측정 주 2026-12-20).
+
+1. **결과:** "부산 30평 입주청소 총 48만원"은 평당 1만 6,000원입니다. AI 4곳이 말한 부산 값의 보통 범위 평당 1만 2,500원~1만 3,900원보다 6만 5,000원 비싸 **반려** 도장이 찍힙니다. 지역 값이 5개보다 적은 주에는 전국 값과 견줍니다.
+2. **다음 행동:** "곰팡이 제거 별도", "부가세 별도", "당일 추가"마다 업체에 물어볼 문장이 붙습니다. 체크를 풀면 문자에서 빠지고, 완성된 문자를 [41만 5,000원으로 조정 문자 복사]나 [문자 앱에서 열기]로 보냅니다. 이어서 [부장님께 보내기], [달력에 넣기]를 합니다.
+3. **다시 여는 이유:** 견적은 며칠 들고 있다가 올리는데 값은 매주 바뀝니다. 같은 금액인데 2026-12-20 주에는 승인, 이번 주에는 반려인 견적이 있으면 첫 화면에 **도장 두 개를 나란히** 보여 줍니다. 저장한 내 견적도 맨 위에서 같은 방식으로 다시 찍습니다.
+
+## 이 서비스에서 찾은 사실: 도시만 다르고 값은 같은 "우리 지역 시세"
+
+AI에게 부산, 광주, 수원의 이사 업체를 따로 물었더니, 구글 AI 개요는 세 도시 모두 5톤 포장이사를 **100만~170만 원**이라고 답했습니다(측정 주 2026-12-27, 출처: GenRank.com). 순위 화면에는 나오지 않고, 답변 원문의 금액을 도시끼리 견줘야 보입니다.
+
+- 그래서 "AI가 우리 지역 시세라고 했다"만으로는 결재 근거가 약합니다. 화면에는 업체에 "우리 지역 작업 기준인가요?"라고 묻는 문장이 함께 나옵니다.
+- 같은 AI가, 같은 견적에, "얼마~얼마"의 양 끝까지 똑같이 말한 경우만 셉니다. 한 값짜리는 우연히 겹치기 쉬워 뺍니다. 매주 새 답변으로 다시 셉니다: `src/lib/quotes/same.ts`, `src/components/same-finding.tsx`, `tests/same.test.ts`.
+- 원문: [부산 질문](https://www.genrank.com/ko-kr/q/services-logistics-moving--busan) · [광주 질문](https://www.genrank.com/ko-kr/q/services-logistics-moving--gwangju) · [수원 질문](https://www.genrank.com/ko-kr/q/services-logistics-moving--gg-suwon)
+
+## 페이지마다 제목, 설명, 공유 그림이 따로 있습니다
+
+| 주소 | `<title>` | `og:image` |
+| --- | --- | --- |
+| `/` | 반려방지, 이 견적 통과될까? | `/api/og?q=move-in-cleaning&r=busan&p=480000&n=30` |
+| `/q/bookkeeping` | 개인사업자 기장료, 얼마면 결재가 통과될까 | `/api/og?q=bookkeeping` |
+| `/q/move-in-cleaning/busan` | 부산 입주·이사 청소 비용, 얼마면 결재가 통과될까 | `/api/og?q=move-in-cleaning&r=busan` |
+| `/c/pest-control/daegu` | 대구 방역·해충방제 업체, 누구로 올려야 결재가 통과될까 | 그 지역의 업체 수를 그린 그림 |
+| `/b/세스코` | 세스코, 우리 지역에서 결재 올려도 될까 | 근거가 충분한 지역 수를 그린 그림 |
+
+```tsx
+// src/app/q/[item]/page.tsx: 견적마다 그 주의 값으로 제목, 설명, 그림을 만든다
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const head = await quoteHead((await params).item, "", {});
+  const { title, description, path, image } = head;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images }, twitter: { images } };
+}
+```
+
+열세 페이지의 전체 표는 아래 「페이지별 검색·공유 메타데이터」에 있고, `e2e/head.spec.ts`가 페이지마다 서로 다른지, 그림이 열리는지 확인합니다. 위 코드는 없는 주소를 처리하는 줄과 사이트 이름 같은 고정값을 줄인 것입니다.
+
+## 디자인: 결재판, 견적 종이, 빨간펜, 인주 도장
+
+화면의 재료는 총무 담당자의 책상에서 가져왔습니다. 보라색이나 파란색 그라데이션, 이모지 아이콘, 한쪽에 색 띠를 두른 카드, 숫자 상자 격자, 유리 효과는 쓰지 않습니다. 회사 서류처럼 흰 종이와 가는 괘선으로 나누고, 빨강은 부장님이 적은 것에만 씁니다.
+
+```css
+/* src/app/globals.css */
+--color-folder: #1f4a3d;  /* 비닐 결재판 */   --color-seal: #c81e2c;  /* 빨간펜과 인주 */
+--font-serif: "Nanum Myeongjo";  /* 서류 제목 */  --font-pen: "Nanum Pen Script";  /* 부장님 손글씨 */
+.letter   { background: repeating-linear-gradient(transparent 0 calc(2.25rem - 1px), #e3e7ec calc(2.25rem - 1px) 2.25rem) 0 0.25rem, #fffef9; }  /* 글줄에 맞춘 괘선 */
+.pen-ring { border: 2.5px solid var(--color-seal); border-radius: 48% 52% 55% 45% / 58% 46% 54% 42%; }  /* 손으로 두른 동그라미 */
+.pen-line { text-decoration: underline wavy var(--color-seal) 2px; text-underline-offset: 5px; }
+```
+
+| 휴대폰 화면 | 옆으로 넘침 | 스크롤 없이 보이는 것 | 큰 버튼 | 본문 | 가장 낮은 명암비 |
+| --- | --- | --- | --- | --- | --- |
+| 360×740 | 0px | 입력창, [빨간펜 받기], [예시 보기] (700px까지) | 52px | 16px | 5.7:1 |
+| 390×844 | 0px | 같음 (680px까지), 예시 판정의 제목 | 52px | 16px | 5.7:1 |
+| 430×932 | 0px | 같음 (645px까지), 예시 문자 | 52px | 16px | 5.7:1 |
+
+## 빈 결과, 느린 응답, 오류를 알리는 실제 코드
+
+```tsx
+// src/components/state-notice.tsx: 자료를 받는 모든 화면이 함께 쓰는 안내
+const TEXT = {
+  offline: ["인터넷이 끊겨 있습니다", "연결되면 다시 불러오기를 눌러 주세요. …"],
+  timeout: ["응답이 너무 늦습니다", "15초를 기다렸지만 답이 오지 않았습니다. …"],
+  server:  ["자료를 불러오지 못했습니다", "서버에 문제가 생겼습니다. …"],
+  few:     ["이번 주에는 견줄 값이 없습니다", "AI 답변에 나온 값이 3개보다 적어 도장을 찍지 않습니다. …"],
+};
+{onRetry && <button type="button" onClick={onRetry}>다시 불러오기</button>}
+
+// src/components/quote-desk.tsx: 견적 판정에서 부르는 곳
+{!ready  && <StateNotice state={failed ?? "loading"} onRetry={failed ? retry : undefined} />}
+{ready && !market && <StateNotice state="few" />}
+```
+
+안내 문장과 버튼 모양은 줄여 옮겼습니다. 상황별 문구 전체는 아래 「빈 결과, 느린 응답, 오류 안내」 절에 있습니다.
+
+## 숫자 옆 GenRank.com 링크
+
+| 화면의 자료 | 링크가 가는 페이지 | 코드 |
+| --- | --- | --- |
+| 견적 값, 답변 문장, 전화번호 | 질문 `https://www.genrank.com/ko-kr/q/{질문}` | `genrankAsked()`, `genrankQuestion()` |
+| 시세판, 값의 오르내림 | 카테고리 `https://www.genrank.com/ko-kr/c/{업종}` | `genrankCategory()` |
+| 업체 순위와 언급 횟수 | 브랜드 `https://www.genrank.com/ko-kr/e/{업체}` | `genrankBrand()` |
+
+모두 `src/lib/links.ts`가 만들고, 첫 HTML에 `<a href>`로 들어 있습니다. 링크마다 "부산 질문의 GenRank 원문"처럼 어디로 가는지 적고, 자료 상자마다 측정 주와 `출처: GenRank.com`을 적습니다.
 
 ## 실행 방법
 
@@ -72,22 +162,22 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 
 ## 첫 화면과 사용 흐름
 
-첫 화면(`/`, `src/app/page.tsx`)에는 견적을 넣는 데 필요한 것만 둡니다. 위에서부터 제목과 한 줄 설명 → 견적 넣기(`src/components/quote-desk.tsx`: 열자마자 보이는 견적 문자 입력창과 **[빨간펜 받기]**, 그 아래 **[예시 보기]**) → 결재에서 막히는 말 네 가지(`src/components/term-finding.tsx`) → 「이번 주 시세 변동」(`src/components/week-change.tsx`) → 비교견적함(`src/components/quote-box.tsx`) → 다른 할 일 순서입니다. 저장한 견적이나 계약이 있으면 입력창 위에 "지난번과 달라진 것"(`src/components/since.tsx`)이 뜹니다. 나머지는 저마다 자기 페이지에 있습니다: 시세판과 순위 `/week`, 답변 원문에서 찾은 사실 `/facts`, 가격 격차 `/expose`, 업체 점검 `/check`, 부장 체험 `/boss`.
+첫 화면(`/`, `src/app/page.tsx`)에는 견적을 넣는 데 필요한 것만 둡니다. 위에서부터 제목과 한 줄 설명 → 견적 넣기(`src/components/quote-desk.tsx`: 열자마자 보이는 견적 문자 입력창과 **[빨간펜 받기]**, 그 아래 **[예시 보기]**) → 예시 견적의 판정과 이제 할 일(`src/components/example-verdict.tsx`, `src/components/next-steps.tsx`. 내 견적을 넣으면 이 자리가 내 결과로 바뀜) → 「이번 주 시세 변동」(`src/components/week-change.tsx`) → 도시만 다르고 값은 같은 시세(`src/components/same-finding.tsx`) → 비교견적함(`src/components/quote-box.tsx`) → 다른 할 일 순서입니다. 저장한 견적이나 계약이 있으면 입력창 위에 "지난번과 달라진 것"(`src/components/since.tsx`)이 뜹니다. 나머지는 저마다 자기 페이지에 있습니다: 시세판과 순위 `/week`, 답변 원문에서 찾은 사실 `/facts`, 가격 격차 `/expose`, 업체 점검 `/check`, 부장 체험 `/boss`.
 
 1. 열자마자 견적 문자를 붙여 넣는 칸과 **[빨간펜 받기]** 버튼이 먼저 보입니다. 문자를 붙여 넣고 [빨간펜 받기]를 누르면 AI 답변에 나온 값과 견주어 빨간펜과 도장을 찍습니다. **[금액만 적기]** 탭에서는 지역·견적 종류·금액만 직접 적고, **[고치기]**로 읽힌 값을 고칠 수도 있습니다. 문자는 브라우저 안에서만 읽고 서버로 보내지 않습니다(`src/lib/quotes/letter.ts`).
 2. 아직 받은 견적이 없으면 입력창 아래 **[예시 보기]**를 누릅니다. "부산 30평 입주청소 총 48만원 …" 예시 문자가 빨간펜과 도장까지 찍힌 채로 열리고, **[다른 예시 보기]**를 누르면 5톤 포장이사, 방역, 기장료, 에어컨 예시로 바뀝니다. 예시를 연 뒤에는 **[내가 받은 견적 문자 넣기]**로 입력창을 다시 엽니다.
-3. 도장 아래 **「이제 할 일」**에서 [...으로 조정 문자 복사](비쌀 때) 또는 [포함 항목 묻는 문자 복사], [결재 문서용 복사], [부장님께 보내기], [○월 ○일 재확인, 달력에 넣기]로 이어서 처리합니다. 달력 파일(`/api/calendar`)은 새 값이 나온 뒤 월요일 오전 9시에 알려 줍니다.
+3. 도장 아래 **「이제 할 일」**에서 짚은 말마다 물어볼 문장을 고르면 업체에 보낼 문자가 완성됩니다. [...으로 조정 문자 복사](비쌀 때) 또는 [포함 항목 묻는 문자 복사], [결재 문서용 복사], [부장님께 보내기], [○월 ○일 재확인, 달력에 넣기]로 이어서 처리합니다. 달력 파일(`/api/calendar`)은 새 값이 나온 뒤 월요일 오전 9시에 알려 줍니다.
 4. **「이번 주 시세 변동」**은 이번 주 측정 주와 다음 측정일을 먼저 보여 주고, 지난 측정 주와 견줄 자료가 있으면 달라진 값(변동 폭이 큰 2가지)과 순위가 바뀐 업체를 싣습니다(`src/components/week-change.tsx`). 처음 저장한 2026-12-20 주에는 "지난주와 견줄 값은 아직 없습니다"라고 적습니다. 전체 값과 순위 변경은 `/week`에 있습니다.
 5. 비교견적함의 **[예시 세 장으로 미리 보기]**를 누르면 업체 세 곳을 견준 표가 나옵니다(`src/components/quote-box.tsx`).
 6. 맨 아래 **「다른 할 일」**의 **[AI 가격 폭로]**로 `/expose`에 들어갑니다(아래 「AI 가격 폭로 `/expose`」 절).
 
-휴대폰 360·390·430px에서는 옆으로 넘침 0px, 스크롤 없이 견적 문자 입력창·[빨간펜 받기]·[예시 보기]까지 보이고, 누르는 곳은 44px 이상, 본문 16px, 가장 낮은 명암비 5.7:1입니다. 768px 태블릿은 한 단, 1280px 컴퓨터는 두 단으로 바뀌고 오른쪽 단에 결재에서 막히는 말과 이번 주 시세 변동이 놓입니다. 잰 값은 [docs/phone-check.md](docs/phone-check.md), 재는 코드는 `scripts/phone-check.mjs`에 있습니다.
+휴대폰 360·390·430px에서는 옆으로 넘침 0px, 스크롤 없이 견적 문자 입력창·[빨간펜 받기]·[예시 보기]까지 보이고, 누르는 곳은 44px 이상, 본문 16px, 가장 낮은 명암비 5.7:1입니다. 768px 태블릿은 한 단, 1280px 컴퓨터는 두 단으로 바뀌고 오른쪽 단에 이번 주 시세 변동과 찾은 사실이 놓입니다. 잰 값은 [docs/phone-check.md](docs/phone-check.md), 재는 코드는 `scripts/phone-check.mjs`에 있습니다.
 
 | 첫 화면: 견적 문자 입력창과 빨간펜 받기 | 문자 속 말과 맞는 규정 | 이 서비스가 찾은 사실 | 비교견적함 |
 | --- | --- | --- | --- |
-| ![첫 화면: 견적 문자 입력창, 빨간펜 받기, 예시 견적으로 먼저 보기](docs/phone-home.png) | ![이사 문자의 선금 30%에 표준약관 계약금 10%, 현금가에 현금영수증 의무발행 기준을 붙임](docs/phone-rules.png) | ![AI가 말한 값 221개 중 부가세를 밝힌 값은 7개, 모두 별도](docs/phone-vat.png) | ![업체 세 곳의 견적을 단가 순서로 놓고 승인, 보류, 반려를 찍음](docs/phone-box.png) |
+| ![첫 화면: 견적 문자 입력창, 빨간펜 받기, 예시 견적으로 먼저 보기](docs/phone-home.png) | ![이사 문자의 선금 30%에 표준약관 계약금 10%, 현금가에 현금영수증 의무발행 기준을 붙임](docs/phone-rules.png) | ![AI가 말한 값 219개 중 부가세를 밝힌 값은 7개, 모두 별도](docs/phone-vat.png) | ![업체 세 곳의 견적을 단가 순서로 놓고 승인, 보류, 반려를 찍음](docs/phone-box.png) |
 
-**AI가 알려 준 견적 값 221개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 그래서 금액만 견주지 않고, 문자에 적힌 "부가세 별도", "선금", "당일 추가", "현금가"마다 표준약관, 법령, 판례, 피해 통계를 꺼내 옆에 놓습니다. (측정 주 2026-12-20)
+**AI가 알려 준 견적 값 219개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 그래서 금액만 견주지 않고, 문자에 적힌 "부가세 별도", "선금", "당일 추가", "현금가"마다 표준약관, 법령, 판례, 피해 통계를 꺼내 옆에 놓습니다. (측정 주 2026-12-20)
 
 ## 디자인 시스템과 휴대폰 실측 근거
 
@@ -178,19 +268,21 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 | 견적 문자 입력창 | 304px | 192px | 310px | Pretendard Variable 16px 400 | 보임 |
 | 빨간펜 받기 | 504px | 52px | 310px | Pretendard Variable 18px 700 | 보임 |
 | 예시 견적으로 먼저 보기 | 624px | 56px | 310px | Pretendard Variable 14px 400 | 보임 |
-| 결재에서 막히는 말 네 가지(상자) | 736px | 1049px | 358px | Pretendard Variable 16px 400 | 보임 |
-| 이번 주 시세 변동(상자) | 1813px | 315px | 358px | Pretendard Variable 16px 400 | 아래 |
-| 비교견적함 | 2156px | 264px | 358px | Pretendard Variable 16px 400 | 아래 |
-| 다른 할 일 | 2448px | 295px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 예시 견적의 판정(상자) | 736px | 1894px | 358px | Pretendard Variable 16px 400 | 보임 |
+| 예시의 이제 할 일 | 1609px | 1001px | 326px | Pretendard Variable 16px 400 | 아래 |
+| 도시만 바꿔 물은 값(상자) | 3001px | 1083px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 이번 주 시세 변동(상자) | 2658px | 315px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 비교견적함 | 4112px | 264px | 358px | Pretendard Variable 16px 400 | 아래 |
+| 다른 할 일 | 4404px | 360px | 358px | Pretendard Variable 16px 400 | 아래 |
 
 **화면 폭 여섯, 페이지 일곱** — 320·360·390·430·768·1280px 폭에서 일곱 페이지를 42번 잰 결과입니다. 문장 속 링크는 글줄 높이를 따르므로 누르는 곳에서 뺐습니다.
 
 | 페이지 | 잰 화면 폭 | 옆으로 넘침 | 누르는 곳 | 44px보다 낮은 곳 | 가장 작은 글자 |
 | --- | --- | --- | --- | --- | --- |
-| `/` | 320·360·390·430·768·1280px | 없음 | 23곳 | 0곳 | 14px |
+| `/` | 320·360·390·430·768·1280px | 없음 | 36곳 | 0곳 | 14px |
 | `/week` | 320·360·390·430·768·1280px | 없음 | 32곳 | 0곳 | 14px |
-| `/facts` | 320·360·390·430·768·1280px | 없음 | 78곳 | 0곳 | 12px |
-| `/q/move-in-cleaning/busan?p=480000&n=30` | 320·360·390·430·768·1280px | 없음 | 40곳 | 0곳 | 14px |
+| `/facts` | 320·360·390·430·768·1280px | 없음 | 98곳 | 0곳 | 12px |
+| `/q/move-in-cleaning/busan?p=480000&n=30` | 320·360·390·430·768·1280px | 없음 | 41곳 | 0곳 | 14px |
 | `/c/pest-control/daegu` | 320·360·390·430·768·1280px | 없음 | 47곳 | 0곳 | 14px |
 | `/check` | 320·360·390·430·768·1280px | 없음 | 14곳 | 0곳 | 14px |
 | `/c/pest-control/busan/세스코/reply` | 320·360·390·430·768·1280px | 없음 | 1곳 | 0곳 | 14px |
@@ -199,7 +291,7 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 
 재현: `npm run build && npm start`로 서버를 띄운 뒤 `node scripts/phone-check.mjs`(기본 주소 `http://localhost:3000`, playwright가 없으면 `npx -y -p playwright node scripts/phone-check.mjs`). 결과는 `docs/phone-check.md`에 다시 씁니다.
 
-화면 캡처는 `docs/phone-*.png` 18장, `docs/tablet-home.png` 1장, `docs/desktop-home.png` 1장이 저장소에 있고, 아래 디자인·오류 안내·답 쓰기 절의 그림이 그 캡처입니다.
+화면 캡처는 `docs/phone-*.png` 21장, `docs/tablet-home.png` 1장, `docs/desktop-home.png` 1장이 저장소에 있고, 아래 디자인·오류 안내·답 쓰기 절의 그림이 그 캡처입니다.
 
 ## 페이지별 검색·공유 메타데이터
 
@@ -210,7 +302,7 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 | `/` | `src/app/page.tsx` | **title** `반려방지, 이 견적 통과될까?` (`title: { absolute: title }`이라 "반려방지" 꼬리표 없음)<br>**description** 업체가 보낸 견적 문자를 붙여 넣으면 부장님이 빨간펜으로 비싼 금액과 숨은 비용을 짚고 도장을 찍습니다. AI 6곳의 답변에 나온 값과 견줍니다.<br>**canonical** `/` | `/api/og?q=move-in-cleaning&r=busan&p=480000&n=30` (첫 화면 예시 견적의 판정) | 허용 (`robots` 없음) |
 | `/expose` | `src/app/expose/page.tsx` | **title** `AI 가격 폭로: 같은 질문에 AI ${ex.ais}곳이 부른 값, 어디까지 다를까?` → `AI 가격 폭로: 같은 질문에 AI 6곳이 부른 값, 어디까지 다를까?` (기본 꼬리표 `\| 반려방지`)<br>**description** `같은 질문에 AI ${ex.ais}곳이 말한 견적 값의 최대 격차, 같은 AI가 같은 업체에 서로 다른 번호를 준 곳 ${ex.mismatches.length}곳, ‘~부터’ 하한가 비율을 원문 문장과 함께 공개합니다. 출처: GenRank.com` → `… 12곳 …`<br>**canonical** `/expose` | `/api/og?expose=1` (1200×630 공유 카드, `src/app/api/og/route.tsx`의 `ExposeCard`) | 허용 (`robots` 없음) |
 | `/week` | `src/app/week/page.tsx` | **title** `이번 주 견적 시세와 순위가 바뀐 업체`<br>**canonical** `/week` | `/api/og?page=week` | 허용 |
-| `/facts` | `src/app/facts/page.tsx` | **title** `AI 답변 원문에서 찾은 사실 네 가지`<br>**canonical** `/facts` | `/api/og?page=facts` | 허용 |
+| `/facts` | `src/app/facts/page.tsx` | **title** `AI 답변 원문에서 찾은 사실 여섯 가지`<br>**canonical** `/facts` | `/api/og?page=facts` | 허용 |
 | `/boss` | `src/app/boss/page.tsx` | **title** `부장 체험: 이 기안, 승인할까 반려할까?`<br>**canonical** `/boss` | `/api/og?page=boss`. 도전장(`?s=&a=&w=`)이면 제목 `나는 ‘…’, 기안 5건 중 …건`, 그림 `/api/boss?s=…&a=…&w=…&size=og` (`src/app/shared/boss/page.tsx`) | 허용 |
 | `/check` | `src/app/check/page.tsx` | **title** `우리 회사 기안 점검`<br>**description** 청소, 이사, 방역 업체를 고르면 결재 때 막힐 네 가지 질문과 선정 사유서를 바로 받습니다.<br>**canonical** `/check` | `/api/og?check=1` | 허용 (`robots` 없음) |
 | `/b/세스코` (`/b/[slug]`) | `src/app/b/[slug]/page.tsx` | **title** `${b.name}, 우리 지역에서 결재 올려도 될까` → `세스코, 우리 지역에서 결재 올려도 될까`<br>**description** `지역 질문 ${b.rows.length}개 중 ${b.passes.length}개에서 AI 절반 이상이 ${b.name} 이름을 말했습니다. 지역별 근거를 확인하세요. 출처: GenRank.com` → 지역 질문 7개 중 3개에서 AI 절반 이상이 세스코 이름을 말했습니다. …<br>**canonical** `brandPath(b)` → `/b/세스코` | `/api/og?b=세스코` (`new URLSearchParams({ b: vendorKey(b) })`) | 허용. 없는 업체면 `title: "이번 주 답변에 없는 업체입니다"`만 반환 |
@@ -270,7 +362,8 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 | 304px | 견적 문자 입력창 (높이 192px) | Pretendard Variable 16px 400 |
 | 504px | 빨간펜 받기 (높이 52px) | Pretendard Variable 18px 700 |
 | 624px | 예시 견적으로 먼저 보기 (높이 56px) | Pretendard Variable 14px 400 |
-| 736px | 결재에서 막히는 말 네 가지(상자) (높이 1049px) | Pretendard Variable 16px 400 |
+| 736px | 예시 견적의 판정(상자) (높이 1894px) | Pretendard Variable 16px 400 |
+| 1609px | 예시의 이제 할 일 (높이 1001px) | Pretendard Variable 16px 400 |
 
 ```css
 /* src/app/globals.css: 글줄이 괘선에 맞는 견적 문자 종이와 손으로 두른 동그라미 */
@@ -281,16 +374,16 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 
 ## 결재에서 막히는 말 네 가지: AI 답변과 공식 기준을 나란히
 
-견적 문자, AI 답변, 약관과 법령을 함께 놓아야 보이는 사실입니다. AI가 값을 말한 문장 221개에서, 업체 문자에 흔한 말이 몇 번 적혔는지 셌습니다(측정 주 2026-12-20, 출처: GenRank.com).
+견적 문자, AI 답변, 약관과 법령을 함께 놓아야 보이는 사실입니다. AI가 값을 말한 문장 219개에서, 업체 문자에 흔한 말이 몇 번 적혔는지 셌습니다(측정 주 2026-12-20, 출처: GenRank.com).
 
 | 문자에 흔한 말 | AI가 값과 함께 적은 횟수 | 정해진 기준 |
 | --- | --- | --- |
-| 계약금, 선금 | 221개 중 **0개** | 이사 계약금은 운임의 10% (이사화물 표준약관) |
-| 현금영수증, 세금계산서 | 221개 중 **0개** | 의무 발행 업종은 10만 원부터 요청 없이도 발행 (소득세법 시행령) |
-| 부가세 별도, 포함 | 221개 중 **7개** | "부가세 별도"가 늘 10%는 아님 (대법원 판결) |
-| 추가 비용, 별도 비용 | 221개 중 **17개** | 청소·하수도 피해구제 1,204건 중 292건이 추가 비용 요구 (한국소비자원) |
+| 계약금, 선금 | 219개 중 **0개** | 이사 계약금은 운임의 10% (이사화물 표준약관) |
+| 현금영수증, 세금계산서 | 219개 중 **0개** | 의무 발행 업종은 10만 원부터 요청 없이도 발행 (소득세법 시행령) |
+| 부가세 별도, 포함 | 219개 중 **7개** | "부가세 별도"가 늘 10%는 아님 (대법원 판결) |
+| 추가 비용, 별도 비용 | 219개 중 **16개** | 청소·하수도 피해구제 1,204건 중 292건이 추가 비용 요구 (한국소비자원) |
 
-같은 답변의 다른 문장은 세지 않았습니다. 계산은 `src/lib/quotes/terms.ts`, 화면은 `src/components/term-finding.tsx`, 시험은 `tests/terms.test.ts`이고 매주 새 답변으로 다시 셉니다.
+같은 답변의 다른 문장은 세지 않았습니다. 계산은 `src/lib/quotes/terms.ts`, 화면은 `/facts`의 `src/components/term-finding.tsx`, 시험은 `tests/terms.test.ts`이고 매주 새 답변으로 다시 셉니다.
 
 ## AI 답변에 없는 것은 공식 기준으로 채웁니다
 
@@ -312,7 +405,7 @@ curl -s https://banryeo-bangji.vercel.app/q/bookkeeping | sed 's/<script.*<\/scr
 
 ## 이 서비스에서만 볼 수 있는 사실
 
-**AI가 알려 준 견적 값 221개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 나머지 214개는 10%가 더 붙는지 알 수 없습니다. 48만 원으로 결재받고 52만 8,000원을 내게 되는 이유입니다. 값이 적힌 문장을 기준으로 셌고, 7개는 `/facts`에서 원문과 함께 읽을 수 있습니다(`src/components/vat-finding.tsx`, `vatOf()`는 `src/lib/quotes/quotes.ts`).
+**AI가 알려 준 견적 값 219개 가운데 부가세를 밝힌 것은 7개뿐이고, 7개 모두 "별도"였습니다.** 나머지 212개는 10%가 더 붙는지 알 수 없습니다. 48만 원으로 결재받고 52만 8,000원을 내게 되는 이유입니다. 값이 적힌 문장을 기준으로 셌고, 7개는 `/facts`에서 원문과 함께 읽을 수 있습니다(`src/components/vat-finding.tsx`, `vatOf()`는 `src/lib/quotes/quotes.ts`).
 
 현장에서 값이 늘기도 합니다. 한국소비자원이 받은 청소·하수도 서비스 피해구제 1,204건 가운데 292건(24.3%)이 추가 비용 요구였습니다(2023년~2026년 1분기, [소비자24](https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/740/selectInfoCDMGCSLCDetail.do?infoId=A1081386&cntntsId=00000347), [건수를 옮긴 기사](https://www.segye.com/newsView/20260715520510)). 그래서 빨간펜은 "별도"와 "추가될 수 있어요"부터 짚고, 부가세 별도면 더한 금액을 적습니다.
 
@@ -359,7 +452,7 @@ GenRank 자료로 센 사실은 모두 측정 주마다 다시 계산합니다(`
 | 가장 큰 견적 격차 | **10.0배** — 출장·세팅비 1회, 10만 원 ↔ 100만 원 (두 답 모두 다과·핑거푸드 기준) | 같은 항목·지역 질문에서 서로 다른 두 AI의 가장 비싼 값 ÷ 가장 싼 값, 소수 첫째 자리까지 (`findGaps()`). 싼 값은 네이버 AI 탭, 비싼 값은 ChatGPT 계열 |
 | 두 번째 격차 | **5.0배** — 해충 방역 1회, 5만 원 ↔ 15만~25만 원(최고값 25만 원), 두 답 모두 원룸 기준 | 같은 계산. 세 번째는 개인사업자 기장료 월 4.4배(2만 원 ↔ 8만 8,000원) |
 | 같은 AI가 같은 업체에 다른 번호 | **12곳** | 지역·전국 답변에서 업체 이름과 이어진 번호를 AI별로 모아, 한 AI가 같은 업체에 번호를 2개 이상 말한 곳 (`findNumberMismatches()`). 대표 사례는 무진노무법인 — ChatGPT 계열이 062-400-3330·1588-0620·1588-6546 세 번호를 말했습니다 |
-| ‘~부터’ 하한가 | **18.6%** — 견적 12종의 값 221개 중 41개 | “~부터”, “이상”처럼 시작 가격만 적은 값의 몫 (`countFrom()`) |
+| ‘~부터’ 하한가 | **18.7%** — 견적 12종의 값 219개 중 41개 | “~부터”, “이상”처럼 시작 가격만 적은 값의 몫 (`countFrom()`) |
 | 번호와 금액을 둘 다 적은 답변 | **11.3%** — 지역 답변 336건 중 38건 | 지역 답변마다 업체 전화번호·금액이 있는지 (`countSplit()`). 금액만 80건, 번호만 45건, 둘 다 없음 173건 |
 
 이 숫자는 AI 답변 문장에서 반려방지가 뽑은 값이며, 시세나 업체의 품질·가격을 평가하거나 검증한 것이 아닙니다. 출처: GenRank.com. 010으로 시작하는 개인 휴대폰 번호는 화면과 공유 글에 싣지 않습니다(`isMobile()`).
@@ -371,8 +464,8 @@ GenRank 자료로 센 사실은 모두 측정 주마다 다시 계산합니다(`
 - **같은 항목·지역 질문에서 AI별 가격 격차**: AI 두 곳 이상이 답한 29묶음 가운데 조건이 맞는 격차 20개를 큰 순서로 싣습니다. 상위 8개를 먼저 보여 주고 나머지 12개는 접어 둡니다. 값마다 어느 AI의 어느 문장인지 원문과 `질문 원문`(GenRank.com) 링크를 붙입니다.
 - **격차가 커 보이지만 뺀 후보 16개 — 조건이 달랐습니다**: 한쪽은 다과·핑거푸드, 다른 쪽은 식사·코스처럼 두 문장의 조건(메뉴·면적·요금제·사업자·방식·등급)이 다르면 같은 조건의 격차가 아니므로 뺍니다(`compareConditions()`). 가장 큰 제외 후보는 출장 뷔페·도시락 7.7배(메뉴 조건)와 개인사업자 기장료 7.5배(사업자 조건)입니다. “1만 원대 후반”처럼 어느 값인지 가릴 수 없는 문장과 “A vs B”처럼 두 선택지를 견주는 문장도 값에서 뺍니다.
 - **같은 AI가 같은 업체에 다른 번호를 준 곳 12곳**: 업체마다 AI별로 말한 번호를 모두 적습니다. 010 개인 번호는 개수만 적고 번호는 싣지 않습니다.
-- **‘얼마부터’ 하한가와 번호·금액 동시 제공**: 18.6%(221개 중 41개)와 지역 답변 336건의 분포 표(번호와 금액 둘 다 38건·금액만 80건·번호만 45건·둘 다 없음 173건)를 싣습니다.
-- **공유 그림**: `/api/og?expose=1`이 1200×630 PNG로 같은 숫자를 그리고, `/expose`에서 미리 보고 `banryeo-ai-expose.png`로 내려받습니다. **[한 줄 요약 복사]**는 “출장·세팅비 1회 값이 10만 원↔100만 원, 10.0배 차이났습니다”로 시작하는 요약(12곳·41개(18.6%)·38건(11.3%)·측정 주·`출처: GenRank.com`·`/expose` 주소)을 클립보드에 넣습니다(`src/components/expose-copy.tsx`, `shareText()`).
+- **‘얼마부터’ 하한가와 번호·금액 동시 제공**: 18.7%(219개 중 41개)와 지역 답변 336건의 분포 표(번호와 금액 둘 다 38건·금액만 80건·번호만 45건·둘 다 없음 173건)를 싣습니다.
+- **공유 그림**: `/api/og?expose=1`이 1200×630 PNG로 같은 숫자를 그리고, `/expose`에서 미리 보고 `banryeo-ai-expose.png`로 내려받습니다. **[한 줄 요약 복사]**는 “출장·세팅비 1회 값이 10만 원↔100만 원, 10.0배 차이났습니다”로 시작하는 요약(12곳·41개(18.7%)·38건(11.3%)·측정 주·`출처: GenRank.com`·`/expose` 주소)을 클립보드에 넣습니다(`src/components/expose-copy.tsx`, `shareText()`).
 
 자료가 새 측정 주로 바뀌면 `npm run answers`가 `src/data/answers.json`을 갱신하고 모든 숫자가 다시 계산됩니다. 계산은 `src/lib/expose.ts`, 단위 테스트는 `tests/expose.test.ts`, 브라우저 확인은 `e2e/expose.spec.ts`에 있습니다.
 
@@ -419,7 +512,7 @@ GenRank API의 `/questions/results`가 주는 AI 답변 원문(`response_text`)�
 | 보통 범위 | 값들의 가운데 절반(25%에서 75%). 지역 답변에 값이 5개 이상이면 그 지역만, 아니면 전국과 다른 지역까지 함께 씀. 3개보다 적으면 판정하지 않음 | `src/lib/quotes/quotes.ts` |
 | 판정 | 보통 범위보다 2% 넘게 비싸면 반려, 15% 넘게 싸면 보류, 나머지는 승인 | `src/lib/quotes/quotes.ts` |
 
-2026-12-20 주에는 가격이 적힌 문장 488개에서 견적 12종의 값 221개를 가려냈습니다. 화면에서 근거 문장을 모두 펼쳐 볼 수 있고, 문장마다 GenRank.com 원문으로 이어집니다.
+2026-12-20 주에는 가격이 적힌 문장 488개에서 견적 12종의 값 219개를 가려냈습니다. 화면에서 근거 문장을 모두 펼쳐 볼 수 있고, 문장마다 GenRank.com 원문으로 이어집니다.
 
 한계도 있습니다. AI가 쓴 글에 적힌 값이라 검증된 시세가 아니고, "얼마부터"로 적힌 시작 가격이 섞여 있으며, 부가세 포함 여부가 문장마다 다릅니다. 시작 가격이 몇 개인지는 화면에 적습니다.
 
@@ -512,7 +605,7 @@ AI가 전국 1위로 꼽은 업체도 지역 이름을 넣어 물으면 56곳 �
 
 ## 자동 점검
 
-GitHub Actions(`.github/workflows/check.yml`)가 `npm ci` → `npm run lint` → `npm run typecheck` → `npm test` → `npm run build` → `npm run test:flow` 순서로 돕니다. 직접 돌려 확인한 값은 단위 테스트 **166개**(Vitest, `tests/*.test.ts` 19개 파일)와 E2E 테스트 **28개**(Playwright, `e2e/*.spec.ts` 6개 파일)입니다. `e2e/head.spec.ts`가 열세 페이지의 제목·설명·대표 주소·공유 그림과 첫 HTML의 본문을, `e2e/expose.spec.ts`가 `/expose` 머리말·공유 그림·첫 화면에서 들어가는 링크·한 줄 요약 복사를 확인합니다.
+GitHub Actions(`.github/workflows/check.yml`)가 `npm ci` → `npm run lint` → `npm run typecheck` → `npm test` → `npm run build` → `npm run test:flow` 순서로 돕니다. 직접 돌려 확인한 값은 단위 테스트 **171개**(Vitest, `tests/*.test.ts` 20개 파일)와 E2E 테스트 **30개**(Playwright, `e2e/*.spec.ts` 6개 파일)입니다. `e2e/head.spec.ts`가 열세 페이지의 제목·설명·대표 주소·공유 그림과 첫 HTML의 본문을, `e2e/expose.spec.ts`가 `/expose` 머리말·공유 그림·첫 화면에서 들어가는 링크·한 줄 요약 복사를 확인합니다.
 
 ## 키 보호와 호출 한도
 

@@ -2,20 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
-import { questionPath, quotePath, shortRegion } from "@/lib/labels";
+import { questionPath, shortRegion } from "@/lib/labels";
 import type { Catalog } from "@/lib/genrank/types";
 import { failureOf, fetchJson, type LoadFailure } from "@/lib/fetch-json";
 import { keepLastQuote, noLastQuote, readLastQuote, saveLastQuote, type LastQuote } from "@/lib/last-quote";
+import { asksFor } from "@/lib/quotes/asks";
 import { ITEMS, itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { markLetter, readLetter, type Letter } from "@/lib/quotes/letter";
-import { judgePrice, marketOf, parseMoney, quoteMemo, vendorMessage, won } from "@/lib/quotes/quotes";
+import { judgePrice, marketOf, parseMoney, won } from "@/lib/quotes/quotes";
+import { LETTERS } from "@/lib/quotes/samples";
 import { clearShared, sharedLetter } from "@/lib/shared-letter";
 import { rulesFor } from "@/lib/quotes/rules";
-import { send } from "./approval";
-import { BoxForm, Remind } from "./quote-box";
+import { BoxForm } from "./quote-box";
+import { ExampleVerdict } from "./example-verdict";
 import { InstallShare } from "./install-share";
 import { ContractForm } from "./contracts";
+import { NextSteps } from "./next-steps";
 import { Folder } from "./paper";
 import { QuoteSheet } from "./quote-sheet";
 import { StateNotice } from "./state-notice";
@@ -26,14 +29,6 @@ export interface QuoteStart { item: string; region: string; total: number; qty: 
 
 const FIELD = "min-h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-lg font-bold";
 const SELECT = `${FIELD.replace("text-lg", "text-base sm:text-lg")} appearance-none pr-8 bg-[right_0.75rem_center] bg-no-repeat bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%228%22%3E%3Cpath%20d=%22M1%201l5%205%205-5%22%20fill=%22none%22%20stroke=%22%23191f28%22%20stroke-width=%222%22/%3E%3C/svg%3E')]`;
-/** 받은 견적이 없는 사람도 해 볼 수 있는 예시 문자. 첫 장은 [예시 견적으로 먼저 보기]를 눌렀을 때 빨간펜이 그어져 있다. */
-const LETTERS = [
-  "안녕하세요. 부산 30평 입주청소 총 48만원이고, 창틀 곰팡이 제거 별도, 부가세 별도입니다. 현장 상황 따라 당일 추가될 수 있어요.",
-  "부산 5톤 포장이사 총 170만원입니다. 선금 30% 입금, 사다리차 별도, 현장 짐 많으면 추가될 수 있어요. 현금가입니다.",
-  "안녕하세요. 대전 바퀴벌레 방역 1회 7만원입니다. 재방문 비용 별도예요.",
-  "인천 개인사업자 기장료 월 3만원에 해 드립니다. 조정료 별도, 선금 입금 후 시작합니다.",
-  "인천 벽걸이 에어컨 1대 설치 총 14만원입니다. 배관 1m당 25,000원 추가, 앵글 별도입니다.",
-];
 /** 견적 종류를 바꿨을 때 채워 둘 금액. 보통 범위보다 조금 높게 잡아 판정이 어떻게 나오는지 보여 준다. */
 const EXAMPLE: Record<string, number> = {
   "move-in-cleaning": 480_000, "moving-5t": 1_700_000, "moving-1t": 600_000, "pest-once": 150_000, "pest-monthly": 50_000, "aircon-wall": 250_000,
@@ -65,7 +60,6 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
   const [data, setData] = useState<ItemQuotes | null>(initial);
   const [failed, setFailed] = useState<LoadFailure | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [notice, setNotice] = useState("");
 
   const item = itemOf(slug)!;
   const ready = data?.item === slug ? data : null;
@@ -87,7 +81,6 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
   const verdict = market && total && qty >= 1 ? judgePrice(item, market, total, qty) : null;
 
   const marks = mode === "letter" && letter ? markLetter(text, letter, item, market || null, verdict, ready?.extras ?? []) : [];
-  const asks = marks.filter((m) => m.kind === "ask" && /별도|추가/.test(text.slice(m.start, m.end)) && !/부가세|VAT|당일|현장/i.test(text.slice(m.start, m.end))).map((m) => text.slice(m.start, m.end));
   const rules = mode === "letter" && letter && total ? rulesFor(text, slug, total) : [];
   const unread = mode === "letter" && letter && (!letter.item ? "noItem" : !letter.at && !money ? "noMoney" : null);
   const call = verdict?.call;
@@ -98,14 +91,14 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
 
   function pickItem(next: string) {
     const to = itemOf(next)!;
-    setSlug(next); setCount(String(to.qty?.initial ?? 1)); setFailed(null); setNotice("");
+    setSlug(next); setCount(String(to.qty?.initial ?? 1)); setFailed(null);
     if (mode === "letter") { setLetter((l) => l && { ...l, item: next }); return; }
     setMoney(String(EXAMPLE[next] / 10_000)); setTouched(false);
   }
   function mark(raw: string, mine = true) {
     const found = readLetter(raw, regionNames(catalog));
     clearShared();
-    setText(raw); setLetter(found); setWriting(false); setTouched(mine); setFailed(null); setNotice("");
+    setText(raw); setLetter(found); setWriting(false); setTouched(mine); setFailed(null);
     setFixing(!found.item || !found.total);
     if (found.item) { setSlug(found.item); setCount(String(found.qty ?? itemOf(found.item)!.qty?.initial ?? 1)); }
     setRegion(found.region ?? "");
@@ -128,13 +121,11 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
   function showExample(n = 0) { setSample(n); mark(LETTERS[n], false); }
   function nextSample() { showExample((sample + 1) % LETTERS.length); }
   function reopen(q: LastQuote) {
-    setMode("amount"); setWriting(false); setFixing(false); setSlug(q.item); setRegion(q.region); setMoney(String(q.total / 10_000)); setCount(String(q.qty)); setTouched(true); setNotice("");
-  }
-  async function copy(text: string, done: string) {
-    try { await navigator.clipboard.writeText(text); setNotice(done); } catch { setNotice("복사가 막혀 있습니다. 글을 길게 눌러 직접 복사해 주세요."); }
+    setMode("amount"); setWriting(false); setFixing(false); setSlug(q.item); setRegion(q.region); setMoney(String(q.total / 10_000)); setCount(String(q.qty)); setTouched(true);
   }
 
   return (
+    <>
     <Folder>
       <div className="px-4 pb-5 pt-4 sm:px-5">
         <div role="group" aria-label="견적 넣는 방법" className="mb-3 grid grid-cols-2 gap-1 rounded-lg bg-wash p-1">
@@ -202,16 +193,7 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
           {!unread && market && verdict && total && (
             <>
               <QuoteSheet item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} regionLabel={place} week={ready.week} stamp={mode === "amount"} animate={touched} />
-              <h2 className="mt-4 font-serif text-xl font-extrabold">이제 할 일</h2>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => copy(vendorMessage(item, market, verdict, total, qty, asks, rules.map((r) => r.ask)), "업체에 보낼 문자를 복사했습니다.")} className="col-span-2 min-h-13 rounded-lg bg-ink px-3 text-lg font-bold text-white hover:bg-[#333d4b]">
-                  {verdict.call === "pricey" ? `${won(verdict.target)}으로 조정 문자 복사` : "포함 항목 묻는 문자 복사"}
-                </button>
-                <button type="button" onClick={() => copy(quoteMemo(item, market, verdict, total, qty, ready.week), "결재 문서에 붙일 글을 복사했습니다.")} className="min-h-12 rounded-lg bg-wash px-2 font-bold hover:bg-desk">결재 문서용 복사</button>
-                <button type="button" onClick={async () => setNotice(await send(`${place && `${place} `}${item.label} 견적 ${won(total)} 올립니다. 근거 보시고 도장 부탁드립니다.`, location.origin + quotePath(slug, here, { total, qty, ask: true })))} className="min-h-12 rounded-lg bg-folder px-2 font-bold text-white hover:opacity-90">부장님께 보내기</button>
-                <Remind quote={{ item: slug, region: here, total, qty, week: ready.week }} button />
-              </div>
-              <p role="status" className={notice ? "mt-2 rounded-lg bg-wash px-3 py-2 text-center font-semibold" : "sr-only"}>{notice}</p>
+              <NextSteps key={text} item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} place={place} week={ready.week} asks={asksFor(text, marks, rules)} />
               <RuleList rules={rules} />
               <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call, low: market.low, high: market.high }} />
               <p className="mt-3 text-sm leading-6">금액이 괜찮다면 업체도 확인하세요. <Link href={here ? questionPath(item.category, here) : "/check"} className="inline-flex min-h-11 items-center font-semibold text-pass underline underline-offset-4">{place && `${place} `}업체 근거와 전화번호 보기</Link></p>
@@ -221,5 +203,8 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
         </div>}
       </div>
     </Folder>
+    {/* 받은 견적을 넣거나 예시를 열면, 결재판 안의 결과가 이 자리를 대신한다. */}
+    {inputFirst && !letter && mode === "letter" && <ExampleVerdict catalog={catalog} data={initial} text={LETTERS[0]} letter={readLetter(LETTERS[0], regionNames(catalog))} />}
+    </>
   );
 }

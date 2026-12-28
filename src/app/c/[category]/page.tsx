@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
                 <span className="min-w-0"><span className="block text-sm text-sub">{catalog.regions[r.region]}에서 가장 많이 나온 곳</span><span className="block font-bold leading-6">{r.local?.name ?? "자료 없음"}</span></span>
                 <span className="shrink-0 text-right text-sm leading-5"><span className="block text-sub">전국 1위는</span><strong className={r.said ? "" : "text-seal"}>{r.asked}번 중 {r.said}번</strong></span>
               </Link>
-              <GenrankLink href={genrankQuestion(c.key, r.region)} className="shrink-0 pl-2">원문</GenrankLink>
+              <GenrankLink href={genrankQuestion(c.key, r.region)} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
             </li>
           ))}
         </ul>

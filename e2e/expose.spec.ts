@@ -15,7 +15,7 @@ test("AI 가격 폭로 카드에 세 숫자가 보이고 한 줄 요약을 복�
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain("10.0배");
   expect(text).toContain("다른 번호를 준 곳 12곳");
-  expect(text).toContain("41개(18.6%)");
+  expect(text).toContain("41개(18.7%)");
   expect(text).toContain("38건(11.3%)");
   expect(text).toContain("출처: GenRank.com");
   expect(text).toContain("/expose");
@@ -29,7 +29,7 @@ test("/expose 상세에 격차 순위·번호 불일치 전체 목록·‘~부�
   // 같은 AI가 같은 업체에 번호 3개를 준 대표 사례
   await expect(page.getByText("무진노무법인")).toBeVisible();
   await expect(page.getByText("062-400-3330, 1588-0620, 1588-6546")).toBeVisible();
-  await expect(page.getByText("18.6%").first()).toBeVisible();
+  await expect(page.getByText("18.7%").first()).toBeVisible();
   // 010 개인 번호는 싣지 않는다.
   expect(await page.locator("main").innerText()).not.toMatch(/01\d-\d{3,4}-\d{4}/);
 });

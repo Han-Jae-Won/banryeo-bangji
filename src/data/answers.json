@@ -775,16 +775,6 @@
      "question": "services-logistics-moving--busan",
      "region": "busan",
      "text": "대략적인 시세 참고: 지역·물량·사다리차 여부에 따라 달라지지만, 참고 자료 기준 포장이사는 1톤(원룸 전후) 50만~60만 원대, 2.5톤 100만~120만 원대, 5톤 150만~180만 원대 선으로 거론됩니다.",
-     "low": 1000000,
-     "high": 1200000,
-     "from": false
-    },
-    {
-     "item": "moving-5t",
-     "model": "serpapi/google-ai-overview",
-     "question": "services-logistics-moving--busan",
-     "region": "busan",
-     "text": "대략적인 시세 참고: 지역·물량·사다리차 여부에 따라 달라지지만, 참고 자료 기준 포장이사는 1톤(원룸 전후) 50만~60만 원대, 2.5톤 100만~120만 원대, 5톤 150만~180만 원대 선으로 거론됩니다.",
      "low": 1500000,
      "high": 1800000,
      "from": false
@@ -807,16 +797,6 @@
      "text": "평균 견적 시세. 울산 기준 포장이사 평균 비용은 1톤(원룸) 약 50만 원, 2.5톤 약 100만 원, 5톤(가정이사) 약 130만 원 선에 형성되어 있습니다.",
      "low": 500000,
      "high": 500000,
-     "from": false
-    },
-    {
-     "item": "moving-5t",
-     "model": "serpapi/google-ai-overview",
-     "question": "services-logistics-moving--ulsan",
-     "region": "ulsan",
-     "text": "평균 견적 시세. 울산 기준 포장이사 평균 비용은 1톤(원룸) 약 50만 원, 2.5톤 약 100만 원, 5톤(가정이사) 약 130만 원 선에 형성되어 있습니다.",
-     "low": 1000000,
-     "high": 1000000,
      "from": false
     },
     {

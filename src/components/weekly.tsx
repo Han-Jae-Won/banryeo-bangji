@@ -17,7 +17,7 @@ export function Weekly({ week, moves }: Pick<HomeData, "week" | "moves">) {
               <span className="min-w-0"><span className="block font-semibold leading-6">{m.vendor.name}</span><span className="block text-sm text-sub">{categoryLabel(m.category)}</span></span>
               <span className="shrink-0 tabular-nums"><span className="text-sub">{m.from}위에서 </span><strong className={`text-lg ${m.to > m.from ? "text-seal" : "text-pass"}`}>{m.to}위</strong></span>
             </Link>
-            <GenrankLink href={genrankBrand(m.vendor.slug, genrankCategory(m.category))} className="shrink-0 pl-2">원문</GenrankLink>
+            <GenrankLink href={genrankBrand(m.vendor.slug, genrankCategory(m.category))} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
           </li>
         ))}
       </ul>

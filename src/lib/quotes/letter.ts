@@ -10,7 +10,9 @@ export interface Letter {
   /** 총액으로 읽은 글자의 자리 */
   at: [start: number, end: number] | null;
 }
-export interface Mark { start: number; end: number; kind: "total" | "extra" | "ask"; note: string; tone: "bad" | "good" }
+export interface Mark { start: number; end: number; kind: "total" | "extra" | "ask"; note: string; tone: "bad" | "good";
+  /** 이 말을 두고 업체에 물어볼 한 문장 */
+  ask?: string }
 
 interface Found { start: number; end: number; value: number }
 
@@ -65,13 +67,13 @@ export function readLetter(text: string, regions: Record<string, string>): Lette
 }
 
 /** 금액은 정해지지 않았는데 나중에 돈이 붙는 말. 부장님이 물어볼 말을 옆에 적는다. */
-const TRAPS: [RegExp, (total: number) => string][] = [
-  [/(?:부가세|VAT|vat)\s?(?:는|은)?\s?(?:별도|미포함|제외)/, (t) => `그럼 ${won(t * 1.1)}이네`],
-  [/(?:당일|현장)[^\n.,]{0,14}(?:추가|변동|달라|올라)[^\n.,]{0,8}/, () => "당일에 더 달라면 어떡해?"],
-  [/(?<=\d\s?(?:만|천)?\s?원?\s?)부터/, () => "그래서 끝은 얼마인데?"],
-  [/[가-힣A-Za-z·]+(?: [가-힣]+)?\s?(?:은|는|비용은|비용)?\s?(?:별도|추가\s?(?:요금|비용|금)(?:\s?있음)?)/, () => "이건 얼마?"],
-  [/(?:선금|선불|전액\s?입금)[^\n.,]{0,8}/, () => "다 끝나고 주면 안 돼?"],
-  [/현금[^\n.,]{0,8}/, () => "세금계산서는 되고?"],
+const TRAPS: [RegExp, (total: number) => string, (words: string) => string][] = [
+  [/(?:부가세|VAT|vat)\s?(?:는|은)?\s?(?:별도|미포함|제외)/, (t) => `그럼 ${won(t * 1.1)}이네`, () => "부가세를 더한 총액을 적어 주세요."],
+  [/(?:당일|현장)[^\n.,]{0,14}(?:추가|변동|달라|올라)[^\n.,]{0,8}/, () => "당일에 더 달라면 어떡해?", () => "당일에 금액이 늘어나는 경우가 있다면 어떤 때 얼마인지 미리 적어 주세요."],
+  [/(?<=\d\s?(?:만|천)?\s?원?\s?)부터/, () => "그래서 끝은 얼마인데?", () => "시작 가격 말고 모두 더한 금액을 적어 주세요."],
+  [/[가-힣A-Za-z·]+(?: [가-힣]+)?\s?(?:은|는|비용은|비용)?\s?(?:별도|추가\s?(?:요금|비용|금)(?:\s?있음)?)/, () => "이건 얼마?", (w) => `‘${w}’ 부분은 금액이 얼마인지 숫자로 적어 주세요.`],
+  [/(?:선금|선불|전액\s?입금)[^\n.,]{0,8}/, () => "다 끝나고 주면 안 돼?", () => "대금은 일이 끝난 것을 확인한 뒤에 드려도 될까요?"],
+  [/현금[^\n.,]{0,8}/, () => "세금계산서는 되고?", () => "현금으로 내더라도 세금계산서나 현금영수증을 받을 수 있는지 알려 주세요."],
 ];
 
 /** 문자 위에 빨간펜으로 적을 것들. 서로 겹치면 먼저 찾은 것을 남긴다. */
@@ -92,14 +94,15 @@ export function markLetter(text: string, letter: Letter, item: QuoteItem, market
     const usual = kind && marketOf(extras, kind.slug, null);
     if (!usual) continue;
     const high = m.value > usual.high * 1.02;
-    marks.push({ start: m.start, end: m.end, kind: "extra", tone: high ? "bad" : "good", note: high ? `보통 ${range(usual.low, usual.high)}이야` : "이건 보통이네" });
+    marks.push({ start: m.start, end: m.end, kind: "extra", tone: high ? "bad" : "good", note: high ? `보통 ${range(usual.low, usual.high)}이야` : "이건 보통이네",
+      ...(high && { ask: `추가금 ${won(m.value)}은 AI 답변에 나온 ${range(usual.low, usual.high)}보다 높은데, 조정이 가능할까요?` }) });
   }
-  for (const [re, note] of TRAPS) {
+  for (const [re, note, ask] of TRAPS) {
     for (const m of text.matchAll(new RegExp(re, "g"))) {
       const end = m.index + m[0].trimEnd().length;
       // "조정료 별도 50만원"처럼 금액을 밝혔으면 묻지 않는다.
       if (/별도|추가/.test(m[0]) && /^[ :]*\d/.test(text.slice(end))) continue;
-      if (free(m.index, end)) marks.push({ start: m.index, end, kind: "ask", tone: "bad", note: note(letter.total ?? 0) });
+      if (free(m.index, end)) marks.push({ start: m.index, end, kind: "ask", tone: "bad", note: note(letter.total ?? 0), ask: ask(text.slice(m.index, end)) });
     }
   }
   return marks.sort((a, b) => a.start - b.start).slice(0, 8);
