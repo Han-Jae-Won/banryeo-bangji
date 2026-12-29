@@ -64,7 +64,7 @@ await page.goto(host, { waitUntil: "networkidle" });
 await page.addStyleTag({ content: "main p[role=status].mb-3 { display: none }" });
 const PARTS = [
   ["제목", "main h1"], ["한 줄 설명", "main h1 + p"], ["넣는 방법 고르기", "[aria-label='견적 넣는 방법']"], ["견적 문자 입력창", "main textarea.letter"], ["빨간펜 받기", "main button.bg-seal"],
-  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["예시 견적의 판정(상자)", "section[aria-labelledby='example']"], ["예시의 이제 할 일", "section[aria-labelledby='next']"], ["도시만 바꿔 물은 값(상자)", "section[aria-labelledby='same']"], ["이번 주 시세 변동(상자)", "section[aria-labelledby='week-change']"],
+  ["예시 견적으로 먼저 보기", "main button[aria-label='예시 견적으로 먼저 보기']"], ["예시 견적의 판정(상자)", "section[aria-labelledby='example']"], ["견적 포렌식(상자)", "section[aria-labelledby='forensics']"], ["데이터 인사이트(상자)", "section[aria-labelledby='insights']"], ["출처와 근거(상자)", "section[aria-labelledby='sources']"], ["도시만 바꿔 물은 값(상자)", "section[aria-labelledby='same']"], ["이번 주 시세 변동(상자)", "section[aria-labelledby='week-change']"],
   ["비교견적함", "#box"], ["다른 할 일", "nav[aria-label='다른 할 일']"],
 ];
 const parts = await page.evaluate((list) => list.map(([name, css]) => {
