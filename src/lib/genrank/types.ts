@@ -50,6 +50,22 @@ export interface RegionEdition {
   vendors: RegionalVendor[];
 }
 
+/** AI가 답변에서 인용한 페이지. API가 준 주소 그대로다. */
+export interface Cite { domain: string; url: string }
+/**
+ * 값 하나가 나온 답변. GenRank API와 사이트에는 답변마다의 주소가 없어, 원문은 그 답변이 실린 질문 페이지로 잇는다.
+ * measuredAt과 cites는 저장해 둔 2026-12-20 주 자료에는 없다.
+ */
+export interface AnswerSource {
+  /** AI에게 실제로 물은 말 */
+  asked: string;
+  /** API가 준 측정 시각(ISO 8601) */
+  measuredAt?: string;
+  cites?: Cite[];
+  /** 사라진 질문이라 원문 주소를 확인할 수 없으면 true */
+  gone?: true;
+}
+
 export interface CatalogCategory { key: string; label: string; regions: string[] }
 export interface Catalog {
   categories: CatalogCategory[];

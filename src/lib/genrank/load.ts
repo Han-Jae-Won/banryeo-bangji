@@ -157,8 +157,12 @@ export async function loadAnswers(key: string): Promise<Answers> {
 
 const answers = answersJson as unknown as { week: string; facts: { vendors: number; agreed: number }; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[]; papers: Paper[] }> };
 export const snapshotFacts = answers.facts;
+/** 저장본에는 측정 시각과 인용 주소가 없어, AI에게 물은 말만 이어 준다. */
+const askedText = (key: string, slug: string) => (questionsJson[key as keyof typeof questionsJson] as Record<string, string>)[slug]
+  ?? snapshot.regions.find((r) => `${r.category}--${r.region}` === slug)?.question ?? "";
 export const snapshotAnswers = (key: string, reason: FailureReason = "no_key"): Answers => ({
-  week: answers.week, ...answers.categories[key], status: { source: "snapshot", week: answers.week, reason },
+  week: answers.week, ...answers.categories[key],
+  quotes: answers.categories[key].quotes.map((q) => ({ ...q, source: { asked: askedText(key, q.question) } })), status: { source: "snapshot", week: answers.week, reason },
 });
 
 /** 전국 업체의 인용 출처. 기안 판정에만 필요해 따로 받는다. */

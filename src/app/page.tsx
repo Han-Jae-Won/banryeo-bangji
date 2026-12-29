@@ -19,8 +19,8 @@ export const ensureStatic = "navigation";
 /** 처음 열었을 때 들어 있는 예시 견적 */
 const EXAMPLE = { item: "move-in-cleaning", region: "busan", total: 480_000, qty: 30 };
 
-const title = "반려방지, 이 견적 통과될까?";
-const description = "업체가 보낸 견적 문자를 붙여 넣으면 부장님이 빨간펜으로 비싼 금액과 숨은 비용을 짚고 도장을 찍습니다. AI 6곳의 답변에 나온 값과 견줍니다.";
+const title = "반려방지, 이 견적 계약해도 괜찮을까?";
+const description = "업체가 보낸 견적 문자를 붙여 넣으면 숨은 비용과 빠진 조건을 찾고, 가격을 AI 6곳의 답변과 견줘 원문까지 붙인 검토 보고서를 만듭니다.";
 /** 첫 화면의 공유 그림에는 첫 화면에 놓인 예시 견적의 판정이 그려진다. */
 const image = `/api/og?${new URLSearchParams({ q: EXAMPLE.item, r: EXAMPLE.region, p: String(EXAMPLE.total), n: String(EXAMPLE.qty) })}`;
 const images = [{ url: image, width: 1200, height: 630, alt: title }];
@@ -46,8 +46,8 @@ export default async function Home() {
   return (
     <div className="mx-auto grid max-w-xl grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-7 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_27rem] lg:grid-rows-[auto_1fr]">
       <div>
-        <h1 className="font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
-        <p className="mb-3 mt-1.5 leading-6 sm:text-lg sm:leading-8">받은 견적 문자를 붙여 넣으면 AI 6곳의 답변에 나온 값과 견줘 비싼 금액과 숨은 비용을 짚어 드립니다.</p>
+        <h1 className="font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mt-4">이 견적, 계약해도 괜찮을까?</h1>
+        <p className="mb-3 mt-1.5 leading-6 sm:text-lg sm:leading-8">견적 문자를 붙여 넣으면 숨은 비용과 빠진 조건을 찾고, 가격을 AI 6곳의 답변과 견줍니다.</p>
         <DataNotice status={data!.status} />
         <Since />
         <QuoteDesk catalog={catalog} initial={data!} start={EXAMPLE} inputFirst />

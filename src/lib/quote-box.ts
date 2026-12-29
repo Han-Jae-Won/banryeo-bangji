@@ -6,7 +6,11 @@ import type { PriceCall } from "./quotes/quotes.ts";
 /** 비교견적함에 넣은 견적 한 장. week와 call은 넣을 때의 측정 주와 판정이다. */
 export interface BoxQuote { id: string; item: string; region: string; name: string; total: number; qty: number; week: string; call: PriceCall;
   /** 넣을 때의 보통 범위. 다음 주에 얼마나 움직였는지 견준다. */
-  low?: number; high?: number }
+  low?: number; high?: number;
+  /** 포렌식에서 나온 확인할 조건의 이름. 붙여 넣은 문자는 저장하지 않는다. */
+  checks?: string[];
+  /** 값이 나온 GenRank 질문의 slug */
+  sources?: string[] }
 
 /** 회사에서 흔히 요구하는 비교견적 수 */
 export const FULL = 3;
@@ -38,7 +42,7 @@ export function compareMemo(item: QuoteItem, place: string, rows: { quote: BoxQu
   const pick = pickOf(rows);
   return [
     `[비교견적] ${place && `${place} `}${item.label}, 업체 ${rows.length}곳`,
-    ...rows.map(({ quote: q, call }, i) => `${i + 1}. ${q.name}: ${won(q.total)}${item.qty ? ` (${item.per} ${won(q.total / q.qty)})` : ""}${call ? `, ${CALL_LABEL[call]}` : ""}`),
+    ...rows.map(({ quote: q, call }, i) => `${i + 1}. ${q.name}: ${won(q.total)}${item.qty ? ` (${item.per} ${won(q.total / q.qty)})` : ""}${call ? `, ${CALL_LABEL[call]}` : ""}${q.checks?.length ? `, 확인할 것: ${q.checks.join(", ")}` : ""}`),
     `AI 답변에 나온 보통 범위: ${usual}`,
     pick ? `검토 의견: 보통 범위 안에서 가장 낮은 ${pick.quote.name} 견적을 올립니다.` : "검토 의견: 보통 범위 안의 견적이 없어 조정이나 추가 견적이 필요합니다.",
     `측정 주 ${week}, 출처: GenRank.com. 범위는 AI 답변 문장에서 반려방지가 계산한 값이며 검증된 시세가 아님`,

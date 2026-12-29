@@ -4,9 +4,11 @@ import { useState, useSyncExternalStore } from "react";
 import { nextCheck, nextMeasure, shortRegion } from "@/lib/labels";
 import { bundle, CALL_LABEL, compareMemo, FULL, pickOf, quoteBox, type BoxQuote, type Bundle } from "@/lib/quote-box";
 import type { Change } from "@/lib/changes";
+import { genrankAsked } from "@/lib/links";
 import { itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { judgePrice, marketOf, range, won, type PriceCall } from "@/lib/quotes/quotes";
+import { GenrankLink } from "./genrank-link";
 import { ChangeList } from "./since";
 import { StateNotice } from "./state-notice";
 import { useWeekQuotes } from "./use-week-quotes";
@@ -108,6 +110,8 @@ function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: stri
             <span className="font-serif text-lg font-extrabold">{i + 1}</span>
             <span className="min-w-0 flex-1 leading-6"><span className="block font-bold">{q.name}</span>
               <span className="block text-sm text-sub">{won(q.total)}{item.qty && `, ${item.per} ${won(q.total / q.qty)}`}{call === "pricey" && `, ${won(over)} 비쌈`}</span>
+              {q.checks && q.checks.length > 0 && <span className="block text-sm">확인할 것 {q.checks.length}개: {q.checks.slice(0, 3).join(", ")}{q.checks.length > 3 && " 등"}</span>}
+              {q.sources?.[0] && <GenrankLink href={genrankAsked(q.sources[0])}>값이 나온 GenRank 원문</GenrankLink>}
               {changed && <span className="block text-sm font-bold text-seal">새 값이 나와 {CALL_LABEL[q.call]}에서 {CALL_LABEL[call]}로 바뀌었습니다</span>}
             </span>
             <strong className={`font-serif text-lg font-extrabold ${TONE[call ?? q.call]}`}>{demo && !call ? "" : CALL_LABEL[call ?? q.call]}</strong>

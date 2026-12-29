@@ -8,11 +8,11 @@ import "@fontsource/nanum-pen-script/400.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
-const description = "업체가 보낸 견적 문자를 붙여 넣으면 부장님이 빨간펜으로 비싼 금액과 숨은 비용을 짚고 도장을 찍습니다. AI 6곳의 답변에 나온 값과 견줍니다.";
+const description = "업체가 보낸 견적 문자를 붙여 넣으면 숨은 비용과 빠진 조건을 찾고, 가격을 AI 6곳의 답변과 견줘 원문까지 붙인 검토 보고서를 만듭니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "반려방지, 이 견적 통과될까?", template: "%s | 반려방지" },
+  title: { default: "반려방지, 이 견적 계약해도 괜찮을까?", template: "%s | 반려방지" },
   description,
   openGraph: { siteName: "반려방지", locale: "ko_KR", type: "website", title: "반려방지", description },
 };

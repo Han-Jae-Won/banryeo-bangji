@@ -6,11 +6,11 @@ import { questionPath, shortRegion } from "@/lib/labels";
 import type { Catalog } from "@/lib/genrank/types";
 import { failureOf, fetchJson, type LoadFailure } from "@/lib/fetch-json";
 import { keepLastQuote, noLastQuote, readLastQuote, saveLastQuote, type LastQuote } from "@/lib/last-quote";
-import { asksFor } from "@/lib/quotes/asks";
+import { analyze } from "@/lib/forensics/analyze";
 import { ITEMS, itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { markLetter, readLetter, type Letter } from "@/lib/quotes/letter";
-import { judgePrice, marketOf, parseMoney, won } from "@/lib/quotes/quotes";
+import { judgePrice, marketOf, parseMoney, pickEvidence, won } from "@/lib/quotes/quotes";
 import { LETTERS } from "@/lib/quotes/samples";
 import { clearShared, sharedLetter } from "@/lib/shared-letter";
 import { rulesFor } from "@/lib/quotes/rules";
@@ -18,12 +18,10 @@ import { BoxForm } from "./quote-box";
 import { ExampleVerdict } from "./example-verdict";
 import { InstallShare } from "./install-share";
 import { ContractForm } from "./contracts";
-import { NextSteps } from "./next-steps";
 import { Folder } from "./paper";
-import { QuoteSheet } from "./quote-sheet";
+import { ReviewReport } from "./review-report";
 import { StateNotice } from "./state-notice";
 import { RedPen } from "./red-pen";
-import { RuleList } from "./rule-list";
 
 export interface QuoteStart { item: string; region: string; total: number; qty: number }
 
@@ -36,6 +34,7 @@ const EXAMPLE: Record<string, number> = {
 };
 
 /** "부산", "수원"처럼 문자에 적힐 만한 이름에서 지역 slug로 */
+const shortNames = (catalog: Catalog) => Object.fromEntries(Object.entries(catalog.regions).map(([slug, name]) => [slug, shortRegion(name)]));
 const regionNames = (catalog: Catalog) => Object.fromEntries(Object.entries(catalog.regions).map(([slug, name]) => [shortRegion(name), slug]));
 
 /**
@@ -82,6 +81,8 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
 
   const marks = mode === "letter" && letter ? markLetter(text, letter, item, market || null, verdict, ready?.extras ?? []) : [];
   const rules = mode === "letter" && letter && total ? rulesFor(text, slug, total) : [];
+  const read = mode === "letter" && !!letter;
+  const findings = ready ? analyze({ text: read ? text : "", item: slug, marks, rules, quotes: ready.quotes }) : [];
   const unread = mode === "letter" && letter && (!letter.item ? "noItem" : !letter.at && !money ? "noMoney" : null);
   const call = verdict?.call;
   const week = ready?.week;
@@ -192,10 +193,8 @@ export function QuoteDesk({ catalog, initial, start, example = false, inputFirst
           {!unread && market && !verdict && <p className="leading-7">{item.qty ? `${item.qty.label}와 받은 금액을` : "받은 금액을"} 적으면 바로 도장을 찍어 드립니다.</p>}
           {!unread && market && verdict && total && (
             <>
-              <QuoteSheet item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} regionLabel={place} week={ready.week} stamp={mode === "amount"} animate={touched} />
-              <NextSteps key={text} item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} place={place} week={ready.week} asks={asksFor(text, marks, rules)} />
-              <RuleList rules={rules} />
-              <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call, low: market.low, high: market.high }} />
+              <ReviewReport key={`${text}${slug}${here}`} item={item} market={market} verdict={verdict} total={total} qty={qty} region={here} place={place} week={ready.week} quotes={ready.quotes} findings={findings} read={read} names={shortNames(catalog)} stamp={mode === "amount"} animate={touched} />
+              <BoxForm key={`${slug}${here}${total}`} quote={{ item: slug, region: here, total, qty, week: ready.week, call: verdict.call, low: market.low, high: market.high, checks: [...new Set(findings.map((f) => f.label))], sources: [...new Set(pickEvidence(market.quotes, here || null).filter((q) => q.source && !q.source.gone).map((q) => q.question))].slice(0, 3) }} />
               <p className="mt-3 text-sm leading-6">금액이 괜찮다면 업체도 확인하세요. <Link href={here ? questionPath(item.category, here) : "/check"} className="inline-flex min-h-11 items-center font-semibold text-pass underline underline-offset-4">{place && `${place} `}업체 근거와 전화번호 보기</Link></p>
               <ContractForm key={slug} item={item} region={here} total={total} qty={qty} />
             </>

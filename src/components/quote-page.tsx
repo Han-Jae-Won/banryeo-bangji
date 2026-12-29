@@ -10,6 +10,7 @@ import { Folder } from "./paper";
 import { QuoteBoss, QuoteSigned } from "./quote-boss";
 import { QuoteDesk } from "./quote-desk";
 import { QuoteSheet } from "./quote-sheet";
+import { SourceList } from "./source-list";
 
 type Query = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -53,7 +54,7 @@ export async function QuotePage({ slug, region, query }: { slug: string; region:
       <div className="mx-auto max-w-xl">
         <DataNotice status={data.status} />
         <h1 className="mb-4 font-serif text-[1.75rem] font-extrabold leading-tight">부장님, 견적 결재 부탁드립니다</h1>
-        <Folder><div className="px-4 pb-5 pt-4 sm:px-5"><QuoteSheet item={item} market={m} verdict={verdict} total={total} qty={qty} region={region} regionLabel={d.place} week={data.week} /></div></Folder>
+        <Folder><div className="px-4 pb-5 pt-4 sm:px-5"><QuoteSheet item={item} market={m} verdict={verdict} total={total} qty={qty} week={data.week} /><SourceList title="근거가 된 AI 답변" item={item} quotes={m.quotes} region={region} place={d.place} week={data.week} scope={m.scope} /></div></Folder>
         <QuoteBoss item={slug} region={region} total={total} qty={qty} title={d.subject} />
       </div>
     );

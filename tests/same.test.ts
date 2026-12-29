@@ -4,13 +4,8 @@ vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 
 import { snapshotBoard } from "@/lib/board";
-import { asksFor } from "@/lib/quotes/asks";
-import { itemOf } from "@/lib/quotes/items";
-import { markLetter, readLetter } from "@/lib/quotes/letter";
 import { readQuotes, type Quote } from "@/lib/quotes/quotes";
-import { rulesFor } from "@/lib/quotes/rules";
 import { sameElsewhere } from "@/lib/quotes/same";
-import { LETTERS } from "@/lib/quotes/samples";
 import { findAmounts } from "@/lib/answers/extract";
 
 const quote = (region: string | null, low: number, high: number, model = "a/x"): Quote => ({ item: "moving-5t", model, question: `q--${region}`, region, text: "5톤", low, high, from: false });
@@ -29,16 +24,6 @@ describe("도시만 바꿔 물은 값", () => {
     const out = readQuotes("services-logistics-moving", [{ model: "a/x", question: "q", region: null, text, amounts: findAmounts(text) }]);
     expect(out.filter((q) => q.item === "moving-5t").map((q) => [q.low, q.high])).toEqual([[1_000_000, 1_700_000]]);
   });
-});
-
-it("빨간펜이 짚은 말마다 물어볼 문장이 하나씩 붙고, 공식 기준이 있으면 그 기준에 맞춘다", () => {
-  const text = LETTERS[1];
-  const letter = readLetter(text, { 부산: "busan" });
-  const marks = markLetter(text, letter, itemOf("moving-5t")!, null, null, []);
-  const asks = asksFor(text, marks, rulesFor(text, "moving-5t", letter.total!));
-  expect(asks.map((a) => a.words)).toEqual(["선금 30% 입금", "사다리차 별도", "현장 짐 많으면 추가될 수 있어요", "현금가입니다"]);
-  expect(asks[0].ask).toContain("운임의 10%");
-  expect(asks[1].ask).toContain("‘사다리차 별도’ 부분은 금액이 얼마인지");
 });
 
 describe("지난 주에 통과한 가장 높은 값을 이번 주 값으로 다시 찍는다", () => {
