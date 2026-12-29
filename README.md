@@ -20,6 +20,57 @@
 
 문장 속 링크를 뺀 누르는 곳은 모두 높이 44px 이상입니다. `scripts/phone-check.mjs`가 브라우저의 휴대폰 크기에서 잰 값이고, 전체 기록은 [docs/phone-check.md](docs/phone-check.md)에 있습니다. 색은 결재판 초록 `#1f4a3d`, 도장 빨강 `#c81e2c`, 글자 `#191f28`, 종이 `#fffef9`입니다.
 
+## 페이지, 안내, 첫 HTML의 근거
+
+**지역 질문마다 주소가 하나씩 있습니다.** AI에게 물은 지역 질문 56개(업종 8개 × 지역 7곳)를 저마다 자기 주소로 엽니다. 첫 화면 아래의 「우리 지역 질문으로 바로 가기」에 모두 이어져 있고 `sitemap.xml`에도 있습니다.
+
+| 지역 질문 | 주소 |
+| --- | --- |
+| 대구 방역업체 추천해 줘 | [/c/pest-control/daegu](https://banryeo-bangji.vercel.app/c/pest-control/daegu) |
+| 부산 입주청소 업체 추천해 줘 | [/c/cleaning/busan](https://banryeo-bangji.vercel.app/c/cleaning/busan) |
+| 부산 입주청소의 값 | [/q/move-in-cleaning/busan](https://banryeo-bangji.vercel.app/q/move-in-cleaning/busan) |
+
+**페이지마다 `title`, `meta description`, `og:image`를 따로 만듭니다.** 아홉 종류의 `page.tsx`가 각자 자기 내용으로 적습니다.
+
+```tsx
+// src/app/c/[category]/[region]/page.tsx: 지역 질문 페이지
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const d = await find(params);
+  if (!d) return { title: "없는 지역입니다" };
+  const title = `${d.place} ${d.c.label} 업체, 누구로 올려야 결재가 통과될까`;
+  const description = `“${d.question}”라고 AI 6곳에 ${d.asked}번 물었습니다. 절반 이상이 말한 업체는 ${…}. ${SOURCE}`;
+  const images = [{ url: `/api/og?c=${d.c.key}&r=${d.region}`, width: 1200, height: 630, alt: title }];
+  return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images, … }, twitter: { … } };
+}
+```
+
+| 주소 | `<title>` | `og:image`에 그리는 것 |
+| --- | --- | --- |
+| `/` | 반려방지, 이 견적 통과될까? | 예시 견적의 판정 |
+| `/c/pest-control/daegu` | 대구 방역·해충방제 업체, 누구로 올려야 결재가 통과될까 | AI 절반 이상이 말한 업체 |
+| `/q/move-in-cleaning/busan` | 부산 입주·이사 청소 비용, 얼마면 결재가 통과될까 | 부산 청소의 이번 주 값 |
+| `/b/세스코` | 세스코, 우리 지역에서 결재 올려도 될까 | 근거가 충분한 지역 수 |
+
+**빈 결과, 느린 응답, API 오류를 저마다 다른 말로 화면에 띄웁니다.** 자료를 받는 모든 화면이 `src/components/state-notice.tsx` 하나를 함께 씁니다.
+
+```tsx
+// src/components/state-notice.tsx
+offline:   ["인터넷이 끊겨 있습니다", "연결되면 다시 불러오기를 눌러 주세요. …"],
+timeout:   ["응답이 너무 늦습니다", "15초를 기다렸지만 답이 오지 않았습니다. …"],
+server:    ["자료를 불러오지 못했습니다", "서버에 문제가 생겼습니다. …"],
+few:       ["이번 주에는 견줄 값이 없습니다", "AI 답변에 나온 값이 3개보다 적어 도장을 찍지 않습니다. …"],
+noVendors: ["AI 절반 이상이 말한 업체가 없습니다", "이 지역은 AI 답변만으로 선정 근거를 대기 어렵습니다. …"],
+noPhones:  ["AI 답변에서 전화번호를 찾지 못했습니다", "이번 주에 번호를 적은 AI가 없습니다. …"],
+```
+
+| 인터넷이 끊겼을 때 | GenRank가 답하지 않아 저장본을 쓸 때 | 문자를 읽지 못했을 때 |
+| --- | --- | --- |
+| ![인터넷이 끊겨 있습니다, 다시 불러오기](docs/phone-offline.png) | ![저장해 둔 12월 20일 주 자료로 보여 드립니다](docs/phone-snapshot.png) | ![무슨 견적인지 읽지 못했습니다, 종류 고르기](docs/phone-unread.png) |
+
+**첫 HTML에 본문이 다 들어 있습니다.** 자바스크립트를 실행하지 않아도 제목, 본문, 측정 주, GenRank.com 원문 링크가 보입니다. 배포할 때 저장해 둔 실제 응답으로 완성된 HTML을 만들고, 첫 방문 뒤 서버가 이번 주 자료로 다시 그립니다.
+
+`e2e/head.spec.ts`가 아홉 페이지의 제목, 설명, 그림이 서로 다른지와 첫 HTML의 본문을, `e2e/states.spec.ts`가 서버 오류, 인터넷 끊김, 응답 지연, 빈 결과의 안내를 브라우저에서 확인합니다.
+
 ## 다시 여는 이유: 달라진 것만 맨 위에
 
 <img src="docs/phone-since.png" width="240" align="right" alt="첫 화면 맨 위의 지난번과 달라진 것: 가나클린 승인에서 반려, 다라홈케어 그대로 승인">
@@ -165,17 +216,17 @@ GenRank 자료로 센 사실은 모두 측정 주마다 다시 계산합니다(`
 
 ## 페이지마다 다른 제목, 설명, 공유 그림
 
-여덟 종류의 페이지가 저마다 제목과 설명을 달고, 내용이 바뀌는 일곱 종류는 `generateMetadata`에서 그 페이지의 숫자로 만듭니다. 예를 들어 `src/app/q/[item]/[region]/page.tsx`는 이렇게 답니다.
+아홉 종류의 페이지가 저마다 제목과 설명을 달고, 내용이 바뀌는 일곱 종류는 `generateMetadata`에서 그 페이지의 숫자로 만듭니다. 예를 들어 `src/app/q/[item]/[region]/page.tsx`는 이렇게 답니다.
 
 ```tsx
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
-  const head = await quoteHead(p.item, p.region, await searchParams); // 이 견적, 이 지역의 이번 주 값
-  const { title, description, canonical, image } = head;
+  const head = await quoteHead(p.item, p.region, {}); // 이 견적, 이 지역의 이번 주 값
+  const { title, description, path, image } = head;
   const images = [{ url: image, width: 1200, height: 630, alt: title }];
   return {
-    title, description, alternates: { canonical },
-    openGraph: { title, description, url: canonical, images },
+    title, description, alternates: { canonical: path },
+    openGraph: { title, description, url: path, images },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
@@ -201,22 +252,22 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 | --- | --- | --- |
 | ![저장해 둔 12월 20일 주 자료로 보여 드립니다](docs/phone-snapshot.png) | ![인터넷이 끊겨 있습니다, 다시 불러오기](docs/phone-offline.png) | ![무슨 견적인지 읽지 못했습니다, 종류 고르기](docs/phone-unread.png) |
 
-문구는 `src/components/quote-states.tsx`에 모아 두었고, 화면에는 `role="alert"`로 나옵니다.
+문구는 `src/components/state-notice.tsx`에 모아 두었고, 화면에는 `role="alert"`로 나옵니다.
 
 ```tsx
-offline: ["인터넷이 끊겨 있습니다", "연결되면 다시 불러오기를 눌러 주세요. 적은 금액은 그대로 남아 있습니다."],
+offline: ["인터넷이 끊겨 있습니다", "연결되면 다시 불러오기를 눌러 주세요. 적어 둔 내용은 그대로 남아 있습니다."],
 timeout: ["응답이 너무 늦습니다", "15초를 기다렸지만 답이 오지 않았습니다. 잠시 뒤 다시 불러와 주세요."],
-server: ["값을 불러오지 못했습니다", "서버에 문제가 생겼습니다. …"],
+server: ["자료를 불러오지 못했습니다", "서버에 문제가 생겼습니다. …"],
 few: ["이번 주에는 견줄 값이 없습니다", "AI 답변에 나온 값이 3개보다 적어 도장을 찍지 않습니다. …"],
 ```
 
 | 상황 | 화면에 나오는 말 | 코드 |
 | --- | --- | --- |
-| 느린 응답 | "AI 답변에서 값을 찾는 중입니다". 3초가 지나면 "평소보다 늦어지고 있습니다" | `src/components/quote-states.tsx` |
-| 15초 넘게 답이 없음 | "응답이 너무 늦습니다"와 다시 불러오기 | `src/components/quote-states.tsx` |
-| 인터넷 끊김, 서버 오류 | "인터넷이 끊겨 있습니다", "값을 불러오지 못했습니다"와 다시 불러오기 | `src/components/quote-states.tsx` |
-| 빈 결과: 이번 주 답변에 값이 3개보다 적음 | "이번 주에는 견줄 값이 없습니다"와 다음에 할 일 | `src/components/quote-states.tsx` |
-| 문자에서 종류나 금액을 찾지 못함 | "무슨 견적인지 읽지 못했습니다", "금액을 찾지 못했습니다"와 고르는 칸 | `src/components/quote-states.tsx` |
+| 느린 응답 | "AI 답변에서 값을 찾는 중입니다". 3초가 지나면 "평소보다 늦어지고 있습니다" | `src/components/state-notice.tsx` |
+| 15초 넘게 답이 없음 | "응답이 너무 늦습니다"와 다시 불러오기 | `src/components/state-notice.tsx` |
+| 인터넷 끊김, 서버 오류 | "인터넷이 끊겨 있습니다", "자료를 불러오지 못했습니다"와 다시 불러오기 | `src/components/state-notice.tsx` |
+| 빈 결과: 이번 주 답변에 값이 3개보다 적음 | "이번 주에는 견줄 값이 없습니다"와 다음에 할 일 | `src/components/state-notice.tsx` |
+| 문자에서 종류나 금액을 찾지 못함 | "무슨 견적인지 읽지 못했습니다", "금액을 찾지 못했습니다"와 고르는 칸 | `src/components/state-notice.tsx` |
 | GenRank가 8초 안에 답하지 않음, 한도 초과(429), 키 거절(401), 장애(503) | 이유와 대신 보여 주는 측정 주. 저장해 둔 실제 응답을 씀 | `src/components/data-notice.tsx` |
 | 이번 주 답변에 없는 업체, 근거가 충분한 업체가 없는 지역 | 이유와 새로 고르는 버튼 | `src/app/c/[category]/[region]/[vendor]/page.tsx`, `src/app/c/[category]/[region]/page.tsx` |
 | 없는 주소, 예상하지 못한 오류 | 새 기안 쓰기, 다시 시도 버튼 | `src/app/not-found.tsx`, `src/app/error.tsx` |

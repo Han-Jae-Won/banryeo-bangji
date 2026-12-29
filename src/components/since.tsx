@@ -27,7 +27,7 @@ export function ChangeList({ changes }: { changes: readonly Change[] }) {
 export function Since() {
   const quotes = useSyncExternalStore(quoteBox.subscribe, quoteBox.read, quoteBox.none);
   const deals = useSyncExternalStore(contracts.subscribe, contracts.read, contracts.none);
-  const now = useWeekQuotes(quotes.map((q) => q.item));
+  const { now, failed, retry } = useWeekQuotes(quotes.map((q) => q.item));
   if (quotes.length + deals.length === 0) return null;
   const today = todayKst();
   const soon = deals.filter((d) => daysLeft(d.end, today) <= 30);
@@ -37,7 +37,8 @@ export function Since() {
   return (
     <section aria-labelledby="since" className="mb-4 bg-paper px-4 pb-2 pt-3">
       <h2 id="since" className="font-serif text-xl font-extrabold">{news ? "지난번과 달라진 것" : `내 결재 건 ${quotes.length + deals.length}개`}</h2>
-      {!news && week && <p className="mt-1 leading-6">아직 달라진 것이 없습니다. {nextMeasure(week)}에 새 값이 나오면 달라진 것만 여기에 보여 드립니다.</p>}
+      {failed && <p role="alert" className="mt-1 leading-6">새 값을 받지 못해 달라진 것을 아직 모릅니다. <button type="button" onClick={retry} className="min-h-11 font-semibold text-pass underline underline-offset-4">다시 불러오기</button></p>}
+      {!news && !failed && week && <p className="mt-1 leading-6">아직 달라진 것이 없습니다. {nextMeasure(week)}에 새 값이 나오면 달라진 것만 여기에 보여 드립니다.</p>}
       {changes.length > 0 && <div className="mt-2"><ChangeList changes={changes} /></div>}
       {soon.length > 0 && <ul className={changes.length ? "" : "mt-2"}>{soon.map((d) => (
         <li key={d.id} className="flex items-baseline justify-between gap-3 border-t border-line py-2 leading-6"><span className="min-w-0 font-bold">{d.name}<span className="font-medium text-sub">, {itemOf(d.item)?.label}</span></span><strong className="shrink-0 text-seal">견적 다시 받을 때</strong></li>
