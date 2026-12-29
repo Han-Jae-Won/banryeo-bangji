@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
-import { Loading, Paper } from "@/components/paper";
+import { Paper } from "@/components/paper";
 import { REGION_PASS } from "@/lib/verdict/questions";
 import { findBrand } from "@/lib/brands";
 import { evidence, TONE } from "@/lib/evidence";
-import { catalog, categoryLabel, loadEditions } from "@/lib/genrank/load";
+import { catalog, categoryLabel, loadEditions, snapshotEditions } from "@/lib/genrank/load";
 import { brandPath, categoryPath, DISCLAIMER, resultPath, SOURCE, vendorKey, weekLabel } from "@/lib/labels";
 import { genrankBrand, genrankQuestion } from "@/lib/links";
 
@@ -22,19 +21,29 @@ async function find(params: Props["params"]) {
   return brand && { ...brand, week: data.week, status: data.status, passes: brand.rows.filter((r) => r.aiCount >= REGION_PASS) };
 }
 
+/** 완성된 HTML만 보낸다. 미리 만들지 않은 주소도 첫 방문에서 다 그린 뒤에 보낸다. */
+export const ensureStatic = "navigation";
+/** 전국 순위에 든 업체는 미리 만들고, 지역에만 나오는 업체는 처음 열 때 만든다. */
+export const generateStaticParams = () => [...new Set(snapshotEditions().editions.flatMap((e) => e.category.vendors.map(vendorKey)))].map((slug) => ({ slug }));
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = await find(params);
   if (!b) return { title: "이번 주 답변에 없는 업체입니다" };
   const title = `${b.name}, 우리 지역에서 결재 올려도 될까`;
   const description = `지역 질문 ${b.rows.length}개 중 ${b.passes.length}개에서 AI 절반 이상이 ${b.name} 이름을 말했습니다. 지역별 근거를 확인하세요. ${SOURCE}`;
-  return { title, description, alternates: { canonical: brandPath(b) }, openGraph: { title, description, images: [`/api/og?${new URLSearchParams({ b: vendorKey(b) })}`] } };
+  const path = brandPath(b);
+  const image = `/api/og?${new URLSearchParams({ b: vendorKey(b) })}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
-export default function BrandPage({ params }: Props) {
-  return <Suspense fallback={<Loading text="업체 서류를 꺼내는 중입니다" />}><Body params={params} /></Suspense>;
-}
-
-async function Body({ params }: { params: Props["params"] }) {
+export default async function BrandPage({ params }: Props) {
   const b = await find(params);
   if (!b) notFound();
   const categories = [...new Set(b.rows.map((r) => r.category))];
@@ -53,11 +62,12 @@ async function Body({ params }: { params: Props["params"] }) {
             </div>
             <ul>
               {b.rows.filter((r) => r.category === key).sort((x, y) => y.aiCount - x.aiCount || y.said - x.said).map((r) => (
-                <li key={r.region} className="border-b border-line last:border-b-0">
-                  <Link href={resultPath({ category: key, region: r.region, vendor: vendorKey(b) }, { play: true })} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 hover:bg-wash sm:px-6">
+                <li key={r.region} className="flex items-center pr-4 sm:pr-6 border-b border-line last:border-b-0">
+                  <Link href={resultPath({ category: key, region: r.region, vendor: vendorKey(b) }, { play: true })} className="flex min-h-14 min-w-0 flex-1 items-center justify-between gap-3 py-2 pl-4 pr-2 hover:bg-wash sm:pl-6">
                     <span><span className="block font-semibold leading-6">{catalog.regions[r.region]}</span><span className="block text-sm tabular-nums text-sub">{r.asked}번 중 {r.said}번, AI {r.aiCount}곳</span></span>
                     <span className={`shrink-0 font-serif text-lg font-extrabold ${TONE[evidence(r.aiCount)]}`}>{evidence(r.aiCount)}</span>
                   </Link>
+                  <GenrankLink href={genrankQuestion(key, r.region)} className="shrink-0 pl-2">원문</GenrankLink>
                 </li>
               ))}
             </ul>

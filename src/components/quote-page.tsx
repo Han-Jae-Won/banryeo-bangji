@@ -39,7 +39,7 @@ export async function quoteHead(slug: string, region: string, query: Query) {
     : d.total ? `${d.subject}, 이 견적 통과될까?` : `${d.cost}, 얼마면 결재가 통과될까`;
   const description = `${usual} 받은 견적을 적으면 바로 견줘 드립니다. ${SOURCE}`;
   const image = `/api/og?${new URLSearchParams({ q: slug, ...(region && { r: region }), ...(d.total && { p: String(d.total), n: String(d.qty) }), ...(d.ask && !sign && { ask: "1" }) })}`;
-  return { title, description, canonical: quotePath(slug, region), image };
+  return { title, description, path: quotePath(slug, region), image };
 }
 
 export async function QuotePage({ slug, region, query }: { slug: string; region: string; query: Query }) {

@@ -29,32 +29,32 @@
 
 | 화면 | 페이지 | 옆으로 넘침 | 누르는 곳 | 44px보다 낮은 곳 | 가장 작은 글자 |
 | --- | --- | --- | --- | --- | --- |
-| 320px 아주 작은 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
+| 320px 아주 작은 폰 | `/` | 없음 | 189곳 | 0곳 | 12px |
 | 320px 아주 작은 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 320px 아주 작은 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 360px 작은 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
+| 360px 작은 폰 | `/` | 없음 | 189곳 | 0곳 | 12px |
 | 360px 작은 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 360px 작은 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 390px 기준 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
+| 390px 기준 폰 | `/` | 없음 | 189곳 | 0곳 | 12px |
 | 390px 기준 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 390px 기준 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 430px 큰 폰 | `/` | 없음 | 125곳 | 0곳 | 12px |
+| 430px 큰 폰 | `/` | 없음 | 189곳 | 0곳 | 12px |
 | 430px 큰 폰 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 430px 큰 폰 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 768px 태블릿 | `/` | 없음 | 125곳 | 0곳 | 12px |
+| 768px 태블릿 | `/` | 없음 | 189곳 | 0곳 | 12px |
 | 768px 태블릿 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 768px 태블릿 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 768px 태블릿 | `/check` | 없음 | 9곳 | 0곳 | 14px |
 | 768px 태블릿 | `/c/pest-control/busan/세스코/reply` | 없음 | 1곳 | 0곳 | 14px |
-| 1280px 컴퓨터 | `/` | 없음 | 125곳 | 0곳 | 12px |
+| 1280px 컴퓨터 | `/` | 없음 | 189곳 | 0곳 | 12px |
 | 1280px 컴퓨터 | `/q/move-in-cleaning/busan?p=480000&n=30` | 없음 | 40곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/c/pest-control/daegu` | 없음 | 32곳 | 0곳 | 14px |
 | 1280px 컴퓨터 | `/check` | 없음 | 9곳 | 0곳 | 14px |

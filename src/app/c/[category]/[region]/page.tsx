@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { LocalList } from "@/components/local-list";
-import { Loading, Paper } from "@/components/paper";
+import { Paper } from "@/components/paper";
 import { RegionPhones } from "@/components/phones";
+import { StateNotice } from "@/components/state-notice";
 import { QuoteLinks } from "@/components/quote-links";
 import { catalog, categoryFromLeaf, isKnownCase, loadEdition } from "@/lib/genrank/load";
-import { categoryPath, DISCLAIMER, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
+import { categoryPath, DISCLAIMER, leafOf, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
 import { genrankQuestion } from "@/lib/links";
 import { sortLocal } from "@/lib/local";
 
@@ -24,19 +24,28 @@ async function find(params: Props["params"]) {
   return { c, region, week, status, question: r.question, place: shortRegion(catalog.regions[region]), ...sortLocal(edition, r) };
 }
 
+/** 완성된 HTML만 보낸다. 미리 만들지 않은 주소도 첫 방문에서 다 그린 뒤에 보낸다. */
+export const ensureStatic = "navigation";
+export const generateStaticParams = () => catalog.categories.flatMap((c) => c.regions.map((region) => ({ category: leafOf(c.key), region })));
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await find(params);
   if (!d) return { title: "없는 지역입니다" };
   const title = `${d.place} ${d.c.label} 업체, 누구로 올려야 결재가 통과될까`;
   const description = `“${d.question}”라고 AI 6곳에 ${d.asked}번 물었습니다. 절반 이상이 말한 업체는 ${d.ready.slice(0, 3).map((v) => v.name).join(", ") || "없습니다"}. ${SOURCE}`;
-  return { title, description, alternates: { canonical: questionPath(d.c.key, d.region) }, openGraph: { title, description, images: [`/api/og?c=${d.c.key}&r=${d.region}`] } };
+  const path = questionPath(d.c.key, d.region);
+  const image = `/api/og?c=${d.c.key}&r=${d.region}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, images, siteName: "반려방지", locale: "ko_KR", type: "website" },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
-export default function QuestionPage({ params }: Props) {
-  return <Suspense fallback={<Loading text="지역 답변을 모으는 중입니다" />}><Body params={params} /></Suspense>;
-}
-
-async function Body({ params }: { params: Props["params"] }) {
+export default async function QuestionPage({ params }: Props) {
   const d = await find(params);
   if (!d) notFound();
   const list = { category: d.c.key, region: d.region, asked: d.asked };
@@ -49,7 +58,7 @@ async function Body({ params }: { params: Props["params"] }) {
 
       <h2 className="mb-1 mt-6 font-serif text-xl font-extrabold text-pass">지역 근거가 충분한 {d.ready.length}곳</h2>
       <p className="mb-2 leading-6 text-sub">AI 6곳 중 절반 이상이 이 지역 업체로 말했습니다. 꾸준함과 출처까지 보려면 눌러 보세요.</p>
-      <Paper>{d.ready.length ? <LocalList {...list} items={d.ready} tone="pass" /> : <p className="px-4 py-4 leading-7">AI 절반 이상이 말한 업체가 없습니다. 이 지역은 AI 답변만으로 선정 근거를 대기 어렵습니다.</p>}</Paper>
+      <Paper>{d.ready.length ? <LocalList {...list} items={d.ready} tone="pass" /> : <StateNotice state="noVendors" />}</Paper>
       {d.absent.length > 0 && (
         <>
           <h2 className="mb-1 mt-7 font-serif text-xl font-extrabold text-seal">이름만 믿기 쉬운 {d.absent.length}곳</h2>
@@ -63,7 +72,7 @@ async function Body({ params }: { params: Props["params"] }) {
           <LocalList {...list} items={d.weak} tone="fix" />
         </details>
       )}
-      <Suspense><RegionPhones category={d.c.key} region={d.region} /></Suspense>
+      <RegionPhones category={d.c.key} region={d.region} />
       <QuoteLinks category={d.c.key} region={d.region} place={d.place} />
       <p className="mt-4 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(d.week)} · {SOURCE}</strong><br />{DISCLAIMER} 다음 측정은 {nextMeasure(d.week)}입니다.</p>
       <GenrankLink href={genrankQuestion(d.c.key, d.region)}>이 질문의 AI 답변 원문</GenrankLink>
