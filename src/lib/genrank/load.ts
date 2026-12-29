@@ -40,19 +40,7 @@ const DAY = 24 * HOUR;
 /** 끝난 측정 주의 숫자는 바뀌지 않으므로 주가 넘어갈 때까지 다시 부르지 않는다. */
 const EDITION = { stale: 300, revalidate: 30 * DAY, expire: 60 * DAY };
 /** 실패도 잠깐 저장해, 장애나 한도 초과 중에 방문자 수만큼 다시 부르지 않게 한다. */
-const FAILURE = { stale: 30, revalidate: 120, expire: DAY };
-
-/**
- * 배포할 때는 GenRank를 부르지 않고 저장해 둔 자료로 모든 페이지의 완성된 HTML을 만든다.
- * 배포한 뒤 첫 방문이 오면 그 HTML을 바로 보여 주고, 뒤에서 이번 주 자료로 다시 그린다.
- */
-const building = process.env.NEXT_PHASE === "phase-production-build";
-async function builtFromSnapshot(): Promise<Result<string>> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 60, expire: 60 * DAY });
-  return { ok: false, reason: "build" };
-}
-const thisWeek = () => (building ? builtFromSnapshot() : currentWeek());
+const FAILURE = { stale: 30, revalidate: 120, expire: 300 };
 
 type Runs = { runs: { week_start: string; status: string }[] };
 
@@ -69,7 +57,7 @@ async function currentWeek(): Promise<Result<string>> {
     if (!week) throw new GenRankError("upstream", "전국과 지역 측정이 모두 끝난 주가 없습니다.");
     return week;
   });
-  if (result.ok) cacheLife({ stale: 300, revalidate: 3 * HOUR, expire: 30 * DAY });
+  if (result.ok) cacheLife({ stale: 300, revalidate: 12 * HOUR, expire: 2 * DAY });
   else cacheLife(FAILURE);
   return result;
 }
@@ -137,7 +125,7 @@ async function liveNational(group: number, week: string): Promise<Result<Record<
 export interface Answers { week: string; quotes: Quote[]; phones: PhoneLine[]; papers: Paper[]; status: DataStatus }
 
 export async function loadAnswers(key: string): Promise<Answers> {
-  const week = await thisWeek();
+  const week = await currentWeek();
   let reason: FailureReason = "upstream";
   if (week.ok) {
     const [edition, national] = await Promise.all([liveEdition(key, week.data), liveNational(NATIONAL_GROUPS.findIndex((g) => g.includes(key)), week.data)]);
@@ -157,12 +145,8 @@ export async function loadAnswers(key: string): Promise<Answers> {
 
 const answers = answersJson as unknown as { week: string; facts: { vendors: number; agreed: number }; categories: Record<string, { quotes: Quote[]; phones: PhoneLine[]; papers: Paper[] }> };
 export const snapshotFacts = answers.facts;
-/** 저장본에는 측정 시각과 인용 주소가 없어, AI에게 물은 말만 이어 준다. */
-const askedText = (key: string, slug: string) => (questionsJson[key as keyof typeof questionsJson] as Record<string, string>)[slug]
-  ?? snapshot.regions.find((r) => `${r.category}--${r.region}` === slug)?.question ?? "";
 export const snapshotAnswers = (key: string, reason: FailureReason = "no_key"): Answers => ({
-  week: answers.week, ...answers.categories[key],
-  quotes: answers.categories[key].quotes.map((q) => ({ ...q, source: { asked: askedText(key, q.question) } })), status: { source: "snapshot", week: answers.week, reason },
+  week: answers.week, ...answers.categories[key], status: { source: "snapshot", week: answers.week, reason },
 });
 
 /** 전국 업체의 인용 출처. 기안 판정에만 필요해 따로 받는다. */
@@ -192,7 +176,7 @@ export function isKnownCase(category: string, region: string): boolean {
 export async function loadCase(category: string, region: string): Promise<CaseData> {
   if (!isKnownCase(category, region)) throw new Error(`목록에 없는 업종·지역입니다: ${category}, ${region}`);
 
-  const week = await thisWeek();
+  const week = await currentWeek();
   let reason: FailureReason;
   if (week.ok) {
     const [edition, sources] = await Promise.all([liveEdition(category, week.data), liveSources(category, week.data)]);
@@ -220,7 +204,7 @@ const snapshotEdition = (key: string): Edition => ({
 
 /** 업종 하나의 전국 순위와 지역 답변. 업종·질문 페이지에서 쓴다. */
 export async function loadEdition(key: string): Promise<Edition & { week: string; status: DataStatus }> {
-  const week = await thisWeek();
+  const week = await currentWeek();
   const live = week.ok ? await liveEdition(key, week.data) : week;
   return week.ok && live.ok
     ? { ...(live.data as Edition), week: week.data, status: { source: "live", week: week.data } }
@@ -237,7 +221,7 @@ export const snapshotEditions = (reason: FailureReason = "no_key"): Editions => 
 
 /** 여덟 업종이 모두 같은 측정 주일 때만 실시간 값을 쓴다. 하나라도 빠지면 스냅샷 전체로 돌아간다. */
 export async function loadEditions(): Promise<Editions> {
-  const week = await thisWeek();
+  const week = await currentWeek();
   if (!week.ok) return snapshotEditions(week.reason);
   const all = await Promise.all(catalog.categories.map((c) => liveEdition(c.key, week.data)));
   const editions = all.flatMap((r) => (r.ok ? [r.data] : []));

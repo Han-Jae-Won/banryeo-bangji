@@ -1,15 +1,8 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Loading } from "@/components/paper";
 import { catalog } from "@/lib/genrank/load";
 import { resultPath } from "@/lib/labels";
-
-export const metadata: Metadata = {
-  title: "기안 이동 중",
-  description: "예전 공유 주소를 새 결과 주소로 이동합니다.",
-  robots: { index: false, follow: false },
-};
 
 type Search = PageProps<"/result">["searchParams"];
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";

@@ -61,15 +61,9 @@ const ENTRIES: Entry[] = [
     title: "“부가세 별도”가 늘 10%는 아닙니다",
     text: () => "업체가 간이과세자이고 따로 정한 약속이 없으면, 10%가 아니라 간이과세로 계산한 세액만 받을 수 있다는 대법원 판결이 있습니다.",
     source: "대법원 2023다290485 판결을 풀어 쓴 기사", url: "https://www.segye.com/newsView/20240421508663",
-    ask: "부가세를 더한 총액과 일반과세자인지, 세금계산서를 끊어 주시는지도 알려 주세요.",
+    ask: "일반과세자인지, 세금계산서를 끊어 주시는지도 알려 주세요.",
   },
 ];
-
-/** 견적 하나에 매이지 않은 기준의 제목과 출처 */
-export function ruleOf(id: string): Pick<Rule, "title" | "source" | "url" | "ask"> {
-  const { title, source, url, ask } = ENTRIES.find((e) => e.id === id)!;
-  return { title, source, url, ask };
-}
 
 /** 문자에 적힌 말마다 꺼내 보일 공식 기준. 문자에 나온 순서대로 놓는다. */
 export function rulesFor(text: string, item: string, total: number): Rule[] {

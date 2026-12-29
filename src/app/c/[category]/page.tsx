@@ -1,40 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { BrandChips } from "@/components/local-list";
-import { Paper } from "@/components/paper";
+import { Loading, Paper } from "@/components/paper";
 import { QuoteLinks } from "@/components/quote-links";
 import { findGap } from "@/lib/gaps";
 import { catalog, categoryFromLeaf, loadEdition } from "@/lib/genrank/load";
-import { categoryPath, leafOf, questionPath, SOURCE, weekLabel } from "@/lib/labels";
-import { genrankCategory, genrankQuestion } from "@/lib/links";
+import { categoryPath, questionPath, SOURCE, weekLabel } from "@/lib/labels";
+import { genrankCategory } from "@/lib/links";
 
 type Props = PageProps<"/c/[category]">;
-
-/** 완성된 HTML만 보낸다. 미리 만들지 않은 주소도 첫 방문에서 다 그린 뒤에 보낸다. */
-export const ensureStatic = "navigation";
-export const generateStaticParams = () => catalog.categories.map((c) => ({ category: leafOf(c.key) }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = categoryFromLeaf((await params).category);
   if (!c) return { title: "없는 업종입니다" };
   const title = `${c.label} 업체 선정, 지역마다 누구로 올려야 할까`;
   const description = `${c.regions.map((r) => catalog.regions[r]).join(", ")}에서 AI가 실제로 말하는 ${c.label} 업체와 결재 때 막힐 업체를 확인하세요. ${SOURCE}`;
-  const path = categoryPath(c.key);
-  const image = `/api/og?c=${c.key}`;
-  const images = [{ url: image, width: 1200, height: 630, alt: title }];
-  return {
-    title,
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path, images, siteName: "반려방지", locale: "ko_KR", type: "website" },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
+  return { title, description, alternates: { canonical: categoryPath(c.key) }, openGraph: { title, description, images: [`/api/og?c=${c.key}`] } };
 }
 
-export default async function CategoryPage({ params }: Props) {
+export default function CategoryPage({ params }: Props) {
+  return <Suspense fallback={<Loading text="업종 서류를 꺼내는 중입니다" />}><Body params={params} /></Suspense>;
+}
+
+async function Body({ params }: { params: Props["params"] }) {
   const c = categoryFromLeaf((await params).category);
   if (!c) notFound();
   const { week, category, regions, status } = await loadEdition(c.key);
@@ -52,12 +44,11 @@ export default async function CategoryPage({ params }: Props) {
       <Paper className="mt-5">
         <ul>
           {gap.regions.map((r) => (
-            <li key={r.region} className="flex items-center pr-4 sm:pr-6 border-b border-line last:border-b-0">
-              <Link href={questionPath(c.key, r.region)} className="flex min-h-16 min-w-0 flex-1 items-center justify-between gap-3 py-3 pl-4 pr-2 hover:bg-wash sm:pl-6">
+            <li key={r.region} className="border-b border-line last:border-b-0">
+              <Link href={questionPath(c.key, r.region)} className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 hover:bg-wash sm:px-6">
                 <span className="min-w-0"><span className="block text-sm text-sub">{catalog.regions[r.region]}에서 가장 많이 나온 곳</span><span className="block font-bold leading-6">{r.local?.name ?? "자료 없음"}</span></span>
                 <span className="shrink-0 text-right text-sm leading-5"><span className="block text-sub">전국 1위는</span><strong className={r.said ? "" : "text-seal"}>{r.asked}번 중 {r.said}번</strong></span>
               </Link>
-              <GenrankLink href={genrankQuestion(c.key, r.region)} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
             </li>
           ))}
         </ul>

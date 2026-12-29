@@ -3,7 +3,7 @@ import "server-only";
 const BASE = "https://www.genrank.com/api/v2";
 const TIMEOUT_MS = 8_000;
 
-export type FailureReason = "no_key" | "unauthorized" | "rate_limited" | "timeout" | "upstream" | "edition_mismatch" | "build";
+export type FailureReason = "no_key" | "unauthorized" | "rate_limited" | "timeout" | "upstream" | "edition_mismatch";
 
 export class GenRankError extends Error {
   constructor(readonly reason: FailureReason, message: string) {

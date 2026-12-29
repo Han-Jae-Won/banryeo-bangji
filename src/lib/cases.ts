@@ -1,7 +1,6 @@
 import "server-only";
-import { catalog, isKnownCase, loadCase, snapshotEditions, type DataStatus } from "./genrank/load";
-import { leafOf, vendorKey, type CaseRef } from "./labels";
-import { REGION_PASS } from "./verdict/questions";
+import { catalog, isKnownCase, loadCase, type DataStatus } from "./genrank/load";
+import type { CaseRef } from "./labels";
 import { judge } from "./verdict/rules";
 import type { Verdict } from "./verdict/types";
 
@@ -19,10 +18,3 @@ export async function getVerdict(ref: CaseRef): Promise<CaseResult> {
   });
   return verdict ? { kind: "ok", verdict, status: data.status } : { kind: "unknown_vendor", status: data.status };
 }
-
-/** 미리 만들어 둘 업체 페이지: 지역마다 AI 절반 이상이 말한 업체와 전국 1~3위 */
-export const topCases = () => snapshotEditions().editions.flatMap(({ category: c, regions }) => regions.flatMap((r) => {
-  const local = r.vendors.filter((v) => v.mentions.filter((m) => m > 0).length >= REGION_PASS);
-  const national = c.vendors.filter((v) => (v.ranks.at(-1) ?? 99) <= 3);
-  return [...new Set([...local, ...national].map(vendorKey))].map((vendor) => ({ category: leafOf(c.category), region: r.region, vendor }));
-}));
