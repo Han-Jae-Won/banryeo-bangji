@@ -28,16 +28,15 @@ export interface RawGraph {
   };
 }
 export interface RawQuestionResult {
-  question: { slug: string; text: string; status?: string };
+  question: { slug: string; text: string };
   week_start: string;
   models: { model_id: string; name: string }[];
   responses: {
     model_id: string;
     status: string;
-    measured_at?: string;
     response_text?: string | null;
     entities: { id: string; name?: string }[];
-    citations: { domain: string; type: string | null; url?: string }[];
+    citations: { domain: string; type: string | null }[];
   }[];
   cells_4w: { to_week: string; cells: { model_id: string; entity_id: string; trials: number; mentions: number }[] };
   entities: { id: string; slug: string; name: string }[];

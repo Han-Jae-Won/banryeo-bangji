@@ -1,13 +1,10 @@
 import type { PriceLine } from "../answers/extract.ts";
-import type { AnswerSource } from "../genrank/types.ts";
 import { EXTRAS, ITEMS, type QuoteItem } from "./items.ts";
 
 /** AI가 말한 값 하나. 금액은 단위당 원 */
 export interface Quote { item: string; model: string; question: string; region: string | null; text: string; low: number; high: number;
   /** "얼마부터"로 적힌 시작 가격 */
-  from: boolean;
-  /** 이 값이 나온 답변. 값에서 원문까지 거슬러 갈 수 있게 함께 들고 다닌다. */
-  source?: AnswerSource }
+  from: boolean }
 
 export function readQuotes(category: string, lines: PriceLine[]): Quote[] {
   const items = [...EXTRAS, ...ITEMS].filter((i) => i.category === category);
@@ -108,21 +105,18 @@ export function vendorMessage(item: QuoteItem, m: Market, v: PriceVerdict, total
   const market = `회사 결재 때문에 찾아보니 AI 답변에 나온 값은 ${item.per} ${range(m.low, m.high)} 정도였습니다.`;
   const more = `${asks.length ? ` 그리고 ${asks.map((a) => `‘${a}’`).join(", ")} 부분은 금액이 얼마인지 숫자로 적어 주시면 좋겠습니다.` : ""}${requests.map((r) => ` ${r}`).join("")}`;
   if (v.call === "pricey") return `${head} ${market} ${won(v.target)} 정도로 조정이 가능할까요? 어렵다면 금액이 더 나온 이유를 알려 주세요.${more} 결재 문서에 함께 적겠습니다. 감사합니다.`;
-  if (v.call === "cheap") return `${head} ${market} 견적이 ${requests.length ? "" : `${item.ask}까지 `}모두 포함된 금액인지, 따로 붙는 비용이 있는지 알려 주세요.${more} 감사합니다.`;
-  return `${head} 이 금액으로 결재를 올리려고 합니다.${requests.length ? "" : ` ${item.ask} 가운데 포함된 것과 따로 받는 것을 문자로 정리해 주실 수 있을까요?`}${more} 감사합니다.`;
+  if (v.call === "cheap") return `${head} ${market} 견적이 ${item.ask}까지 모두 포함된 금액인지, 따로 붙는 비용이 있는지 알려 주세요.${more} 감사합니다.`;
+  return `${head} 이 금액으로 결재를 올리려고 합니다. ${item.ask} 가운데 포함된 것과 따로 받는 것을 문자로 정리해 주실 수 있을까요?${more} 감사합니다.`;
 }
 
 /** 결재 문서에 붙일 글 */
-export function quoteMemo(item: QuoteItem, m: Market, v: PriceVerdict, total: number, qty: number, week: string,
-  /** 문자에서 찾은 확인할 조건과, 값이 나온 질문 페이지 */
-  extra: { checks: string[]; links: string[] } = { checks: [], links: [] }): string {
+export function quoteMemo(item: QuoteItem, m: Market, v: PriceVerdict, total: number, qty: number, week: string): string {
   return [
     `[견적 금액 검토] ${amountOf(item, total, qty)}`,
     `1. 받은 견적: ${item.per} ${won(v.unit)}`,
     `2. AI 답변에 나온 값: ${item.per} ${range(m.low, m.high)} (AI ${m.ais}곳, 값 ${m.quotes.length}개의 가운데 절반)`,
     `3. 검토 결과: ${v.call === "pricey" ? `보통 범위보다 ${won(v.over)} 높음. 조정 요청 필요` : v.call === "cheap" ? "보통 범위보다 많이 낮음. 빠진 항목 확인 필요" : "보통 범위 안"}`,
-    `4. 계약 전 확인: ${extra.checks.length ? extra.checks.join(", ") : item.ask}`,
-    ...(extra.links.length ? [`5. 근거 원문: ${extra.links.join(" , ")}`] : []),
+    `4. 계약 전 확인: ${item.ask}`,
     `측정 주 ${week}, 출처: GenRank.com. 범위는 AI 답변 문장에서 반려방지가 계산한 값이며 검증된 시세가 아님`,
   ].join("\n");
 }

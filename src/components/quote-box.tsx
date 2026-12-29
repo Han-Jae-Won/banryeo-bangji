@@ -4,13 +4,10 @@ import { useState, useSyncExternalStore } from "react";
 import { nextCheck, nextMeasure, shortRegion } from "@/lib/labels";
 import { bundle, CALL_LABEL, compareMemo, FULL, pickOf, quoteBox, type BoxQuote, type Bundle } from "@/lib/quote-box";
 import type { Change } from "@/lib/changes";
-import { genrankAsked } from "@/lib/links";
 import { itemOf } from "@/lib/quotes/items";
 import type { ItemQuotes } from "@/lib/quotes/load";
 import { judgePrice, marketOf, range, won, type PriceCall } from "@/lib/quotes/quotes";
-import { GenrankLink } from "./genrank-link";
 import { ChangeList } from "./since";
-import { StateNotice } from "./state-notice";
 import { useWeekQuotes } from "./use-week-quotes";
 
 const useBox = () => useSyncExternalStore(quoteBox.subscribe, quoteBox.read, quoteBox.none);
@@ -34,14 +31,15 @@ export function BoxForm({ quote }: { quote: Omit<BoxQuote, "id" | "name"> }) {
         <input id="box-name" name="name" maxLength={30} placeholder="업체 이름 (없어도 됩니다)" className="min-h-12 min-w-0 flex-1 rounded-lg border border-[#8b95a1] px-3 placeholder:text-sub" />
         <button className="min-h-12 shrink-0 rounded-lg bg-wash px-5 font-bold hover:bg-desk">넣기</button>
       </div>
+      <Remind quote={quote} />
       {saved === "no" && <p role="alert" className="mt-2 leading-6 text-seal">이 브라우저에는 저장할 수 없습니다. 시크릿 창이 아닌 곳에서 다시 넣어 주세요.</p>}
     </form>
   );
 }
 
 /** 새 값이 나온 뒤 월요일 오전 9시 알림. 업체 이름은 서버로 보내지 않는다. */
-export function Remind({ quote: q, button = false }: { quote: Pick<BoxQuote, "item" | "region" | "total" | "qty" | "week">; button?: boolean }) {
-  return <a href={`/api/calendar?${new URLSearchParams({ q: q.item, r: q.region, p: String(q.total), n: String(q.qty) })}`} className={button ? "col-span-2 flex min-h-12 items-center justify-center rounded-lg border-2 border-ink px-2 text-center font-bold hover:bg-wash" : "flex min-h-11 items-center text-sm font-semibold text-pass underline underline-offset-4"}>{button ? `${nextCheck(q.week).label.replace(" 월요일", "")} 재확인, 달력에 넣기` : `${nextCheck(q.week).label} 알림을 휴대폰 달력에 넣기`}</a>;
+function Remind({ quote: q }: { quote: Omit<BoxQuote, "id" | "name"> }) {
+  return <a href={`/api/calendar?${new URLSearchParams({ q: q.item, r: q.region, p: String(q.total), n: String(q.qty) })}`} className="flex min-h-11 items-center text-sm font-semibold text-pass underline underline-offset-4">{nextCheck(q.week).label} 알림을 휴대폰 달력에 넣기</a>;
 }
 
 /** 견적이 아직 없는 사람에게 보여 줄 예시. 평수가 서로 달라 단가로 견주는 것이 보인다. 도장은 이번 주 값으로 찍는다. */
@@ -57,12 +55,11 @@ export function QuoteBox({ regions }: { regions: Record<string, string> }) {
   const [demo, setDemo] = useState(false);
   const showing = demo && mine.length === 0;
   const list = showing ? DEMO : mine;
-  const { now, failed, waiting, retry } = useWeekQuotes(list.map((q) => q.item));
+  const now = useWeekQuotes(list.map((q) => q.item));
   return (
-    <section id="box" aria-labelledby="box-title" className="scroll-mt-4">
+    <section id="box" aria-labelledby="box-title" className="mt-7 scroll-mt-4">
       <h2 id="box-title" className="font-serif text-xl font-extrabold">비교견적함</h2>
-      <p className="mt-1 leading-6 text-sub">{list.length === 0 ? "업체 세 곳의 견적을 모으면 결재에 붙일 비교표가 됩니다." : showing ? "예시입니다. 저장하지 않으며, 내 견적을 넣으면 사라집니다." : waiting ? "이번 주 값으로 도장을 다시 찍는 중입니다." : "열 때마다 그 주의 값으로 도장을 다시 찍습니다. 이 브라우저에만 저장합니다."}</p>
-      {failed && <div className="mt-3 bg-paper p-4"><StateNotice state={failed} onRetry={retry} /></div>}
+      <p className="mt-1 leading-6 text-sub">{list.length === 0 ? "업체 세 곳의 견적을 모으면 결재에 붙일 비교표가 됩니다." : showing ? "예시입니다. 저장하지 않으며, 내 견적을 넣으면 사라집니다." : "열 때마다 그 주의 값으로 도장을 다시 찍습니다. 이 브라우저에만 저장합니다."}</p>
       {list.length === 0
         ? <div className="mt-3 bg-paper px-4"><Blanks from={0} /><button type="button" onClick={() => setDemo(true)} className="min-h-12 w-full border-t border-line font-bold text-pass">예시 세 장으로 미리 보기</button></div>
         : bundle(list).map((b) => <Compare key={`${b.item}/${b.region}`} bundle={b} place={b.region ? shortRegion(regions[b.region] ?? "") : ""} data={now[b.item]} demo={showing} />)}
@@ -101,7 +98,6 @@ function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: stri
   return (
     <div className="mt-3 bg-paper px-4 pb-4 pt-3">
       <h3 className="font-bold">{place && `${place} `}{item.label}</h3>
-      {data && !market && <StateNotice state="few" />}
       {market && <p className="text-sm leading-6 text-sub">AI 답변의 보통 범위 {item.per} {range(market.low, market.high)}</p>}
       <ol className="mt-1">{rows.map(({ quote: q, call, over }, i) => {
         const changed = !demo && call && data && data.week !== q.week && call !== q.call;
@@ -110,8 +106,6 @@ function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: stri
             <span className="font-serif text-lg font-extrabold">{i + 1}</span>
             <span className="min-w-0 flex-1 leading-6"><span className="block font-bold">{q.name}</span>
               <span className="block text-sm text-sub">{won(q.total)}{item.qty && `, ${item.per} ${won(q.total / q.qty)}`}{call === "pricey" && `, ${won(over)} 비쌈`}</span>
-              {q.checks && q.checks.length > 0 && <span className="block text-sm">확인할 것 {q.checks.length}개: {q.checks.slice(0, 3).join(", ")}{q.checks.length > 3 && " 등"}</span>}
-              {q.sources?.[0] && <GenrankLink href={genrankAsked(q.sources[0])}>값이 나온 GenRank 원문</GenrankLink>}
               {changed && <span className="block text-sm font-bold text-seal">새 값이 나와 {CALL_LABEL[q.call]}에서 {CALL_LABEL[call]}로 바뀌었습니다</span>}
             </span>
             <strong className={`font-serif text-lg font-extrabold ${TONE[call ?? q.call]}`}>{demo && !call ? "" : CALL_LABEL[call ?? q.call]}</strong>

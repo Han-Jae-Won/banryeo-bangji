@@ -1,5 +1,3 @@
-import type { AnswerSource, Cite } from "../genrank/types.ts";
-
 /** AI 답변 원문에서 가격 문장과 전화번호를 찾는다. 문장은 고치지 않고 마크다운 기호만 걷어 낸다. */
 
 export interface PriceLine {
@@ -10,8 +8,6 @@ export interface PriceLine {
   text: string;
   /** 문장 속 금액. 하나만 적혀 있으면 low와 high가 같다. at은 text에서 시작하는 자리 */
   amounts: Amount[];
-  /** 이 문장이 나온 답변 */
-  source?: AnswerSource;
 }
 export interface Amount { low: number; high: number; at: number; end: number }
 export interface PhoneLine { model: string; question: string; region: string | null; phone: string; vendor: { id: string; name: string } }
@@ -63,17 +59,8 @@ const sentences = (line: string) => line.split(/(?<=[다요음임]\.)\s+/);
 /** 업체가 아니라 업체를 소개하는 곳의 이름. 옆에 적힌 번호는 다른 업체의 것이다. */
 const PLATFORM = /^(?:숨고|당근|크몽|네이버|카카오|미소|짐싸|구글|한국공인노무사회)/;
 
-interface Answer { model_id: string; status: string; measured_at?: string; citations?: { domain: string; url?: string }[]; response_text?: string | null; entities: { id: string; name?: string }[] }
-interface Asked { question: { slug: string; text: string; status?: string }; responses: Answer[] }
-
-/** 인용한 곳은 사이트마다 하나씩, 세 곳까지만 남긴다. */
-function citesOf(all: Answer["citations"] = []): Cite[] {
-  const out: Cite[] = [];
-  for (const { domain, url } of all) {
-    if (out.length < 3 && url?.startsWith("https://") && url.length <= 300 && !out.some((c) => c.domain === domain)) out.push({ domain, url });
-  }
-  return out;
-}
+interface Answer { model_id: string; status: string; response_text?: string | null; entities: { id: string; name?: string }[] }
+interface Asked { question: { slug: string; text: string }; responses: Answer[] }
 
 export function readAnswers(asked: Asked[], regionOf: (slug: string) => string | null) {
   const prices: PriceLine[] = [];
@@ -83,15 +70,11 @@ export function readAnswers(asked: Asked[], regionOf: (slug: string) => string |
     for (const r of responses) {
       if (r.status !== "ok" || !r.response_text) continue;
       const base = { model: r.model_id, question: question.slug, region: regionOf(question.slug) };
-      const source: AnswerSource = {
-        asked: question.text, ...(r.measured_at && { measuredAt: r.measured_at }), cites: citesOf(r.citations),
-        ...(question.status && question.status !== "active" && { gone: true as const }),
-      };
       const lines = plainLines(r.response_text);
       const [priced, called] = [prices.length, phones.length];
       for (const text of lines.flatMap(sentences)) {
         const amounts = findAmounts(text);
-        if (amounts.length > 0) prices.push({ ...base, text, amounts, source });
+        if (amounts.length > 0) prices.push({ ...base, text, amounts });
       }
       lines.forEach((line, i) => {
         for (const m of line.matchAll(/(?<![\d-])(0\d{1,2}[-.) ]\s?\d{3,4}[-. ]\d{4}|1[5-8]\d{2}[-. ]\d{4}|050\d[-. ]\d{3,4}[-. ]\d{4})(?![\d-])/g)) {

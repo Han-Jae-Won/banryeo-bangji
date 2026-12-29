@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { brandPath, resultPath, vendorKey } from "@/lib/labels";
-import { genrankBrand, genrankQuestion } from "@/lib/links";
 import type { LocalVendor } from "@/lib/local";
-import { GenrankLink } from "./genrank-link";
 
 export function LocalList({ items, category, region, asked, tone }: {
   items: LocalVendor[]; category: string; region: string; asked: number; tone: "pass" | "fix" | "seal";
@@ -11,8 +9,8 @@ export function LocalList({ items, category, region, asked, tone }: {
   return (
     <ul>
       {items.map((v) => (
-        <li key={v.id} className="flex items-center border-b border-line pr-4 last:border-b-0 sm:pr-6">
-          <Link href={resultPath({ category, region, vendor: vendorKey(v) }, { play: true })} className="block min-w-0 flex-1 py-3 pl-4 pr-2 hover:bg-wash sm:pl-6">
+        <li key={v.id} className="border-b border-line last:border-b-0">
+          <Link href={resultPath({ category, region, vendor: vendorKey(v) }, { play: true })} className="block px-4 py-3 hover:bg-wash sm:px-6">
             <span className="flex items-baseline justify-between gap-3">
               <span className="min-w-0 font-bold leading-6">{v.name}{v.rank && <span className="ml-2 text-sm font-medium text-sub">전국 {v.rank}위</span>}</span>
               <span className="shrink-0 text-sm tabular-nums text-sub">{asked}번 중 <strong className="text-base text-ink">{v.said}번</strong></span>
@@ -21,7 +19,6 @@ export function LocalList({ items, category, region, asked, tone }: {
               {Array.from({ length: 6 }, (_, i) => <span key={i} className={`h-2 ${i < v.aiCount ? color : "bg-wash"}`} />)}
             </span>
           </Link>
-          <GenrankLink href={genrankBrand(v.slug, genrankQuestion(category, region))} className="shrink-0 pl-2">GenRank 원문</GenrankLink>
         </li>
       ))}
     </ul>
