@@ -1,0 +1,66 @@
+{
+ "from": "2026-12-20",
+ "to": "2026-12-27",
+ "total": 221,
+ "kept": 65,
+ "both": 85,
+ "same": 18,
+ "turned": [
+  {
+   "item": "aircon-wall",
+   "model": "serpapi/google-ai-overview",
+   "question": "home-hvac-transactional-relocation",
+   "region": null,
+   "before": [
+    190000,
+    230000
+   ],
+   "after": [
+    100000,
+    200000
+   ]
+  },
+  {
+   "item": "pest-once",
+   "model": "serpapi/google-ai-overview",
+   "question": "services-home-pest-control--busan",
+   "region": "busan",
+   "before": [
+    70000,
+    120000
+   ],
+   "after": [
+    60000,
+    120000
+   ]
+  },
+  {
+   "item": "move-in-cleaning",
+   "model": "serpapi/google-ai-overview",
+   "question": "home-cleaning-transactional-move-in-cleaning",
+   "region": null,
+   "before": [
+    11000,
+    15000
+   ],
+   "after": [
+    10000,
+    15000
+   ]
+  }
+ ],
+ "flips": [
+  {
+   "item": "catering",
+   "unit": 40000,
+   "from": "approve",
+   "to": "pricey"
+  },
+  {
+   "item": "pest-once",
+   "unit": 100000,
+   "from": "pricey",
+   "to": "approve"
+  }
+ ]
+}

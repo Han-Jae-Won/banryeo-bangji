@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import { DataNotice } from "@/components/data-notice";
 import { GenrankLink } from "@/components/genrank-link";
 import { Paper } from "@/components/paper";
+import { WeekTag } from "@/components/week-tag";
 import { REGION_PASS } from "@/lib/verdict/questions";
 import { findBrand } from "@/lib/brands";
 import { evidence, TONE } from "@/lib/evidence";
 import { catalog, categoryLabel, loadEditions, snapshotEditions } from "@/lib/genrank/load";
-import { brandPath, categoryPath, DISCLAIMER, resultPath, SOURCE, vendorKey, weekLabel } from "@/lib/labels";
+import { brandPath, categoryPath, DISCLAIMER, resultPath, SOURCE, vendorKey } from "@/lib/labels";
 import { genrankBrand, genrankQuestion } from "@/lib/links";
 
 type Props = PageProps<"/b/[slug]">;
@@ -52,6 +53,7 @@ export default async function BrandPage({ params }: Props) {
       <DataNotice status={b.status} />
       <h1 className="mt-3 font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">{b.name}, 우리 지역에서 결재 올려도 될까</h1>
       <p className="mt-3 leading-7">지역 이름을 넣은 질문 {b.rows.length}개 중 <strong className={b.passes.length ? "text-pass" : "text-seal"}>{b.passes.length}개</strong>에서 AI 6곳 중 절반 이상이 이 이름을 말했습니다.</p>
+      <WeekTag week={b.week} className="mt-3" />
       {categories.map((key) => {
         const national = b.ranks.find((r) => r.category === key);
         return (
@@ -74,7 +76,7 @@ export default async function BrandPage({ params }: Props) {
           </Paper>
         );
       })}
-      <p className="mt-3 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(b.week)} · {SOURCE}</strong><br />{DISCLAIMER}</p>
+      <p className="mt-3 text-sm leading-6 text-sub">{DISCLAIMER}</p>
       <GenrankLink href={genrankBrand(b.slug, genrankQuestion(b.rows[0].category, b.rows[0].region))}>{b.name} GenRank 원문</GenrankLink>
     </div>
   );

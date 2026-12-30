@@ -51,3 +51,13 @@ test("첫 화면에서 지역 질문 56개의 주소가 모두 이어진다", as
   expect(paths.size).toBe(56);
   for (const path of ["/c/pest-control/daegu", "/c/cleaning/busan"]) expect((await request.get(path)).status(), path).toBe(200);
 });
+
+test("첫 화면의 자료마다 바로 옆에 측정 주가 있고, 다시 올 날이 스크롤 없이 보인다", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/측정 주: \d{4}-\d{2}-\d{2}/).first()).toBeInViewport();
+  await expect(page.getByText(/저장하면 \d+월 \d+일에 다시 찍습니다/)).toBeInViewport();
+  await expect(page.getByRole("button", { name: "내가 받은 견적 문자 넣기" })).toBeInViewport({ ratio: 1 });
+  for (const id of ["kept", "vat", "papers", "board", "raw", "weekly", "finding"]) await expect(page.locator(`section[aria-labelledby=${id}]`).getByText(/측정 주: \d{4}-\d{2}-\d{2}/).first(), id).toBeVisible();
+  await page.getByRole("link", { name: "이 견적 저장하고 다시 확인하기" }).click();
+  await expect(page.getByLabel("저장하고 다음 주에 다시 견주기")).toBeInViewport();
+});

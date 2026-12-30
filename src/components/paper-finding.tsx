@@ -1,9 +1,10 @@
 import type { Board } from "@/lib/board";
 import { catalog } from "@/lib/genrank/load";
-import { SOURCE, shortRegion, surfaceLabel, weekLabel } from "@/lib/labels";
+import { shortRegion, surfaceLabel } from "@/lib/labels";
 import { genrankAsked } from "@/lib/links";
 import { countPapers } from "@/lib/papers";
 import { GenrankLink } from "./genrank-link";
+import { WeekTag } from "./week-tag";
 
 const labelOf = (question: string) => catalog.categories.find((c) => question.startsWith(`${c.key}--`))!.label;
 const COUNT = ["", "한", "두", "세", "네", "다섯", "여섯"];
@@ -18,6 +19,7 @@ export function PaperFinding({ week, papers }: Pick<Board, "week" | "papers">) {
   return (
     <section aria-labelledby="papers" className="mt-7 scroll-mt-4 bg-paper px-4 pb-3 pt-4 sm:px-6">
       <h2 id="papers" className="font-serif text-xl font-extrabold leading-7">AI에게 우리 동네 업체를 물으면, 결재 서류를 채울 수 있을까?</h2>
+      <WeekTag week={week} />
       <p className="mt-3 flex items-end gap-3">
         <span className="shrink-0 whitespace-nowrap text-[4.25rem] font-extrabold leading-[0.85] tracking-tighter text-seal tabular-nums sm:text-8xl">{both}</span>
         <span className="pb-0.5 text-lg font-bold leading-6">건만 둘 다 적었습니다<span className="block font-medium text-sub">번호와 금액, 답변 {papers.length}건 중</span></span>
@@ -46,7 +48,6 @@ export function PaperFinding({ week, papers }: Pick<Board, "week" | "papers">) {
         ))}</ul>
       </details>
       <p className="py-3 text-sm leading-6 text-sub">
-        <strong className="text-ink">{weekLabel(week)} · {SOURCE}</strong><br />
         “부산 방역업체 추천해 줘” 같은 지역 질문 {asked}개의 답변 글을 반려방지가 하나씩 읽고 셌습니다. AI마다 {rows[0]?.total ?? 0}건입니다. 업체 이름과 이어진 전화번호가 있는지, 금액이 하나라도 있는지 봤으며, 글 밖의 지도나 업체 카드는 세지 않았습니다.
       </p>
     </section>

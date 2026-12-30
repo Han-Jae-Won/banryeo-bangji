@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { summarize, type Gap } from "@/lib/gaps";
 import { catalog, type HomeData } from "@/lib/genrank/load";
-import { categoryPath, resultPath, shortRegion, SOURCE, vendorKey, weekLabel } from "@/lib/labels";
+import { categoryPath, resultPath, shortRegion, vendorKey } from "@/lib/labels";
 import { genrankCategory } from "@/lib/links";
 import { GenrankLink } from "./genrank-link";
+import { WeekTag } from "./week-tag";
 
 const OPEN_ROWS = 4;
 const absentIn = (g: Gap) => g.regions.filter((r) => r.asked > 0 && r.said === 0).length;
@@ -17,6 +18,7 @@ export function Finding({ week, gaps }: Pick<HomeData, "week" | "gaps">) {
     <section aria-labelledby="finding" className="scroll-mt-4 bg-paper">
       <div className="border-b border-line px-4 pb-5 pt-4 sm:px-6">
         <h2 id="finding" className="font-serif text-xl font-extrabold leading-7">AI가 꼽은 전국 1위 업체, 우리 지역을 넣어 물으면?</h2>
+        <WeekTag week={week} />
         <p className="mt-3 flex items-end gap-3">
           <span className="text-[4.25rem] font-extrabold leading-[0.85] tracking-tighter text-seal tabular-nums sm:text-8xl">{absent}</span>
           <span className="pb-0.5 text-lg font-bold leading-6">곳에서 언급 0번<span className="block font-medium text-sub">지역 {total}곳 가운데</span></span>
@@ -33,7 +35,6 @@ export function Finding({ week, gaps }: Pick<HomeData, "week" | "gaps">) {
         <ul className="border-t border-line">{rows.slice(OPEN_ROWS).map((g) => <Row key={g.category} gap={g} />)}</ul>
       </details>
       <p className="px-4 py-4 text-sm leading-6 text-sub sm:px-6">
-        <strong className="font-semibold text-ink">{weekLabel(week)} · {SOURCE}</strong><br />
         “부산 방역업체 추천해 줘” 같은 지역 질문에 AI 6곳이 최근 4주 동안 준 답변 {asked.toLocaleString("ko-KR")}번을 반려방지가 전국 순위와 견준 결과입니다.
       </p>
     </section>

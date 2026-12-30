@@ -8,8 +8,9 @@ import { Paper } from "@/components/paper";
 import { RegionPhones } from "@/components/phones";
 import { StateNotice } from "@/components/state-notice";
 import { QuoteLinks } from "@/components/quote-links";
+import { WeekTag } from "@/components/week-tag";
 import { catalog, categoryFromLeaf, isKnownCase, loadEdition } from "@/lib/genrank/load";
-import { categoryPath, DISCLAIMER, leafOf, nextMeasure, questionPath, shortRegion, SOURCE, weekLabel } from "@/lib/labels";
+import { categoryPath, DISCLAIMER, leafOf, nextMeasure, questionPath, shortRegion, SOURCE } from "@/lib/labels";
 import { genrankQuestion } from "@/lib/links";
 import { sortLocal } from "@/lib/local";
 
@@ -55,6 +56,7 @@ export default async function QuestionPage({ params }: Props) {
       <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sub"><Link href={categoryPath(d.c.key)} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{d.c.label}</Link> {catalog.regions[d.region]}</p>
       <h1 className="font-serif text-[1.875rem] font-extrabold leading-tight sm:text-4xl">{d.place} {d.c.label} 업체, 누구로 올려야 결재가 통과될까</h1>
       <p className="mt-3 leading-7">AI 6곳에 <strong>“{d.question}”</strong> 하고 최근 4주 동안 {d.asked}번 물은 결과입니다. 업체를 누르면 부장님이 네 가지를 묻습니다.</p>
+      <WeekTag week={d.week} className="mt-3" />
 
       <h2 className="mb-1 mt-6 font-serif text-xl font-extrabold text-pass">지역 근거가 충분한 {d.ready.length}곳</h2>
       <p className="mb-2 leading-6 text-sub">AI 6곳 중 절반 이상이 이 지역 업체로 말했습니다. 꾸준함과 출처까지 보려면 눌러 보세요.</p>
@@ -74,7 +76,7 @@ export default async function QuestionPage({ params }: Props) {
       )}
       <RegionPhones category={d.c.key} region={d.region} />
       <QuoteLinks category={d.c.key} region={d.region} place={d.place} />
-      <p className="mt-4 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(d.week)} · {SOURCE}</strong><br />{DISCLAIMER} 다음 측정은 {nextMeasure(d.week)}입니다.</p>
+      <p className="mt-4 text-sm leading-6 text-sub">{DISCLAIMER} 다음 측정은 {nextMeasure(d.week)}입니다.</p>
       <GenrankLink href={genrankQuestion(d.c.key, d.region)}>이 질문의 AI 답변 원문</GenrankLink>
       <h2 className="mb-3 mt-6 font-serif text-xl font-extrabold">다른 지역의 {d.c.label}</h2>
       <ul className="flex flex-wrap gap-2">
