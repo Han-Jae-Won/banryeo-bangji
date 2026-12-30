@@ -1,10 +1,11 @@
-import { surfaceLabel, weekLabel } from "@/lib/labels";
+import { surfaceLabel } from "@/lib/labels";
 import { genrankAsked, genrankCategory, genrankQuestion } from "@/lib/links";
 import type { QuoteItem } from "@/lib/quotes/items";
 import { pickEvidence, range, won, type Market, type PriceCall, type PriceVerdict, type Quote } from "@/lib/quotes/quotes";
 import { GenrankLink } from "./genrank-link";
 import { PriceRuler } from "./price-ruler";
 import { Stamp } from "./seal";
+import { WeekTag } from "./week-tag";
 
 export const CALL_STAMP: Record<PriceCall, "approve" | "reject" | "hold"> = { approve: "approve", pricey: "reject", cheap: "hold" };
 
@@ -25,6 +26,7 @@ export function QuoteSheet({ item, market: m, verdict: v, total, qty, region, re
         </div>
         {stamp && <Stamp key={`${v.call}${animate}`} kind={CALL_STAMP[v.call]} animate={animate} className="mt-1 size-20! shrink-0 text-2xl!" />}
       </div>
+      <WeekTag week={week} />
       <PriceRuler market={m} unit={v.unit} per={item.per} />
       <details className="group mt-3 border-t border-line">
         <summary className="flex min-h-12 cursor-pointer items-center justify-between font-bold">AI가 실제로 쓴 문장 {evidence.length}개<span aria-hidden className="text-sub group-open:rotate-180">▾</span></summary>
@@ -34,7 +36,7 @@ export function QuoteSheet({ item, market: m, verdict: v, total, qty, region, re
         </p>
         <ul>{evidence.map((q, i) => <Said key={i} quote={q} item={item} />)}</ul>
       </details>
-      <p className="border-t border-line pt-3 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(week)} · 출처: GenRank.com</strong><br />AI 답변에 적힌 값을 반려방지가 모아 계산했습니다. 검증된 시세가 아니며 GenRank의 발표도 아닙니다.</p>
+      <p className="border-t border-line pt-3 text-sm leading-6 text-sub">AI 답변에 적힌 값을 반려방지가 모아 계산했습니다. 검증된 시세가 아니며 GenRank의 발표도 아닙니다.</p>
       <p className="flex flex-wrap gap-x-4">
         {region && <GenrankLink href={genrankQuestion(item.category, region)}>{regionLabel} 질문의 답변 원문</GenrankLink>}
         <GenrankLink href={genrankCategory(item.category)}>이 업종의 GenRank 페이지</GenrankLink>

@@ -10,6 +10,7 @@ import { judgePrice, marketOf, range, won, type PriceCall } from "@/lib/quotes/q
 import { ChangeList } from "./since";
 import { StateNotice } from "./state-notice";
 import { useWeekQuotes } from "./use-week-quotes";
+import { WeekTag } from "./week-tag";
 
 const useBox = () => useSyncExternalStore(quoteBox.subscribe, quoteBox.read, quoteBox.none);
 
@@ -101,7 +102,8 @@ function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: stri
     <div className="mt-3 bg-paper px-4 pb-4 pt-3">
       <h3 className="font-bold">{place && `${place} `}{item.label}</h3>
       {data && !market && <StateNotice state="few" />}
-      {market && <p className="text-sm leading-6 text-sub">AI 답변의 보통 범위 {item.per} {range(market.low, market.high)}</p>}
+      {data && <WeekTag week={data.week} />}
+      {market && <p className="mt-1 text-sm leading-6 text-sub">AI 답변의 보통 범위 {item.per} {range(market.low, market.high)}</p>}
       <ol className="mt-1">{rows.map(({ quote: q, call, over }, i) => {
         const changed = !demo && call && data && data.week !== q.week && call !== q.call;
         return (
@@ -124,7 +126,7 @@ function Compare({ bundle: b, place, data, demo }: { bundle: Bundle; place: stri
           <p role="status" className={notice ? "mt-2 text-center font-semibold" : "sr-only"}>{notice}</p>
         </>
       )}
-      {data && <p className="mt-2 text-sm leading-6 text-sub">{nextMeasure(data.week)}에 새 값이 나옵니다. 그 뒤에 열면 도장이 바뀐 견적을 알려 드립니다. 출처: GenRank.com</p>}
+      {data && <p className="mt-2 text-sm leading-6 text-sub">{nextMeasure(data.week)}에 새 값이 나옵니다. 그 뒤에 열면 도장이 바뀐 견적을 알려 드립니다.</p>}
     </div>
   );
 }

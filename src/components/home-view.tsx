@@ -2,6 +2,7 @@ import { Contracts } from "@/components/contracts";
 import { DataNotice } from "@/components/data-notice";
 import { Finding } from "@/components/finding";
 import { Headline } from "@/components/headline";
+import { KeptFinding } from "@/components/kept-finding";
 import { PriceBoard, RawFinding } from "@/components/price-board";
 import { QuickCheck } from "@/components/quick-check";
 import { PaperFinding } from "@/components/paper-finding";
@@ -26,11 +27,12 @@ export async function HomeView({ game }: { game: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1fr)_29rem] lg:grid-rows-[auto_1fr]">
       <div>
-        <h1 className="mb-2 font-serif text-[1.75rem] font-extrabold leading-tight sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
+        <h1 className="mb-2 font-serif text-2xl font-extrabold leading-tight min-[390px]:text-[1.625rem] sm:text-5xl lg:mb-5 lg:mt-4">이 견적, 부장님이 도장 찍을까?</h1>
         <Since />
         <Headline {...board} />
         <DataNotice status={quote!.status} />
         <QuoteDesk catalog={catalog} initial={quote!} start={EXAMPLE} example paste />
+        <KeptFinding {...board} />
         <QuoteBox regions={catalog.regions} />
         <Contracts />
         <SavedDrafts />

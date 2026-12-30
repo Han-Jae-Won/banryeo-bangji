@@ -6,9 +6,10 @@ import { GenrankLink } from "@/components/genrank-link";
 import { BrandChips } from "@/components/local-list";
 import { Paper } from "@/components/paper";
 import { QuoteLinks } from "@/components/quote-links";
+import { WeekTag } from "@/components/week-tag";
 import { findGap } from "@/lib/gaps";
 import { catalog, categoryFromLeaf, loadEdition } from "@/lib/genrank/load";
-import { categoryPath, leafOf, questionPath, SOURCE, weekLabel } from "@/lib/labels";
+import { categoryPath, leafOf, questionPath, SOURCE } from "@/lib/labels";
 import { genrankCategory, genrankQuestion } from "@/lib/links";
 
 type Props = PageProps<"/c/[category]">;
@@ -49,7 +50,8 @@ export default async function CategoryPage({ params }: Props) {
           ? <>그런데 지역 이름을 넣어 물으면 {gap.regions.length}곳 중 <strong className="text-seal">{absent}곳에서 한 번도 안 나옵니다.</strong></>
           : <>지역 이름을 넣어 물어도 {gap.regions.length}곳 모두에서 나옵니다.</>}
       </p>
-      <Paper className="mt-5">
+      <WeekTag week={week} className="mt-4" />
+      <Paper className="mt-3">
         <ul>
           {gap.regions.map((r) => (
             <li key={r.region} className="flex items-center pr-4 sm:pr-6 border-b border-line last:border-b-0">
@@ -62,7 +64,6 @@ export default async function CategoryPage({ params }: Props) {
           ))}
         </ul>
       </Paper>
-      <p className="mt-3 text-sm leading-6 text-sub"><strong className="text-ink">{weekLabel(week)} · {SOURCE}</strong></p>
       <GenrankLink href={genrankCategory(c.key)}>{c.label} 전국 순위 원문</GenrankLink>
       <QuoteLinks category={c.key} region="" place="" />
       <h2 className="mb-3 mt-6 font-serif text-xl font-extrabold">전국 상위 업체별로 보기</h2>

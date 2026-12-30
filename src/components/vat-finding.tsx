@@ -1,10 +1,11 @@
 import type { Board } from "@/lib/board";
-import { SOURCE, surfaceLabel, weekLabel } from "@/lib/labels";
+import { surfaceLabel } from "@/lib/labels";
 import { genrankAsked } from "@/lib/links";
 import { itemOf } from "@/lib/quotes/items";
 import { vatOf } from "@/lib/quotes/quotes";
 import { KCA } from "@/lib/quotes/rules";
 import { GenrankLink } from "./genrank-link";
+import { WeekTag } from "./week-tag";
 
 /** AI가 말한 값이 부가세를 밝혔는지 세고, 현장 추가 비용 피해 통계와 잇는다. */
 export function VatFinding({ week, vat }: Pick<Board, "week" | "vat">) {
@@ -13,6 +14,7 @@ export function VatFinding({ week, vat }: Pick<Board, "week" | "vat">) {
   return (
     <section aria-labelledby="vat" className="mt-7 scroll-mt-4 bg-paper px-4 pb-3 pt-4 sm:px-6">
       <h2 id="vat" className="font-serif text-xl font-extrabold leading-7">AI가 알려 준 값에 부가세는 들어 있을까?</h2>
+      <WeekTag week={week} />
       <p className="mt-3 flex items-end gap-3">
         <span className="shrink-0 whitespace-nowrap text-[4.25rem] font-extrabold leading-[0.85] tracking-tighter text-seal tabular-nums sm:text-8xl">{said.length}</span>
         <span className="pb-0.5 text-lg font-bold leading-6">개만 부가세를 밝혔습니다<span className="block font-medium text-sub">AI가 말한 값 {total}개 중</span></span>
@@ -37,7 +39,6 @@ export function VatFinding({ week, vat }: Pick<Board, "week" | "vat">) {
         </details>
       )}
       <p className="py-3 text-sm leading-6 text-sub">
-        <strong className="text-ink">{weekLabel(week)} · {SOURCE}</strong><br />
         견적 12종의 값이 적힌 문장마다 부가세 별도나 포함이 함께 적혔는지 반려방지가 셌습니다. 피해 통계: <a href={KCA.url} target="_blank" rel="noopener" className="font-semibold text-pass underline underline-offset-4">한국소비자원, 소비자24<span className="sr-only"> (새 창)</span></a>
       </p>
     </section>
